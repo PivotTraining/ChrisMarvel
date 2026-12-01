@@ -7,8 +7,13 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [formSubmitted, setFormSubmitted] = useState(false)
   const [formSubmitting, setFormSubmitting] = useState(false)
+  const [eventType, setEventType] = useState('')
 
   useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('event') === 'youth-athlete-leadership') {
+      setEventType('Youth Athlete Leadership')
+    }
+
     const handleScroll = () => {
       const nav = document.getElementById('navbar')
       if (nav) {
@@ -314,6 +319,12 @@ export default function Home() {
               </p>
             </article>
             <article className="keynote-card fade-in">
+              <div className="keynote-card-icon" aria-hidden="true">&#127941;</div>
+              <h3>Next Play</h3>
+              <p><strong>Youth athlete leadership for girls&rsquo; and boys&rsquo; teams.</strong> Student-athletes practice staying composed under pressure, speaking up for teammates, and responding to setbacks together.</p>
+              <a className="btn btn-outline-white keynote-card-link" href="/youth-athlete-leadership">Explore Youth Athlete Leadership</a>
+            </article>
+            <article className="keynote-card fade-in">
               <div className="keynote-card-icon">&#128736;</div>
               <h3>Custom Programs &amp; Workshops</h3>
               <p>
@@ -538,12 +549,13 @@ export default function Home() {
                 </div>
                 <div className="form-group">
                   <label htmlFor="event_type">Event Type</label>
-                  <select id="event_type" name="event_type">
+                  <select id="event_type" name="event_type" value={eventType} onChange={(e) => setEventType(e.target.value)}>
                     <option value="">Select an option</option>
                     <option>Corporate Keynote</option>
                     <option>Half-Day Workshop</option>
                     <option>Full-Day Training</option>
                     <option>Multi-Session Program</option>
+                    <option>Youth Athlete Leadership</option>
                     <option>Conference Speaker</option>
                     <option>K–12 School District</option>
                     <option>University / Student Success</option>

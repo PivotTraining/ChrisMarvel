@@ -1,0 +1,84 @@
+'use client'
+
+import { useState } from 'react'
+import styles from './captains-room.module.css'
+
+type Status = 'closed' | 'open' | 'sending' | 'done' | 'error'
+
+// Separate from the free webinar sign-up: for families who already want a founding spot.
+export default function FoundingSpot() {
+  const [status, setStatus] = useState<Status>('closed')
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setStatus('sending')
+    const form = e.currentTarget
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' },
+      })
+      if (!res.ok) throw new Error('not ok')
+      form.reset()
+      setStatus('done')
+    } catch {
+      setStatus('error')
+    }
+  }
+
+  if (status === 'closed') {
+    return (
+      <div className={styles.priceActions}>
+        <button type="button" className="btn btn-gold" onClick={() => setStatus('open')}>
+          Ask about a founding spot
+        </button>
+        <a className={styles.priceLink} href="#register">Or start with the free parent webinar</a>
+      </div>
+    )
+  }
+
+  if (status === 'done') {
+    return (
+      <div className={styles.foundingDone} role="status">
+        <h3>Thanks. Your question is in.</h3>
+        <p>Chris will contact you about a founding spot.</p>
+      </div>
+    )
+  }
+
+  return (
+    <form className={styles.foundingForm} onSubmit={handleSubmit}>
+      <input type="hidden" name="access_key" value="2ed4e63f-0743-4e95-8ee7-c115f3661ad8" />
+      <input type="hidden" name="subject" value="Captain's Room: founding spot question ($797)" />
+      <input type="hidden" name="from_name" value="ChrisMarvelSpeaks.com, Captain's Room" />
+      <input type="checkbox" name="botcheck" className={styles.honeypot} tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <h3>Ask about a founding spot</h3>
+      <div className={styles.foundingFields}>
+        <div className={styles.field}>
+          <label htmlFor="fs-name">Parent name</label>
+          <input id="fs-name" name="name" type="text" autoComplete="name" required />
+        </div>
+        <div className={styles.field}>
+          <label htmlFor="fs-email">Email</label>
+          <input id="fs-email" name="email" type="email" autoComplete="email" required />
+        </div>
+        <div className={styles.field}>
+          <label htmlFor="fs-age">Athlete&rsquo;s age <span className={styles.optional}>(optional)</span></label>
+          <select id="fs-age" name="athlete_age" defaultValue="">
+            <option value="">Choose</option>
+            {[10, 11, 12, 13, 14, 15, 16, 17, 18].map((age) => (
+              <option key={age} value={age}>{age}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+      <button className={`btn btn-gold ${styles.submit}`} type="submit" disabled={status === 'sending'}>
+        {status === 'sending' ? 'Sending...' : 'Send my question'}
+      </button>
+      {status === 'error' && (
+        <p className={styles.formError} role="alert">That didn&rsquo;t go through. Please try again in a minute.</p>
+      )}
+    </form>
+  )
+}

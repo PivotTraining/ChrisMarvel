@@ -7,13 +7,37 @@ import FoundingSpot from './FoundingSpot'
 
 const title = "Captain's Room | Youth Athlete Leadership Group"
 const description =
-  "An 8-week live leadership group for athletes ages 10 to 18, led by Chris Marvel Davis. Free parent webinar Thursday, December 17 at 7:00 PM ET."
+  "An 8-week live leadership group for athletes ages 10 to 18, led by Chris Marvel Davis. Free parent webinar, Stop Being Your Kid's Motivation, Thursday, December 17 at 7:00 PM ET."
+const shareImage = '/images/captains-room-share.jpg'
+
 
 export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: '/captains-room' },
-  openGraph: { title, description, url: '/captains-room', type: 'website' },
+  openGraph: {
+    title,
+    description,
+    url: '/captains-room',
+    type: 'website',
+    siteName: 'Chris Marvel Speaks',
+    images: [
+      {
+        url: shareImage,
+        width: 1200,
+        height: 630,
+        alt: "Captain's Room: leadership for young athletes, ages 10 to 18",
+        type: 'image/jpeg',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title,
+    description,
+    images: [shareImage],
+    creator: '@chrismarvel',
+  },
 }
 
 const facts = [

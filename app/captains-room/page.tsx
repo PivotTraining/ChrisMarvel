@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import '../globals.css'
 import styles from './captains-room.module.css'
-import BandLogo, { BandMark } from './BandMark'
+import ChevronLogo from './ChevronMark'
 import RegisterForm from './RegisterForm'
 import FoundingSpot from './FoundingSpot'
 
@@ -89,7 +89,7 @@ export default function CaptainsRoomPage() {
       <main>
         <header className={styles.hero}>
           <div className={`container ${styles.heroInner}`}>
-            <BandLogo tone="dark" size={84} className={styles.wordmark} />
+            <ChevronLogo tone="dark" size={72} className={styles.wordmark} />
             <div className={styles.heroGrid}>
               <div>
                 <h1>Become the teammate <span>others follow</span></h1>
@@ -328,7 +328,7 @@ export default function CaptainsRoomPage() {
 
         <section className={styles.closing}>
           <div className="container">
-            <BandMark size={96} className={styles.closingCrest} title="" />
+            <ChevronLogo tone="dark" size={64} className={styles.closingCrest} />
             <h2>Start with the free parent webinar</h2>
             <p>Thursday, December 17 at 7:00 PM ET. 45 minutes on Zoom.</p>
             <a className={`btn ${styles.btnVolt}`} href="#register">Save my seat</a>

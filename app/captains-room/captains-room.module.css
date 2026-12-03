@@ -1,6 +1,6 @@
 /* VOICE everyday, for parents of youth athletes
-   IDEA a captain's armband: black and white kit with one blue band
-   PICTURE armband logo in the hero, the practice card beside the headline, the index card lower down
+   IDEA a captain's rank: black and white kit, rising chevrons with one blue stripe
+   PICTURE centered chevron logo atop the hero, the practice card beside the headline, the index card lower down
    COLOUR black, white, light gray, and one blue accent
    TYPE Montserrat Black display + Montserrat headings + Inter body (all loaded by the site)
    LAYOUT hero text with practice card beside it; stacks on phones */
@@ -81,7 +81,11 @@
   overflow: hidden;
 }
 .heroInner { position: relative; z-index: 1; }
-.wordmark { margin-bottom: 34px; }
+.wordmark {
+  margin: 0 auto 44px;
+  padding-bottom: 32px;
+  border-bottom: 1px solid rgba(255, 255, 255, .14);
+}
 
 .heroGrid {
   display: grid;
@@ -410,7 +414,7 @@
   border-top: 8px solid var(--cr-blue);
 }
 .closing h2 { color: #fff; font-size: clamp(2rem, 4.8vw, 3rem); text-transform: uppercase; }
-.closingCrest { margin: 0 auto 22px; display: block; }
+.closingCrest { margin: 0 auto 28px; }
 .closing p { margin: 10px 0 24px; color: rgba(255, 255, 255, .86); }
 .disclaimer {
   max-width: 62ch;

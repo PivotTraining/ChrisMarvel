@@ -1,18 +1,32 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import styles from './captains-room.module.css'
+import Welcome from './Welcome'
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
 
 export default function RegisterForm() {
   const [status, setStatus] = useState<Status>('idle')
+  const [firstName, setFirstName] = useState('')
+  const [fromPreview, setFromPreview] = useState(false)
+
+  // Vercel preview links only: ?preview=welcome shows the confirmation card with a sample name.
+  useEffect(() => {
+    const { hostname, search } = window.location
+    if (hostname.endsWith('.vercel.app') && new URLSearchParams(search).get('preview') === 'welcome') {
+      setFirstName('Maria')
+      setFromPreview(true)
+      setStatus('done')
+    }
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setStatus('sending')
     const form = e.currentTarget
     const data = new FormData(form)
+    setFirstName(String(data.get('name') ?? '').trim().split(/\s+/)[0] ?? '')
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -29,13 +43,19 @@ export default function RegisterForm() {
 
   if (status === 'done') {
     return (
-      <div className={styles.formDone} role="status">
-        <h3>Your seat is saved.</h3>
-        <p>
-          We&rsquo;ll email you the Zoom link before Thursday, December 17 at 7:00 PM ET.
-          Bring something to write with.
-        </p>
-      </div>
+      <Welcome
+        focus={!fromPreview}
+        tag="You’re in"
+        heading={firstName ? `Welcome, ${firstName}. We’re so glad you’re joining us.` : 'Welcome. We’re so glad you’re joining us.'}
+        intro="Thank you for saving a seat for Stop Being Your Kid’s Motivation. Making time for this on a weeknight says a lot about how much you care about your athlete."
+        steps={[
+          'Watch your inbox for an email from Chris with your Zoom link before Thursday, December 17. Check your spam folder if it hasn’t shown up by that afternoon.',
+          'Join at 7:00 PM ET. The webinar runs 45 minutes.',
+          'Bring your questions and something to write with.',
+        ]}
+        closing="Chris is looking forward to meeting you."
+        signoff="See you on December 17,"
+      />
     )
   }
 

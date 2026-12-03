@@ -1,18 +1,32 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import styles from './captains-room.module.css'
+import Welcome from './Welcome'
 
 type Status = 'closed' | 'open' | 'sending' | 'done' | 'error'
 
 // Separate from the free webinar sign-up: for families who already want a founding spot.
 export default function FoundingSpot() {
   const [status, setStatus] = useState<Status>('closed')
+  const [firstName, setFirstName] = useState('')
+  const [fromPreview, setFromPreview] = useState(false)
+
+  // Vercel preview links only: ?preview=welcome shows the confirmation card with a sample name.
+  useEffect(() => {
+    const { hostname, search } = window.location
+    if (hostname.endsWith('.vercel.app') && new URLSearchParams(search).get('preview') === 'welcome') {
+      setFirstName('Maria')
+      setFromPreview(true)
+      setStatus('done')
+    }
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setStatus('sending')
     const form = e.currentTarget
+    setFirstName(String(new FormData(form).get('name') ?? '').trim().split(/\s+/)[0] ?? '')
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -40,10 +54,21 @@ export default function FoundingSpot() {
 
   if (status === 'done') {
     return (
-      <div className={styles.foundingDone} role="status">
-        <h3>Thanks. Your question is in.</h3>
-        <p>Chris will contact you about a founding spot.</p>
-      </div>
+      <Welcome
+        focus={!fromPreview}
+        className={styles.welcomeFounding}
+        tag="Question received"
+        heading={firstName ? `Thank you, ${firstName}. Your question is with Chris.` : 'Thank you. Your question is with Chris.'}
+        intro="We’re glad your family is thinking about joining Captain’s Room."
+        steps={[
+          'Chris will email you about a founding spot for your athlete.',
+          'Ask him anything you want to know about the eight weeks before you decide.',
+          'Founding spots are $797 for the first 10 families who enroll by December 31.',
+        ]}
+        closing="If you haven’t yet, you’re welcome to join the free parent webinar on Thursday, December 17 at 7:00 PM ET. It’s a relaxed way to hear how Captain’s Room works."
+        action={{ href: '#register', label: 'Save a seat for the webinar' }}
+        signoff="Talk soon,"
+      />
     )
   }
 

@@ -36,6 +36,7 @@ export const metadata: Metadata = {
     title,
     description,
     images: [shareImage],
+    creator: '@chrismarvel',
   },
 }
 

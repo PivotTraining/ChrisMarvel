@@ -204,6 +204,7 @@
 }
 .form { display: grid; gap: 16px; }
 .formDone h3 { margin-bottom: 10px; font-size: 1.4rem; }
+.formDone p + p { margin-top: 12px; }
 .field { display: grid; gap: 6px; }
 .fieldRow { display: grid; grid-template-columns: 1fr 1.4fr; gap: 14px; }
 .field label { font: 700 .85rem/1.2 var(--font-heading); color: var(--cr-ink); }
@@ -390,6 +391,7 @@
   gap: 16px;
 }
 .foundingForm h3, .foundingDone h3 { font-size: 1.3rem; }
+.doneLink { color: var(--cr-blue); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 .foundingFields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 
 /* FAQ */

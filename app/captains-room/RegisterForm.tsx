@@ -7,12 +7,14 @@ type Status = 'idle' | 'sending' | 'done' | 'error'
 
 export default function RegisterForm() {
   const [status, setStatus] = useState<Status>('idle')
+  const [firstName, setFirstName] = useState('')
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setStatus('sending')
     const form = e.currentTarget
     const data = new FormData(form)
+    setFirstName(String(data.get('name') ?? '').trim().split(/\s+/)[0] ?? '')
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -30,10 +32,16 @@ export default function RegisterForm() {
   if (status === 'done') {
     return (
       <div className={styles.formDone} role="status">
-        <h3>Your seat is saved.</h3>
+        <h3>{firstName ? `You\u2019re in, ${firstName}. We\u2019re so glad you\u2019re joining us.` : 'You\u2019re in. We\u2019re so glad you\u2019re joining us.'}</h3>
         <p>
-          We&rsquo;ll email you the Zoom link before Thursday, December 17 at 7:00 PM ET.
-          Bring something to write with.
+          Thank you for saving a seat for Stop Being Your Kid&rsquo;s Motivation on Thursday,
+          December 17 at 7:00 PM ET. Chris will email you the Zoom link before then, so keep an
+          eye on your inbox, and check your spam folder if it hasn&rsquo;t shown up by that afternoon.
+        </p>
+        <p>
+          Making time for this on a weeknight says a lot about how much you care about your
+          athlete. Bring your questions and something to write with. Chris is looking forward
+          to meeting you.
         </p>
       </div>
     )

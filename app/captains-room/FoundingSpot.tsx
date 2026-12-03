@@ -8,11 +8,13 @@ type Status = 'closed' | 'open' | 'sending' | 'done' | 'error'
 // Separate from the free webinar sign-up: for families who already want a founding spot.
 export default function FoundingSpot() {
   const [status, setStatus] = useState<Status>('closed')
+  const [firstName, setFirstName] = useState('')
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setStatus('sending')
     const form = e.currentTarget
+    setFirstName(String(new FormData(form).get('name') ?? '').trim().split(/\s+/)[0] ?? '')
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
@@ -41,8 +43,18 @@ export default function FoundingSpot() {
   if (status === 'done') {
     return (
       <div className={styles.foundingDone} role="status">
-        <h3>Thanks. Your question is in.</h3>
-        <p>Chris will contact you about a founding spot.</p>
+        <h3>{firstName ? `Thank you, ${firstName}. Your question is with Chris.` : 'Thank you. Your question is with Chris.'}</h3>
+        <p>
+          We&rsquo;re glad your family is thinking about joining Captain&rsquo;s Room. Chris will
+          email you about a founding spot and answer anything you want to know about the eight
+          weeks before you decide.
+        </p>
+        <p>
+          If you haven&rsquo;t yet, you&rsquo;re welcome to join the free parent webinar on
+          Thursday, December 17 at 7:00 PM ET. It&rsquo;s a relaxed way to hear how Captain&rsquo;s
+          Room works.
+        </p>
+        <a className={styles.doneLink} href="#register">Save a seat for the webinar</a>
       </div>
     )
   }

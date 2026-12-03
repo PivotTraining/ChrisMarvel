@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import '../globals.css'
 import styles from './captains-room.module.css'
-import CrestLogo, { CrestMark } from './CrestMark'
+import BandLogo, { BandMark } from './BandMark'
 import RegisterForm from './RegisterForm'
 import FoundingSpot from './FoundingSpot'
 
@@ -89,7 +89,7 @@ export default function CaptainsRoomPage() {
       <main>
         <header className={styles.hero}>
           <div className={`container ${styles.heroInner}`}>
-            <CrestLogo tone="dark" size={68} className={styles.wordmark} />
+            <BandLogo tone="dark" size={84} className={styles.wordmark} />
             <div className={styles.heroGrid}>
               <div>
                 <h1>Become the teammate <span>others follow</span></h1>
@@ -127,7 +127,6 @@ export default function CaptainsRoomPage() {
               ))}
             </ul>
           </div>
-          <div className={styles.sleeve} aria-hidden="true"><i /><i /><i /></div>
         </header>
 
         <section className={styles.webinar} id="register" aria-labelledby="webinar-title">
@@ -329,7 +328,7 @@ export default function CaptainsRoomPage() {
 
         <section className={styles.closing}>
           <div className="container">
-            <CrestMark size={72} className={styles.closingCrest} title="" />
+            <BandMark size={96} className={styles.closingCrest} title="" />
             <h2>Start with the free parent webinar</h2>
             <p>Thursday, December 17 at 7:00 PM ET. 45 minutes on Zoom.</p>
             <a className={`btn ${styles.btnVolt}`} href="#register">Save my seat</a>

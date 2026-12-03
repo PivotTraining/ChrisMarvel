@@ -30,7 +30,7 @@ export default function FoundingSpot() {
   if (status === 'closed') {
     return (
       <div className={styles.priceActions}>
-        <button type="button" className="btn btn-gold" onClick={() => setStatus('open')}>
+        <button type="button" className={`btn ${styles.btnVolt}`} onClick={() => setStatus('open')}>
           Ask about a founding spot
         </button>
         <a className={styles.priceLink} href="#register">Or start with the free parent webinar</a>
@@ -73,7 +73,7 @@ export default function FoundingSpot() {
           </select>
         </div>
       </div>
-      <button className={`btn btn-gold ${styles.submit}`} type="submit" disabled={status === 'sending'}>
+      <button className={`btn ${styles.btnMain} ${styles.submit}`} type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending...' : 'Send my question'}
       </button>
       {status === 'error' && (

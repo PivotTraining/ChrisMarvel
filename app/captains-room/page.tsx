@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import '../globals.css'
 import styles from './captains-room.module.css'
-import ArmbandMark from './ArmbandMark'
+import CrestLogo, { CrestMark } from './CrestMark'
 import RegisterForm from './RegisterForm'
 import FoundingSpot from './FoundingSpot'
 
@@ -89,13 +89,10 @@ export default function CaptainsRoomPage() {
       <main>
         <header className={styles.hero}>
           <div className={`container ${styles.heroInner}`}>
-            <div className={styles.wordmark}>
-              <ArmbandMark size={64} />
-              <span>Captain&rsquo;s Room</span>
-            </div>
+            <CrestLogo tone="dark" size={68} className={styles.wordmark} />
             <div className={styles.heroGrid}>
               <div>
-                <h1>Become the teammate others follow</h1>
+                <h1>Become the teammate <span>others follow</span></h1>
                 <p className={styles.heroText}>
                   In eight live weeks on Zoom, athletes ages 10 to 18 practice resetting after mistakes, asking
                   coaches for feedback, and stepping up when teammates need them. Starts Monday, January 11.
@@ -104,8 +101,8 @@ export default function CaptainsRoomPage() {
                   Led by Chris Marvel Davis, personal development coach to Terrell Owens and life coach to Lamar Odom.
                 </p>
             <div className={styles.heroActions}>
-              <a className="btn btn-gold" href="#register">Save a seat at the parent webinar</a>
-              <a className="btn btn-outline-white" href="#weeks">See the 8 weeks</a>
+              <a className={`btn ${styles.btnMain}`} href="#register">Save a seat at the parent webinar</a>
+              <a className={`btn ${styles.btnGhost}`} href="#weeks">See the 8 weeks</a>
             </div>
               </div>
               <aside className={styles.practiceCard} aria-labelledby="practice-title">
@@ -130,7 +127,7 @@ export default function CaptainsRoomPage() {
               ))}
             </ul>
           </div>
-          <div className={styles.stripe} aria-hidden="true" />
+          <div className={styles.sleeve} aria-hidden="true"><i /><i /><i /></div>
         </header>
 
         <section className={styles.webinar} id="register" aria-labelledby="webinar-title">
@@ -152,7 +149,7 @@ export default function CaptainsRoomPage() {
           </div>
         </section>
 
-        <section className={styles.section} aria-labelledby="problem-title">
+        <section className={`${styles.section} ${styles.cream}`} aria-labelledby="problem-title">
           <div className={`container ${styles.narrow}`}>
             <h2 id="problem-title">
               Your athlete misses a shot, gets corrected by the coach, and goes quiet.
@@ -174,7 +171,7 @@ export default function CaptainsRoomPage() {
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.tinted}`} aria-labelledby="fit-title">
+        <section className={styles.section} aria-labelledby="fit-title">
           <div className={`container ${styles.twoCol}`}>
             <div>
               <h2 id="fit-title">Who it&rsquo;s for</h2>
@@ -197,7 +194,7 @@ export default function CaptainsRoomPage() {
           </div>
         </section>
 
-        <section className={styles.section} id="weeks" aria-labelledby="weeks-title">
+        <section className={`${styles.section} ${styles.weeksSection}`} id="weeks" aria-labelledby="weeks-title">
           <div className="container">
             <h2 id="weeks-title">The 8 weeks</h2>
             <p className={styles.sectionIntro}>
@@ -245,7 +242,7 @@ export default function CaptainsRoomPage() {
           </div>
         </section>
 
-        <section className={`${styles.section} ${styles.tinted}`} aria-labelledby="how-title">
+        <section className={styles.section} aria-labelledby="how-title">
           <div className={`container ${styles.narrow}`}>
             <h2 id="how-title">How it works</h2>
             <ul className={styles.checkList}>
@@ -254,7 +251,7 @@ export default function CaptainsRoomPage() {
           </div>
         </section>
 
-        <section className={styles.section} aria-labelledby="coach-title">
+        <section className={`${styles.section} ${styles.coachSection}`} aria-labelledby="coach-title">
           <div className={`container ${styles.coach}`}>
             <img
               src="/images/about-portrait.jpg"
@@ -316,7 +313,7 @@ export default function CaptainsRoomPage() {
           </div>
         </section>
 
-        <section className={styles.section} aria-labelledby="faq-title">
+        <section className={`${styles.section} ${styles.cream}`} aria-labelledby="faq-title">
           <div className={`container ${styles.narrow}`}>
             <h2 id="faq-title">Questions parents ask</h2>
             <div className={styles.faqs}>
@@ -332,10 +329,10 @@ export default function CaptainsRoomPage() {
 
         <section className={styles.closing}>
           <div className="container">
-            <ArmbandMark size={56} />
+            <CrestMark size={72} className={styles.closingCrest} title="" />
             <h2>Start with the free parent webinar</h2>
             <p>Thursday, December 17 at 7:00 PM ET. 45 minutes on Zoom.</p>
-            <a className="btn btn-gold" href="#register">Save my seat</a>
+            <a className={`btn ${styles.btnVolt}`} href="#register">Save my seat</a>
             <p className={styles.disclaimer}>
               Captain&rsquo;s Room is leadership and performance coaching. It is not therapy or clinical treatment and
               does not promise playing time, rankings or scholarships.

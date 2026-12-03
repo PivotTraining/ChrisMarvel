@@ -69,7 +69,7 @@ export default function RegisterForm() {
           <input id="cr-sport" name="sport" type="text" placeholder="Basketball, soccer..." />
         </div>
       </div>
-      <button className={`btn btn-gold ${styles.submit}`} type="submit" disabled={status === 'sending'}>
+      <button className={`btn ${styles.btnMain} ${styles.submit}`} type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Saving your seat...' : 'Save my seat'}
       </button>
       {status === 'error' && (

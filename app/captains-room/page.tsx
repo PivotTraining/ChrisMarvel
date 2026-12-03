@@ -133,15 +133,17 @@ export default function CaptainsRoomPage() {
           <div className={`container ${styles.webinarGrid}`}>
             <div>
               <p className={styles.eyebrow}>Free parent webinar</p>
-              <h2 id="webinar-title">Raising the Teammate Others Follow</h2>
+              <h2 id="webinar-title">Stop Being Your Kid&rsquo;s Motivation</h2>
               <p className={styles.rideHome}>
-                Leave with three questions to ask on the ride home after your athlete&rsquo;s next game.
+                For the parent whose kid has the talent and waits to be told. Learn how a young athlete leads
+                themselves first, then their team.
               </p>
               <p className={styles.when}>Thursday, December 17 at 7:00 PM ET. 45 minutes on Zoom.</p>
               <p>
-                Chris will share what he learned about pressure from working with pro athletes, and how to use those
-                three questions after a good game or a rough one. At the end he&rsquo;ll walk through Captain&rsquo;s
-                Room for families who want the full eight weeks.
+                Chris will share what he learned about pressure from working with pro athletes. You&rsquo;ll leave
+                with three questions for the ride home and one thing to try this week: stop reminding them to
+                practice, and ask them to pick one thing they&rsquo;ll do on their own before the next game. At the
+                end he&rsquo;ll walk through Captain&rsquo;s Room for families who want the full eight weeks.
               </p>
             </div>
             <RegisterForm />

@@ -1,13 +1,25 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import styles from './captains-room.module.css'
+import Welcome from './Welcome'
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
 
 export default function RegisterForm() {
   const [status, setStatus] = useState<Status>('idle')
   const [firstName, setFirstName] = useState('')
+  const [fromPreview, setFromPreview] = useState(false)
+
+  // Vercel preview links only: ?preview=welcome shows the confirmation card with a sample name.
+  useEffect(() => {
+    const { hostname, search } = window.location
+    if (hostname.endsWith('.vercel.app') && new URLSearchParams(search).get('preview') === 'welcome') {
+      setFirstName('Maria')
+      setFromPreview(true)
+      setStatus('done')
+    }
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -31,19 +43,19 @@ export default function RegisterForm() {
 
   if (status === 'done') {
     return (
-      <div className={styles.formDone} role="status">
-        <h3>{firstName ? `You\u2019re in, ${firstName}. We\u2019re so glad you\u2019re joining us.` : 'You\u2019re in. We\u2019re so glad you\u2019re joining us.'}</h3>
-        <p>
-          Thank you for saving a seat for Stop Being Your Kid&rsquo;s Motivation on Thursday,
-          December 17 at 7:00 PM ET. Chris will email you the Zoom link before then, so keep an
-          eye on your inbox, and check your spam folder if it hasn&rsquo;t shown up by that afternoon.
-        </p>
-        <p>
-          Making time for this on a weeknight says a lot about how much you care about your
-          athlete. Bring your questions and something to write with. Chris is looking forward
-          to meeting you.
-        </p>
-      </div>
+      <Welcome
+        focus={!fromPreview}
+        tag="You’re in"
+        heading={firstName ? `Welcome, ${firstName}. We’re so glad you’re joining us.` : 'Welcome. We’re so glad you’re joining us.'}
+        intro="Thank you for saving a seat for Stop Being Your Kid’s Motivation. Making time for this on a weeknight says a lot about how much you care about your athlete."
+        steps={[
+          'Watch your inbox for an email from Chris with your Zoom link before Thursday, December 17. Check your spam folder if it hasn’t shown up by that afternoon.',
+          'Join at 7:00 PM ET. The webinar runs 45 minutes.',
+          'Bring your questions and something to write with.',
+        ]}
+        closing="Chris is looking forward to meeting you."
+        signoff="See you on December 17,"
+      />
     )
   }
 

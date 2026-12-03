@@ -1,7 +1,8 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import styles from './captains-room.module.css'
+import Welcome from './Welcome'
 
 type Status = 'closed' | 'open' | 'sending' | 'done' | 'error'
 
@@ -9,6 +10,17 @@ type Status = 'closed' | 'open' | 'sending' | 'done' | 'error'
 export default function FoundingSpot() {
   const [status, setStatus] = useState<Status>('closed')
   const [firstName, setFirstName] = useState('')
+  const [fromPreview, setFromPreview] = useState(false)
+
+  // Vercel preview links only: ?preview=welcome shows the confirmation card with a sample name.
+  useEffect(() => {
+    const { hostname, search } = window.location
+    if (hostname.endsWith('.vercel.app') && new URLSearchParams(search).get('preview') === 'welcome') {
+      setFirstName('Maria')
+      setFromPreview(true)
+      setStatus('done')
+    }
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -42,20 +54,21 @@ export default function FoundingSpot() {
 
   if (status === 'done') {
     return (
-      <div className={styles.foundingDone} role="status">
-        <h3>{firstName ? `Thank you, ${firstName}. Your question is with Chris.` : 'Thank you. Your question is with Chris.'}</h3>
-        <p>
-          We&rsquo;re glad your family is thinking about joining Captain&rsquo;s Room. Chris will
-          email you about a founding spot and answer anything you want to know about the eight
-          weeks before you decide.
-        </p>
-        <p>
-          If you haven&rsquo;t yet, you&rsquo;re welcome to join the free parent webinar on
-          Thursday, December 17 at 7:00 PM ET. It&rsquo;s a relaxed way to hear how Captain&rsquo;s
-          Room works.
-        </p>
-        <a className={styles.doneLink} href="#register">Save a seat for the webinar</a>
-      </div>
+      <Welcome
+        focus={!fromPreview}
+        className={styles.welcomeFounding}
+        tag="Question received"
+        heading={firstName ? `Thank you, ${firstName}. Your question is with Chris.` : 'Thank you. Your question is with Chris.'}
+        intro="We’re glad your family is thinking about joining Captain’s Room."
+        steps={[
+          'Chris will email you about a founding spot for your athlete.',
+          'Ask him anything you want to know about the eight weeks before you decide.',
+          'Founding spots are $797 for the first 10 families who enroll by December 31.',
+        ]}
+        closing="If you haven’t yet, you’re welcome to join the free parent webinar on Thursday, December 17 at 7:00 PM ET. It’s a relaxed way to hear how Captain’s Room works."
+        action={{ href: '#register', label: 'Save a seat for the webinar' }}
+        signoff="Talk soon,"
+      />
     )
   }
 

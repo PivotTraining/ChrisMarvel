@@ -123,7 +123,7 @@ const personSchema = {
   url: 'https://chrismarvelspeaks.com',
   mainEntityOfPage: 'https://chrismarvelspeaks.com/about',
   image: 'https://chrismarvelspeaks.com/images/hero-headshot.jpg',
-  email: 'Jazmine@pivottraining.us',
+  email: 'booking@chrismarvelspeaks.com',
   address: [
     { '@type': 'PostalAddress', addressLocality: 'Cleveland', addressRegion: 'OH', addressCountry: 'US' },
     { '@type': 'PostalAddress', addressLocality: 'Atlanta', addressRegion: 'GA', addressCountry: 'US' },
@@ -191,7 +191,7 @@ const serviceSchema = {
   name: 'Chris Marvel — Performance Strategy & Keynote Speaking',
   description: 'Professional keynote speaking, corporate workshops, K-12 training, university programs, and multi-session performance development engagements nationwide.',
   url: 'https://chrismarvelspeaks.com',
-  email: 'Jazmine@pivottraining.us',
+  email: 'booking@chrismarvelspeaks.com',
   image: 'https://chrismarvelspeaks.com/images/hero-headshot.jpg',
   priceRange: 'Starting at $7,500',
   areaServed: { '@type': 'Country', name: 'United States' },
@@ -243,7 +243,7 @@ const faqSchema = {
       name: 'How much does it cost to book Chris Marvel?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Speaking engagements start at $7,500 for corporate keynotes. K-12, university, and nonprofit rates are available. Pricing varies based on event type, duration, and customization. Contact Jazmine@pivottraining.us for a custom quote.',
+        text: 'Speaking engagements start at $7,500 for corporate keynotes. K-12, university, and nonprofit rates are available. Pricing varies based on event type, duration, and customization. Contact booking@chrismarvelspeaks.com for a custom quote.',
       },
     },
     {
@@ -291,7 +291,7 @@ const faqSchema = {
       name: 'How do I book Chris Marvel for my event?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Visit chrismarvelspeaks.com and fill out the booking inquiry form or email Jazmine@pivottraining.us. Provide your event date, audience size, and performance goals for a custom proposal.',
+        text: 'Visit chrismarvelspeaks.com and fill out the booking inquiry form or email booking@chrismarvelspeaks.com. Provide your event date, audience size, and performance goals for a custom proposal.',
       },
     },
   ],

@@ -63,7 +63,7 @@ export default function Home() {
         form.reset()
       }
     } catch {
-      alert('Something went wrong. Please email Jazmine@pivottraining.us directly.')
+      alert('Something went wrong. Please email booking@chrismarvelspeaks.com directly.')
     }
     setFormSubmitting(false)
   }
@@ -453,7 +453,7 @@ export default function Home() {
             </details>
             <details className="faq-item">
               <summary>How much does it cost to book Chris Marvel?</summary>
-              <p>Speaking engagements start at $7,500 for corporate keynotes. K&ndash;12, university, and nonprofit rates are available upon request. Pricing varies based on event type, duration, travel requirements, and customization. Contact Jazmine@pivottraining.us for a custom quote.</p>
+              <p>Speaking engagements start at $7,500 for corporate keynotes. K&ndash;12, university, and nonprofit rates are available upon request. Pricing varies based on event type, duration, travel requirements, and customization. Contact booking@chrismarvelspeaks.com for a custom quote.</p>
             </details>
             <details className="faq-item">
               <summary>What types of events does Chris speak at?</summary>
@@ -473,7 +473,7 @@ export default function Home() {
             </details>
             <details className="faq-item">
               <summary>How do I book Chris for my event?</summary>
-              <p>Fill out the booking inquiry form below or email Jazmine@pivottraining.us. Please include your event date, audience size, and goals. Early booking is recommended as Chris&rsquo;s calendar fills quickly.</p>
+              <p>Fill out the booking inquiry form below or email booking@chrismarvelspeaks.com. Please include your event date, audience size, and goals. Early booking is recommended as Chris&rsquo;s calendar fills quickly.</p>
             </details>
             <details className="faq-item">
               <summary>Can Chris customize his keynote for our industry?</summary>
@@ -499,7 +499,7 @@ export default function Home() {
               <li>
                 <div>
                   <span className="label">Booking Inquiries</span>
-                  <a href="mailto:Jazmine@pivottraining.us">Jazmine@pivottraining.us</a>
+                  <a href="mailto:booking@chrismarvelspeaks.com">booking@chrismarvelspeaks.com</a>
                 </div>
               </li>
               <li>
@@ -618,7 +618,7 @@ export default function Home() {
               <h4>Contact</h4>
               <div className="footer-contact-item">
                 <span className="footer-contact-icon">&#9993;</span>
-                <a href="mailto:Jazmine@pivottraining.us">Jazmine@pivottraining.us</a>
+                <a href="mailto:booking@chrismarvelspeaks.com">booking@chrismarvelspeaks.com</a>
               </div>
               <div className="footer-contact-item">
                 <span className="footer-contact-icon">&#9679;</span>

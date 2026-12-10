@@ -357,3 +357,61 @@ footer { background: var(--navy-deep); color: var(--white); padding: 60px 0 30px
   .gallery-strip img { height: 200px; }
   .stage-photo { height: 220px; }
 }
+
+/* ===== BUYER MARKETS (homepage) ===== */
+.markets { padding: 90px 0; background: var(--white); text-align: center; }
+.markets .badge { margin-bottom: 18px; }
+.markets h2 { font-family: var(--font-heading); font-size: 2.6rem; font-weight: 900; text-transform: uppercase; line-height: 1.1; color: var(--navy); margin-bottom: 14px; }
+.markets h2 .accent { color: var(--gold); }
+.markets-intro { color: var(--gray-600); max-width: 640px; margin: 0 auto 44px; line-height: 1.7; }
+.market-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 20px; text-align: left; }
+.market-card { display: flex; flex-direction: column; background: var(--off-white); border: 1px solid var(--gray-200); border-radius: 12px; padding: 30px 26px; transition: all .25s ease; color: inherit; }
+.market-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 16px 34px rgba(17,29,53,.1); }
+.market-card .market-kicker { font-family: var(--font-heading); font-size: .7rem; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+.market-card h3 { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 900; text-transform: uppercase; color: var(--navy); margin-bottom: 10px; line-height: 1.15; }
+.market-card p { font-size: .93rem; line-height: 1.6; color: var(--gray-600); margin-bottom: 18px; }
+.market-card .market-link { margin-top: auto; font-family: var(--font-heading); font-size: .78rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--navy); }
+.market-card:hover .market-link { color: var(--gold); }
+.market-card-lead { background: var(--navy-deep); border-color: var(--navy-deep); }
+.market-card-lead h3, .market-card-lead .market-link { color: var(--white); }
+.market-card-lead p { color: rgba(255,255,255,.7); }
+.market-card-lead:hover .market-link { color: var(--gold); }
+@media (max-width: 1024px) { .market-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) { .market-grid { grid-template-columns: 1fr; } .markets h2 { font-size: 2rem; } }
+
+/* ===== CREDIBILITY ===== */
+.cred-section { padding: 90px 0; background: var(--off-white); }
+.cred-section .container > .badge { margin-bottom: 18px; }
+.cred-head { text-align: center; margin-bottom: 44px; }
+.cred-head h2 { font-family: var(--font-heading); font-size: 2.6rem; font-weight: 900; text-transform: uppercase; line-height: 1.1; color: var(--navy); margin: 16px 0 12px; }
+.cred-head h2 .accent { color: var(--gold); }
+.cred-head p { color: var(--gray-600); max-width: 640px; margin: 0 auto; line-height: 1.7; }
+.cred-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cred-card { background: var(--white); border-radius: 12px; padding: 30px 28px; box-shadow: 0 10px 26px rgba(17,29,53,.06); border-top: 4px solid var(--gold); }
+.cred-card h3 { font-family: var(--font-heading); font-size: 1.05rem; font-weight: 900; text-transform: uppercase; color: var(--navy); margin-bottom: 10px; }
+.cred-card p { font-size: .93rem; line-height: 1.65; color: var(--gray-600); }
+.cred-clients { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 36px; }
+@media (max-width: 900px) { .cred-grid { grid-template-columns: 1fr; } .cred-head h2 { font-size: 2rem; } }
+
+/* ===== OPEN ITEMS FOR CHRIS (visible on preview only until filled) ===== */
+.tbd { display: inline; background: #fff4e5; color: #9a4b00; border: 1px dashed #e08a2e; border-radius: 4px; padding: 1px 6px; font-weight: 600; font-size: .92em; }
+.keynote-card .tbd, .cta-banner .tbd { background: rgba(255,170,80,.15); color: #ffc27a; border-color: #ffaa50; }
+
+/* ===== BUYER PAGES ===== */
+.buyer-hero { min-height: auto; padding: 140px 0 90px; }
+.buyer-hero .hero-content h1 { font-size: 3.1rem; }
+.buyer-hero .hero-image-container img { max-height: 560px; object-fit: cover; object-position: center top; }
+.buyer-section { padding: 90px 0; }
+.buyer-section.alt { background: var(--off-white); }
+.buyer-section h2 { font-family: var(--font-heading); font-size: 2.4rem; font-weight: 900; text-transform: uppercase; line-height: 1.1; color: var(--navy); margin: 16px 0 16px; }
+.buyer-section h2 .accent { color: var(--gold); }
+.buyer-section .lead { color: var(--gray-600); max-width: 720px; line-height: 1.75; margin-bottom: 36px; font-size: 1.02rem; }
+.buyer-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; max-width: 900px; }
+.buyer-list li { position: relative; padding-left: 26px; line-height: 1.6; color: var(--gray-800); }
+.buyer-list li::before { content: ''; position: absolute; left: 0; top: .55em; width: 10px; height: 10px; border-radius: 2px; background: var(--gold); }
+.downloads { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 8px; }
+.other-markets { padding: 60px 0; background: var(--white); text-align: center; border-top: 1px solid var(--gray-200); }
+.other-markets p { font-family: var(--font-heading); font-size: .8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--navy); margin-bottom: 18px; }
+.other-markets .downloads { justify-content: center; }
+@media (max-width: 768px) { .buyer-hero { padding: 110px 0 60px; } .buyer-hero .hero-content h1 { font-size: 2.2rem; } .buyer-list { grid-template-columns: 1fr; } .buyer-section h2 { font-size: 1.9rem; } }
+section[id], header[id] { scroll-margin-top: 72px; }

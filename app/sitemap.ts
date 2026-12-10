@@ -6,6 +6,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: baseUrl, lastModified: lastMod, changeFrequency: 'monthly', priority: 1 },
+    { url: `${baseUrl}/corporate`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.98 },
+    { url: `${baseUrl}/education`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.95 },
+    { url: `${baseUrl}/sports`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.95 },
+    { url: `${baseUrl}/media`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/youth-athlete-leadership`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/captains-room`, lastModified: lastMod, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/about`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.95 },
@@ -20,7 +24,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/#about`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/#standard`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/#keynotes`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.9 },
-    { url: `${baseUrl}/#testimonials`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/#faq`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${baseUrl}/#contact`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.9 },
   ]

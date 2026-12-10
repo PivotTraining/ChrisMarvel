@@ -3,11 +3,11 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   metadataBase: new URL('https://chrismarvelspeaks.com'),
   title: {
-    default: 'Chris Marvel — Performance Strategist & Keynote Speaker | Increase Engagement & Drive Results',
+    default: 'Chris Marvel Davis | Human Performance Strategist, Keynote Speaker & Author',
     template: '%s | Chris Marvel Speaks',
   },
   description:
-    'Book Chris Marvel — performance strategist and keynote speaker who helps organizations, schools, and universities increase engagement, elevate thinking, and drive measurable performance outcomes. Corporate keynotes, workshops, and training programs starting at $7,500.',
+    'Book Chris Marvel Davis, human performance strategist, keynote speaker and author, for sales kickoffs, conventions and executive retreats, with dedicated programs for education, sports and media. Custom quotes.',
   keywords: [
     'Chris Marvel',
     'Chris Marvel speaker',
@@ -35,7 +35,6 @@ export const metadata: Metadata = {
     'student success speaker',
     'NFL performance coach',
     'The What If Effect',
-    'Pivot Training and Development',
     'burnout speaker',
     'resilience speaker',
     'emotional regulation speaker',
@@ -49,16 +48,16 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Christopher "Chris Marvel" Davis', url: 'https://chrismarvelspeaks.com' }],
   creator: 'Chris Marvel Davis',
-  publisher: 'Pivot Training & Development',
+  publisher: 'Chris Marvel Davis',
   category: 'Professional Speaker',
-  classification: 'Performance Strategist, Keynote Speaker, Workforce & Student Performance',
+  classification: 'Human Performance Strategist, Keynote Speaker, Author',
   alternates: {
     canonical: 'https://chrismarvelspeaks.com',
   },
   openGraph: {
-    title: 'Chris Marvel — Performance Strategist & Keynote Speaker',
+    title: 'Chris Marvel Davis | Human Performance Strategist, Keynote Speaker & Author',
     description:
-      'I partner with organizations, schools, and universities that are losing performance due to disengagement and burnout — and we fix that by rebuilding how people think, respond, and perform when it matters most.',
+      'Keynotes and workshops on performance under pressure for corporate, education, sports and media audiences. Ideas that move the conversation forward.',
     type: 'website',
     locale: 'en_US',
     url: 'https://chrismarvelspeaks.com',
@@ -68,16 +67,16 @@ export const metadata: Metadata = {
         url: '/images/og-card.jpg',
         width: 1200,
         height: 630,
-        alt: 'Chris Marvel — Performance Strategist and Keynote Speaker',
+        alt: 'Chris Marvel Davis, human performance strategist, keynote speaker and author',
         type: 'image/jpeg',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Chris Marvel — Performance Strategist & Keynote Speaker',
+    title: 'Chris Marvel Davis | Human Performance Strategist, Keynote Speaker & Author',
     description:
-      'I help organizations, schools, and universities increase engagement and performance by teaching people how to think, regulate, and execute under pressure.',
+      'Keynotes and workshops on performance under pressure for corporate, education, sports and media audiences.',
     images: ['/images/og-card.jpg'],
     creator: '@chrismarvel',
   },
@@ -117,9 +116,9 @@ const personSchema = {
   givenName: 'Christopher',
   familyName: 'Davis',
   additionalName: 'Chris Marvel',
-  jobTitle: 'Performance Strategist & Keynote Speaker',
+  jobTitle: 'Human Performance Strategist, Keynote Speaker & Author',
   description:
-    'Chris Marvel is a performance strategist and keynote speaker who uses psychology, behavioral science, and real-world application to help organizations and institutions increase engagement, elevate thinking, and drive measurable performance outcomes.',
+    'Chris Marvel Davis is a human performance strategist, keynote speaker and author. His talks focus on how people think, decide and perform under pressure.',
   url: 'https://chrismarvelspeaks.com',
   mainEntityOfPage: 'https://chrismarvelspeaks.com/about',
   image: 'https://chrismarvelspeaks.com/images/hero-headshot.jpg',
@@ -158,7 +157,7 @@ const personSchema = {
   ],
   hasOccupation: {
     '@type': 'Occupation',
-    name: 'Performance Strategist & Keynote Speaker',
+    name: 'Human Performance Strategist, Keynote Speaker & Author',
     description: 'Performance strategist using psychology and behavioral science to help organizations increase engagement and drive measurable outcomes',
     occupationLocation: { '@type': 'Country', name: 'United States' },
     skills: 'Keynote Speaking, Workshop Facilitation, Corporate Training, Performance Development, Student Assemblies',
@@ -193,7 +192,6 @@ const serviceSchema = {
   url: 'https://chrismarvelspeaks.com',
   email: 'booking@chrismarvelspeaks.com',
   image: 'https://chrismarvelspeaks.com/images/hero-headshot.jpg',
-  priceRange: 'Starting at $7,500',
   areaServed: { '@type': 'Country', name: 'United States' },
   provider: { '@id': 'https://chrismarvelspeaks.com/#person' },
   serviceType: ['Keynote Speaking', 'Corporate Workshop', 'Performance Development Training', 'K-12 Professional Development', 'University Student Success Programs'],
@@ -243,7 +241,7 @@ const faqSchema = {
       name: 'How much does it cost to book Chris Marvel?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Speaking engagements start at $7,500 for corporate keynotes. K-12, university, and nonprofit rates are available. Pricing varies based on event type, duration, and customization. Contact booking@chrismarvelspeaks.com for a custom quote.',
+        text: 'Every engagement is quoted to its format, audience size, location and travel. Contact booking@chrismarvelspeaks.com for a custom quote.',
       },
     },
     {
@@ -259,7 +257,7 @@ const faqSchema = {
       name: 'What makes Chris Marvel different from other speakers?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most speakers inspire temporarily and focus on awareness. Chris Marvel installs systems, changes behavior, and drives performance outcomes. He uses psychology, behavioral science, and real-world application to deliver a performance system that transforms how people think, behave, and execute.',
+        text: 'Every keynote starts with a conversation about what the room is carrying, and Chris builds it around tools people can use the same week, grounded in psychology and behavioral science.',
       },
     },
     {
@@ -275,7 +273,7 @@ const faqSchema = {
       name: 'What organizations has Chris Marvel worked with?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Chris has worked with Johnson & Johnson, Cleveland Metropolitan School District, Clark County Schools, Head Start, and professional athletes from the NFL and NBA including Lamar Odom, Terrell Owens, and Ted Ginn Jr.',
+        text: 'Johnson & Johnson, CUNY, the Cleveland Metropolitan School District, Head Start networks and the Boys & Girls Club. He has coached professional athletes one on one, including serving as personal development coach to Terrell Owens and life coach to Lamar Odom.',
       },
     },
     {
@@ -293,34 +291,6 @@ const faqSchema = {
         '@type': 'Answer',
         text: 'Visit chrismarvelspeaks.com and fill out the booking inquiry form or email booking@chrismarvelspeaks.com. Provide your event date, audience size, and performance goals for a custom proposal.',
       },
-    },
-  ],
-}
-
-/* ===== STRUCTURED DATA — REVIEWS / TESTIMONIALS ===== */
-const reviewSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  '@id': 'https://chrismarvelspeaks.com/#person',
-  name: 'Chris Marvel Davis',
-  review: [
-    {
-      '@type': 'Review',
-      author: { '@type': 'Organization', name: 'Johnson & Johnson' },
-      reviewBody: 'Chris doesn\'t just inspire — he installs systems. Our leadership team walked away with actionable strategies they started implementing the same week. Engagement scores improved within the quarter.',
-      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-    },
-    {
-      '@type': 'Review',
-      author: { '@type': 'Organization', name: 'Cleveland Metropolitan School District' },
-      reviewBody: 'The way Chris reframed performance for our educators was a game-changer. Our teachers finally had a system for managing pressure. Absenteeism dropped and classroom engagement went up within one semester.',
-      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
-    },
-    {
-      '@type': 'Review',
-      author: { '@type': 'Organization', name: 'Clark County School District' },
-      reviewBody: 'We brought Chris in for our annual staff development day and the feedback was overwhelming. Staff rated his session the highest of any professional development we\'ve offered in five years.',
-      reviewRating: { '@type': 'Rating', ratingValue: '5', bestRating: '5' },
     },
   ],
 }
@@ -368,13 +338,11 @@ const breadcrumbSchema = {
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://chrismarvelspeaks.com' },
-    { '@type': 'ListItem', position: 2, name: 'About Chris Marvel', item: 'https://chrismarvelspeaks.com/#about' },
-    { '@type': 'ListItem', position: 3, name: 'The Standard', item: 'https://chrismarvelspeaks.com/#standard' },
-    { '@type': 'ListItem', position: 4, name: 'Keynote Topics', item: 'https://chrismarvelspeaks.com/#keynotes' },
-    { '@type': 'ListItem', position: 5, name: 'Speaker Reel', item: 'https://chrismarvelspeaks.com/#reel' },
-    { '@type': 'ListItem', position: 6, name: 'The What If Effect Book', item: 'https://chrismarvelspeaks.com/#book' },
-    { '@type': 'ListItem', position: 7, name: 'Testimonials', item: 'https://chrismarvelspeaks.com/#testimonials' },
-    { '@type': 'ListItem', position: 8, name: 'Book Chris to Speak', item: 'https://chrismarvelspeaks.com/#contact' },
+    { '@type': 'ListItem', position: 2, name: 'Corporate & Enterprise', item: 'https://chrismarvelspeaks.com/corporate' },
+    { '@type': 'ListItem', position: 3, name: 'Education', item: 'https://chrismarvelspeaks.com/education' },
+    { '@type': 'ListItem', position: 4, name: 'Sports & Athletics', item: 'https://chrismarvelspeaks.com/sports' },
+    { '@type': 'ListItem', position: 5, name: 'Media & Partnerships', item: 'https://chrismarvelspeaks.com/media' },
+    { '@type': 'ListItem', position: 6, name: 'Book Chris', item: 'https://chrismarvelspeaks.com/#contact' },
   ],
 }
 
@@ -398,7 +366,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Structured Data — FAQ */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
         {/* Structured Data — Reviews */}
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(reviewSchema) }} />
         {/* Structured Data — Book */}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(bookSchema) }} />
         {/* Structured Data — Breadcrumbs */}

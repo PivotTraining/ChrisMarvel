@@ -453,12 +453,12 @@ nav.scrolled { background: rgba(10,16,32,.97); border-bottom-color: rgba(201,168
 
 /* ---------- HERO (split bleed) ---------- */
 .x-hero { position: relative; min-height: 100vh; background: var(--ink); color: #fff; display: flex; flex-direction: column; padding-top: 72px; overflow: hidden; }
-.x-hero-media { position: absolute; top: 0; right: 0; bottom: 0; width: 54%; }
+.x-hero-media { position: absolute; top: 0; right: 0; bottom: 0; width: 50%; }
 .x-hero-media img { width: 100%; height: 100%; object-fit: cover; }
 .x-hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--ink) 0%, rgba(10,16,32,.55) 28%, rgba(10,16,32,0) 60%), linear-gradient(0deg, var(--ink) 0%, rgba(10,16,32,0) 35%); }
 .x-hero-body { position: relative; z-index: 2; flex: 1; display: flex; align-items: center; }
-.x-hero-copy { max-width: 720px; padding: 60px 0 40px; }
-.x-hero h1 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(4.4rem, 11vw, 10.5rem); line-height: .84; letter-spacing: 1px; margin-bottom: 28px; }
+.x-hero-copy { max-width: 600px; padding: 60px 0 40px; }
+.x-hero h1 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(4.2rem, 8.2vw, 8.2rem); line-height: .86; letter-spacing: 1px; margin-bottom: 28px; }
 .x-hero h1 .accent { color: var(--gold); display: block; }
 .x-hero-tagline { font-family: var(--font-heading); font-size: clamp(1.15rem, 2vw, 1.5rem); font-weight: 600; margin-bottom: 18px; }
 .x-hero-desc { font-size: 1.05rem; line-height: 1.75; color: rgba(255,255,255,.72); max-width: 560px; margin-bottom: 36px; }

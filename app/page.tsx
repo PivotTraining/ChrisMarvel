@@ -120,7 +120,7 @@ export default function Home() {
         <div className="container">
           <div className="x-keynotes-head">
             <div>
-              <span className="x-eyebrow">Signature Keynotes</span>
+              <span className="x-eyebrow">Seven Keynotes</span>
               <h2 className="x-h2">Signature <span className="accent">Keynotes</span></h2>
             </div>
             <p className="x-lead">Every keynote is shaped to the room before Chris arrives. {FORMATS}</p>

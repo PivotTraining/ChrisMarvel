@@ -23,7 +23,7 @@ export default function EducationPage() {
           He speaks to educators and leaders, and he has a talk written for students themselves.
         </p>
       }
-      image={{ src: '/images/about-presenting.jpg', alt: 'Chris Marvel Davis speaking to a room of learners seated at long training-room desks', width: 1400, height: 2489 }}
+      image={{ src: '/images/about-presenting.jpg', alt: 'Chris Marvel Davis speaking to a room of learners seated at long training-room desks', width: 1400, height: 2489, focus: '22% 40%' }}
       needsHeading={<>Staff, Leaders and <span className="accent">Students</span></>}
       needsLead={<p>Sessions are built around what your staff or students are actually carrying this year, not a topic chosen months in advance.</p>}
       needs={[

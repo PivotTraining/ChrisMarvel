@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 const links = [
   { href: '/corporate', label: 'Corporate' },
@@ -14,8 +14,15 @@ const links = [
 
 export default function SiteNav({ bookHref = '#contact' }: { bookHref?: string }) {
   const [open, setOpen] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
   return (
-    <nav id="navbar" className={open ? 'open' : ''} aria-label="Main navigation">
+    <nav id="navbar" className={`${open ? 'open' : ''}${scrolled ? ' scrolled' : ''}`} aria-label="Main navigation">
       <div className="container">
         <a href="/" className="nav-logo" aria-label="Chris Marvel Davis homepage">
           Chris<img src="/images/chris-marvel-logo.png" alt="" className="nav-logo-icon" width={28} height={28} /><span>Marvel</span>

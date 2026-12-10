@@ -4,14 +4,17 @@ import SiteFooter from './_components/SiteFooter'
 import BookingForm from './_components/BookingForm'
 import KeynoteCards from './_components/KeynoteCards'
 import FadeIn from './_components/FadeIn'
+import ReelPlayer from './_components/ReelPlayer'
 import { FORMATS } from './_components/keynotes'
 
 const MARKETS = [
-  { href: '/corporate', kicker: 'Lead market', title: 'Corporate & Enterprise', body: 'Sales kickoffs, conventions and executive retreats.', lead: true },
-  { href: '/education', kicker: 'Education', title: 'Education', body: 'Schools, universities and professional development.' },
-  { href: '/sports', kicker: 'Sports', title: 'Sports & Athletics', body: 'Athlete development and competitive performance.' },
-  { href: '/media', kicker: 'Media', title: 'Media & Partnerships', body: 'Hosting, interviews and featured conversations.' },
+  { href: '/corporate', title: 'Corporate & Enterprise', body: 'Sales kickoffs, conventions and executive retreats.', lead: true },
+  { href: '/education', title: 'Education', body: 'Schools, universities and professional development.' },
+  { href: '/sports', title: 'Sports & Athletics', body: 'Athlete development and competitive performance.' },
+  { href: '/media', title: 'Media & Partnerships', body: 'Hosting, interviews and featured conversations.' },
 ]
+
+const PROOF = ['Johnson & Johnson', 'Terrell Owens', 'Lamar Odom', 'CUNY', 'Cleveland Metropolitan School District', 'Head Start', 'Boys & Girls Club']
 
 export default function Home() {
   return (
@@ -20,87 +23,140 @@ export default function Home() {
       <SiteNav />
 
       {/* ===== HERO ===== */}
-      <header className="hero" id="home">
-        <div className="container">
-          <div className="hero-content">
-            <span className="badge badge-gold">Human Performance Strategist &middot; Keynote Speaker &middot; Author</span>
-            <h1>Chris Marvel <span className="accent">Davis</span></h1>
-            <p className="hero-tagline">Ideas that move the conversation forward.</p>
-            <p className="hero-description">
-              Chris helps organizations get better performance from their people under pressure. He speaks at sales kickoffs,
-              conventions and executive retreats, and he brings the same work to schools, universities, athletes and live audiences.
-            </p>
-            <div className="hero-buttons">
-              <a href="/corporate" className="btn btn-gold">Corporate &amp; Enterprise</a>
-              <a href="https://youtu.be/AAAURVaEE48?si=4LKNwd9qRLYzhkNp" target="_blank" rel="noopener noreferrer" className="btn btn-outline-white">Watch the Speaker Reel</a>
+      <header className="x-hero" id="home">
+        <div className="x-hero-media">
+          <img
+            src="/images/about-portrait.jpg"
+            alt="Black-and-white portrait of Chris Marvel Davis seated in an armchair, hands clasped, in an open-collared white shirt"
+            width={1200}
+            height={1759}
+            loading="eager"
+            style={{ objectPosition: 'center 18%' }}
+          />
+        </div>
+        <div className="x-hero-body">
+          <div className="container">
+            <div className="x-hero-copy">
+              <span className="x-eyebrow">Human Performance Strategist &middot; Keynote Speaker &middot; Author</span>
+              <h1>Chris Marvel <span className="accent">Davis</span></h1>
+              <p className="x-hero-tagline">Ideas that move the conversation forward.</p>
+              <div className="x-hero-desc">
+                <p>
+                  Chris helps organizations get better performance from their people under pressure. He speaks at sales kickoffs,
+                  conventions and executive retreats, and he brings the same work to schools, universities, athletes and live audiences.
+                </p>
+              </div>
+              <div className="x-hero-buttons">
+                <a href="#contact" className="btn btn-gold">Request a Custom Quote</a>
+                <a href="#reel" className="btn btn-ghost btn-play">Watch the Reel</a>
+              </div>
             </div>
           </div>
-          <div className="hero-image-container">
-            <img
-              src="/images/hero-headshot.jpg"
-              alt="Chris Marvel Davis holding a microphone and giving a thumbs-up while presenting in front of a projected slide"
-              width={1400}
-              height={1419}
-              loading="eager"
-            />
-          </div>
         </div>
-      </header>
-
-      {/* ===== FOUR BUYER PATHWAYS ===== */}
-      <section className="markets" id="markets" aria-label="Who Chris works with">
-        <div className="container">
-          <span className="badge badge-navy">One Speaker, Four Audiences</span>
-          <h2>Find the Right <span className="accent">Room</span></h2>
-          <p className="markets-intro">Each audience has its own page with the talks, experience and booking details that fit it.</p>
-          <div className="market-grid">
-            {MARKETS.map((m) => (
-              <a key={m.href} href={m.href} className={`market-card${m.lead ? ' market-card-lead' : ''}`}>
-                <span className="market-kicker">{m.kicker}</span>
-                <h3>{m.title}</h3>
-                <p>{m.body}</p>
-                <span className="market-link">Explore &rarr;</span>
+        <div className="x-rail" role="navigation" aria-label="Who Chris works with">
+          <div className="container">
+            {MARKETS.map((m, i) => (
+              <a key={m.href} href={m.href} className={m.lead ? 'lead' : undefined}>
+                <span className="num">0{i + 1}</span>
+                <span className="t">{m.title}</span>
+                <span className="d">{m.body}</span>
+                <span className="go">Explore &rarr;</span>
               </a>
             ))}
           </div>
         </div>
+      </header>
+
+      {/* ===== PROOF MARQUEE ===== */}
+      <section className="x-marquee" aria-label="Organizations and athletes Chris has worked with">
+        <div className="x-marquee-track" aria-hidden="true">
+          {[...PROOF, ...PROOF].map((p, i) => <span key={i}>{p}</span>)}
+        </div>
+        <p className="x-marquee-label">{PROOF.join(', ')}</p>
       </section>
 
-      {/* ===== TRUSTED BY BAR ===== */}
-      <section className="trusted-bar" aria-label="Organizations Chris has worked with">
+      {/* ===== EXPERIENCE ===== */}
+      <section className="x-section x-exp" id="experience" aria-label="Corporate and professional athlete experience">
         <div className="container">
-          <div className="trusted-bar-label">Organizations and Athletes Chris Has Worked With</div>
-          <div className="trusted-logos">
-            <span>Johnson &amp; Johnson</span>
-            <span>CUNY</span>
-            <span>Cleveland Metro Schools</span>
-            <span>Head Start</span>
-            <span>NFL / NBA Athletes</span>
+          <div className="x-exp-photo fade-in">
+            <img src="/images/hero-headshot.jpg" alt="Chris Marvel Davis holding a microphone and giving a thumbs-up while presenting in front of a projected slide" width={1400} height={1419} loading="lazy" />
+          </div>
+          <div>
+            <span className="x-eyebrow">Experience</span>
+            <h2 className="x-h2">From the Boardroom to the <span className="accent">Locker Room</span></h2>
+            <p className="x-lead">
+              For fifteen years Chris ran an executive and leadership coaching practice, working one on one with senior leaders and with
+              professional athletes in the NFL and NBA.
+            </p>
+            <div className="x-names">
+              <div className="x-name"><h3>Johnson &amp; Johnson</h3><p>Johnson &amp; Johnson retained Chris to train its teams.</p></div>
+              <div className="x-name"><h3>Terrell Owens</h3><p>Chris served as personal development coach to Terrell Owens, NFL Hall of Fame wide receiver.</p></div>
+              <div className="x-name"><h3>Lamar Odom</h3><p>Chris served as life coach to Lamar Odom, two-time NBA champion.</p></div>
+            </div>
+          </div>
+        </div>
+        <div className="container">
+          <div className="x-stats">
+            <div className="x-stat"><b>15<em>yrs</em></b><span>Coaching practice</span></div>
+            <div className="x-stat"><b>10<em>+</em></b><span>Years training teams</span></div>
+            <div className="x-stat"><b>7</b><span>Signature keynotes</span></div>
+            <div className="x-stat"><b>3</b><span>Published books</span></div>
           </div>
         </div>
       </section>
 
-      {/* ===== CREDIBILITY ===== */}
-      <section className="cred-section" id="experience" aria-label="Corporate and professional athlete experience">
+      {/* ===== SPEAKER REEL ===== */}
+      <section className="x-section x-dark x-reel" id="reel" aria-label="Speaker reel">
         <div className="container">
-          <div className="cred-head">
-            <span className="badge badge-gold">Experience</span>
-            <h2>From the Boardroom to the <span className="accent">Locker Room</span></h2>
-            <p>For fifteen years Chris ran an executive and leadership coaching practice, working one on one with senior leaders and with professional athletes in the NFL and NBA.</p>
+          <span className="x-eyebrow center">See Chris in Action</span>
+          <h2 className="x-h2">Speaker <span className="accent">Reel</span></h2>
+          <p className="x-lead">Chris on stage with organizations, schools and universities.</p>
+          <ReelPlayer />
+        </div>
+      </section>
+
+      {/* ===== KEYNOTES ===== */}
+      <section className="x-section x-dark" id="keynotes" style={{ background: 'var(--ink-2)' }} aria-label="Signature keynotes">
+        <div className="container">
+          <div className="x-keynotes-head">
+            <div>
+              <span className="x-eyebrow">Signature Keynotes</span>
+              <h2 className="x-h2">Signature <span className="accent">Keynotes</span></h2>
+            </div>
+            <p className="x-lead">Every keynote is shaped to the room before Chris arrives. {FORMATS}</p>
           </div>
-          <div className="cred-grid">
-            <article className="cred-card fade-in">
-              <h3>Johnson &amp; Johnson</h3>
-              <p>Johnson &amp; Johnson retained Chris to train its teams.</p>
-            </article>
-            <article className="cred-card fade-in">
-              <h3>Terrell Owens</h3>
-              <p>Chris served as personal development coach to Terrell Owens, NFL Hall of Fame wide receiver.</p>
-            </article>
-            <article className="cred-card fade-in">
-              <h3>Lamar Odom</h3>
-              <p>Chris served as life coach to Lamar Odom, two-time NBA champion.</p>
-            </article>
+          <KeynoteCards ids={['pressure', 'pivot', 'pinkLemon', 'invisible', 'whatIf', 'bat', 'nextPlay']} />
+          <div className="x-kn-foot">
+            <p>
+              <strong style={{ color: '#fff' }}>Custom programs and workshops.</strong> Multi-session programs built around your organization: manager development,
+              student success programs such as TRIO and First-Year Experience, and K&ndash;12 professional development.
+            </p>
+            <a href="#contact" className="btn btn-gold">Request a Custom Quote</a>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== PHOTO MOSAIC ===== */}
+      <section className="x-mosaic" aria-label="Photos of Chris Marvel Davis speaking">
+        <figure><img src="/images/gallery-ballroom.jpg" alt="Chris Marvel Davis with a microphone addressing an audience at banquet tables in a hotel ballroom" loading="lazy" style={{ objectPosition: '20% center' }} /></figure>
+        <figure><img src="/images/gallery-stage.jpg" alt="Chris Marvel Davis speaking to an audience seated at round tables" loading="lazy" style={{ objectPosition: '75% center' }} /></figure>
+        <figure><img src="/images/about-presenting.jpg" alt="Chris Marvel Davis speaking with a microphone to a group seated at training-room desks" loading="lazy" style={{ objectPosition: '20% 35%' }} /></figure>
+      </section>
+
+      {/* ===== THE STANDARD ===== */}
+      <section className="x-section x-bone" id="standard" aria-label="The standard Chris holds himself to">
+        <div className="container">
+          <span className="x-eyebrow">The Standard</span>
+          <h2 className="x-h2">If nothing is different by Monday, <span className="accent">it didn&rsquo;t work</span></h2>
+          <p className="x-lead">
+            Most organizations answer a strained team by buying something people can attend. A wellness week or a poster with a hotline on it
+            is fine on its own. The problem comes when it replaces changing the thing that made it necessary.
+          </p>
+          <div className="x-cols">
+            <div className="x-col fade-in"><span className="n">01</span><h3>Name what&rsquo;s actually happening</h3><p>Every booking starts with a conversation about what the room is carrying, so the talk is built for your people and not pulled off a shelf.</p></div>
+            <div className="x-col fade-in"><span className="n">02</span><h3>Give them something to run on</h3><p>Psychology and behavioral science, applied to the pressure people are under right now, so they leave with something they can use on Monday.</p></div>
+            <div className="x-col fade-in"><span className="n">03</span><h3>Equip the person closest to them</h3><p>A strategy is delivered by the manager, the principal or the coach in the room. Chris makes sure that layer has what it needs.</p></div>
+            <div className="x-col fade-in"><span className="n">04</span><h3>Show what moved</h3><p>Where it fits, a short baseline before and after shows what changed, so you can see the result for yourself.</p></div>
           </div>
         </div>
       </section>
@@ -128,14 +184,14 @@ export default function Home() {
       </section>
 
       {/* ===== ABOUT ===== */}
-      <section className="mission" id="about" aria-label="About Chris Marvel Davis">
+      <section className="x-section x-about" id="about" aria-label="About Chris Marvel Davis">
         <div className="container">
-          <div className="mission-content">
-            <span className="badge badge-gold">About Chris</span>
-            <h2>From the Inner City<br />To the <span className="accent">Main Stage</span></h2>
+          <div>
+            <span className="x-eyebrow">About Chris</span>
+            <h2 className="x-h2">From the Inner City to the <span className="accent">Main Stage</span></h2>
             <p>
-              Chris Marvel Davis was raised in <strong>Cleveland, Ohio</strong>, in an era shaped by inner-city drugs, violence and economic uncertainty.
-              He went on to become a <strong>college graduate</strong>, a <strong>published author</strong>, a <strong>business owner</strong> and a <strong>family man</strong>.
+              Chris Marvel Davis was raised in Cleveland, Ohio, in an era shaped by inner-city drugs, violence and economic uncertainty.
+              He went on to become a college graduate, a published author, a business owner and a family man.
             </p>
             <p>
               Today he is a human performance strategist, keynote speaker and author. He holds a master&rsquo;s degree in psychology and has more than ten years
@@ -143,101 +199,20 @@ export default function Home() {
               and he gives audiences tools they can use the same week.
             </p>
             <p>
-              He has written three books: <a href="/pinklemon"><strong>The Pink Lemon</strong></a>, <a href="/book/what-if-effect"><strong>The What If Effect</strong></a> and{' '}
-              <a href="/book/love-laws"><strong>Love Laws</strong></a>. He lives in Atlanta with his wife, Jazmine, and their three sons.
+              He has written three books: <a href="/pinklemon">The Pink Lemon</a>, <a href="/book/what-if-effect">The What If Effect</a> and{' '}
+              <a href="/book/love-laws">Love Laws</a>. He lives in Atlanta with his wife, Jazmine, and their three sons.
             </p>
-            <div className="credentials-row">
-              <span className="credential-tag">M.S. Psychology</span>
-              <span className="credential-tag">Human Performance Strategist</span>
-              <span className="credential-tag">Author of Three Books</span>
-              <span className="credential-tag">10+ Years Training Teams</span>
-              <span className="credential-tag">NFL / NBA Athlete Coach</span>
+            <div className="x-tags">
+              <span>M.S. Psychology</span>
+              <span>Human Performance Strategist</span>
+              <span>Author of Three Books</span>
+              <span>NFL / NBA Athlete Coach</span>
             </div>
-            <a href="/about" className="btn btn-navy" style={{ marginTop: '32px' }}>Full Bio</a>
+            <a href="/about" className="btn btn-navy">Full Bio</a>
           </div>
-          <div className="mission-image">
-            <img src="/images/about-portrait.jpg" alt="Black-and-white portrait of Chris Marvel Davis seated in an armchair, hands clasped, in an open-collared white shirt" loading="lazy" width={1200} height={1759} />
+          <div className="x-about-photo fade-in">
+            <img src="/images/about-presenting.jpg" alt="Chris Marvel Davis walking the front of a training room with a microphone" loading="lazy" width={1400} height={2489} />
           </div>
-        </div>
-      </section>
-
-      {/* ===== FULL-WIDTH STAGE PHOTO ===== */}
-      <div className="stage-photo" role="img" aria-label="Chris Marvel Davis speaking to a seated audience during a professional development session">
-        <img src="/images/gallery-stage.jpg" alt="Chris Marvel Davis speaking to an audience seated at round tables" loading="lazy" />
-      </div>
-
-      {/* ===== THE STANDARD ===== */}
-      <section className="keynotes" id="standard" aria-label="The standard Chris holds himself to">
-        <div className="container">
-          <span className="badge badge-gold">The Standard</span>
-          <h2>If nothing is different by Monday, <span className="accent">it didn&rsquo;t work</span></h2>
-          <p className="keynotes-subtitle">
-            Most organizations answer a strained team by buying something people can attend. A wellness week or a poster with a hotline on it
-            is fine on its own. The problem comes when it replaces changing the thing that made it necessary.
-          </p>
-          <div className="keynote-grid">
-            <article className="keynote-card fade-in">
-              <div className="keynote-card-icon" aria-hidden="true">&#128172;</div>
-              <h3>Name what&rsquo;s actually happening</h3>
-              <p>Every booking starts with a conversation about what the room is carrying, so the talk is built for your people and not pulled off a shelf.</p>
-            </article>
-            <article className="keynote-card fade-in">
-              <div className="keynote-card-icon" aria-hidden="true">&#129504;</div>
-              <h3>Give them something to run on</h3>
-              <p>Psychology and behavioral science, applied to the pressure people are under right now, so they leave with something they can <strong>use on Monday</strong>.</p>
-            </article>
-            <article className="keynote-card fade-in">
-              <div className="keynote-card-icon" aria-hidden="true">&#128101;</div>
-              <h3>Equip the person closest to them</h3>
-              <p>A strategy is delivered by the manager, the principal or the coach in the room. Chris makes sure that layer has what it needs.</p>
-            </article>
-            <article className="keynote-card fade-in">
-              <div className="keynote-card-icon" aria-hidden="true">&#128202;</div>
-              <h3>Show what moved</h3>
-              <p>Where it fits, a short baseline before and after shows what changed, so you can see the result for yourself.</p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== PHOTO GALLERY STRIP ===== */}
-      <section className="photo-gallery" aria-label="Photos of Chris Marvel Davis speaking">
-        <div className="gallery-strip">
-          <img src="/images/gallery-workshop.jpg" alt="Chris Marvel Davis presenting beside a projected slide in a wood-paneled conference room" loading="lazy" width={400} height={300} />
-          <img src="/images/gallery-ballroom.jpg" alt="Chris Marvel Davis with a microphone addressing an audience at banquet tables in a hotel ballroom" loading="lazy" width={400} height={300} />
-          <img src="/images/gallery-education.jpg" alt="Chris Marvel Davis speaking to a room of educators at a Head Start professional development day" loading="lazy" width={400} height={300} />
-          <img src="/images/about-presenting.jpg" alt="Chris Marvel Davis speaking with a microphone to a group seated at training-room desks" loading="lazy" width={400} height={300} />
-        </div>
-      </section>
-
-      {/* ===== KEYNOTES ===== */}
-      <section className="keynotes" id="keynotes" aria-label="Signature keynotes">
-        <div className="container">
-          <span className="badge badge-gold">Signature Keynotes</span>
-          <h2>Signature <span className="accent">Keynotes</span></h2>
-          <p className="keynotes-subtitle">Every keynote is shaped to the room before Chris arrives. {FORMATS}</p>
-          <KeynoteCards ids={['pressure', 'pivot', 'pinkLemon', 'invisible', 'whatIf', 'bat', 'nextPlay']} />
-          <div className="keynote-grid" style={{ marginTop: -20 }}>
-            <article className="keynote-card fade-in">
-              <div className="keynote-card-icon" aria-hidden="true">&#128736;</div>
-              <h3>Custom Programs &amp; Workshops</h3>
-              <p>Multi-session programs built around your organization: manager development, student success programs such as TRIO and First-Year Experience, and K&ndash;12 professional development.</p>
-            </article>
-          </div>
-          <a href="#contact" className="btn btn-gold">Request a Custom Quote</a>
-        </div>
-      </section>
-
-      {/* ===== SPEAKER REEL ===== */}
-      <section className="reel-section" id="reel" aria-label="Speaker reel">
-        <div className="container">
-          <span className="badge badge-navy">See Chris in Action</span>
-          <h2>Speaker <span className="accent">Reel</span></h2>
-          <p className="reel-subtitle">See Chris on stage with organizations, schools and universities.</p>
-          <a href="https://youtu.be/AAAURVaEE48?si=4LKNwd9qRLYzhkNp" target="_blank" rel="noopener noreferrer" className="reel-container" aria-label="Watch the speaker reel on YouTube">
-            <img src="/images/gallery-stage.jpg" alt="Watch Chris Marvel Davis's speaker reel" loading="lazy" />
-            <div className="play-btn" aria-hidden="true"></div>
-          </a>
         </div>
       </section>
 
@@ -277,30 +252,31 @@ export default function Home() {
       </section>
 
       {/* ===== TALENT MATERIALS ===== */}
-      <section className="buyer-section" id="materials" aria-label="Downloadable talent materials">
-        <div className="container" style={{ textAlign: 'center' }}>
-          <span className="badge badge-navy">For Event Planners</span>
-          <h2>Talent <span className="accent">Materials</span></h2>
-          <p className="lead" style={{ margin: '0 auto 28px' }}>Share these with your team or committee.</p>
-          <div className="downloads" style={{ justifyContent: 'center' }}>
-            <a href="/downloads/chris-marvel-enterprise-one-sheet.pdf" className="btn btn-navy" target="_blank" rel="noopener">Enterprise One-Sheet (PDF)</a>
-            <a href="/downloads/chris-marvel-talent-portfolio.pdf" className="btn btn-navy" target="_blank" rel="noopener">Talent Portfolio (PDF)</a>
+      <section className="x-section x-dark" id="materials" aria-label="Downloadable talent materials">
+        <div className="container">
+          <span className="x-eyebrow">For Event Planners</span>
+          <h2 className="x-h2">Talent <span className="accent">Materials</span></h2>
+          <p className="x-lead">Share these with your team or committee.</p>
+          <div className="x-downloads">
+            <a href="/downloads/chris-marvel-enterprise-one-sheet.pdf" className="x-dl" target="_blank" rel="noopener"><span><b>Enterprise One-Sheet</b><small>One page for decision makers and committees</small></span><span className="arrow">PDF &darr;</span></a>
+            <a href="/downloads/chris-marvel-talent-portfolio.pdf" className="x-dl" target="_blank" rel="noopener"><span><b>Talent Portfolio</b><small>Bio, keynotes, experience and booking details</small></span><span className="arrow">PDF &darr;</span></a>
           </div>
         </div>
       </section>
 
       {/* Testimonials are held back until each quote has a named person and a verified outcome. */}
 
-      {/* ===== CTA BANNER ===== */}
-      <section className="cta-banner" aria-label="Book Chris Marvel Davis">
-        <div className="bg-img">
-          <img src="/images/gallery-ballroom.jpg" alt="" loading="lazy" />
-        </div>
+      {/* ===== BIG CTA ===== */}
+      <section className="x-cta" aria-label="Book Chris Marvel Davis">
+        <img src="/images/gallery-stage.jpg" alt="" loading="lazy" />
         <div className="container">
-          <div className="cta-banner-sub">Planning a kickoff, convention or retreat?</div>
+          <span className="x-eyebrow center">Planning a kickoff, convention or retreat?</span>
           <h2>Bring Chris to <span className="accent">Your Stage</span></h2>
           <p>Corporate keynotes, workshops and multi-session programs, plus dedicated programs for education, sports and media.</p>
-          <a href="/corporate" className="btn btn-gold">See Corporate Keynotes</a>
+          <div className="x-hero-buttons">
+            <a href="/corporate" className="btn btn-gold">See Corporate Keynotes</a>
+            <a href="#contact" className="btn btn-ghost">Request a Custom Quote</a>
+          </div>
         </div>
       </section>
 
@@ -339,11 +315,11 @@ export default function Home() {
       </section>
 
       {/* ===== CONTACT / BOOKING ===== */}
-      <section className="contact" id="contact" aria-label="Book Chris Marvel Davis">
+      <section className="contact x-contact" id="contact" aria-label="Book Chris Marvel Davis">
         <div className="container">
           <div className="contact-info">
-            <span className="badge badge-gold">Book Chris</span>
-            <h2>Request a <span className="accent">Custom Quote</span></h2>
+            <span className="x-eyebrow">Book Chris</span>
+            <h2>Request a <span style={{ color: 'var(--gold)' }}>Custom Quote</span></h2>
             <p className="contact-description">
               Tell us about your event: the date, the audience and what you want people to leave with. We will reply with availability and a custom quote.
             </p>

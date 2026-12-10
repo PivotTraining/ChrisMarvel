@@ -23,7 +23,7 @@ export default function SportsPage() {
           and he brings the same work on pressure, setbacks and composure to teams, athletic departments and young athletes.
         </p>
       }
-      image={{ src: '/images/about-portrait.jpg', alt: 'Black-and-white portrait of Chris Marvel Davis seated in an armchair, hands clasped', width: 1200, height: 1759 }}
+      image={{ src: '/images/about-portrait.jpg', alt: 'Black-and-white portrait of Chris Marvel Davis seated in an armchair, hands clasped', width: 1200, height: 1759, focus: 'center 20%' }}
       needsHeading={<>From the Pros to the <span className="accent">Next Generation</span></>}
       needsLead={<p>Competitive performance depends on what an athlete does with pressure, a bad game and the next play. That is the work Chris does with teams and individuals.</p>}
       needs={[

@@ -24,7 +24,7 @@ export default function CorporatePage() {
           with tools they can use the same week.
         </p>
       }
-      image={{ src: '/images/hero-headshot.jpg', alt: 'Chris Marvel Davis holding a microphone and giving a thumbs-up while presenting in front of a projected slide', width: 1400, height: 1419 }}
+      image={{ src: '/images/hero-headshot.jpg', alt: 'Chris Marvel Davis holding a microphone and giving a thumbs-up while presenting in front of a projected slide', width: 1400, height: 1419, focus: '22% center' }}
       needsHeading={<>Built for the Rooms That <span className="accent">Set the Year</span></>}
       needsLead={
         <p>

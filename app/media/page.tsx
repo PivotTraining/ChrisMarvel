@@ -23,7 +23,7 @@ export default function MediaPage() {
           He is available to host, moderate, sit for interviews and partner with brands whose audiences care about performance, setbacks and growth.
         </p>
       }
-      image={{ src: '/images/gallery-stage.jpg', alt: 'Chris Marvel Davis with a microphone addressing a full ballroom audience', width: 1400, height: 933 }}
+      image={{ src: '/images/gallery-stage.jpg', alt: 'Chris Marvel Davis with a microphone addressing a full ballroom audience', width: 1400, height: 933, focus: '88% center' }}
       needsHeading={<>Ways to <span className="accent">Work Together</span></>}
       needsLead={<p>Chris brings a psychology background and plain language to conversations about pressure, losing and what comes next.</p>}
       needs={[
@@ -43,14 +43,14 @@ export default function MediaPage() {
         { title: 'Books', body: 'The Pink Lemon, The What If Effect and Love Laws, plus ON CAMERA, a field manual for communicating on camera.' },
       ]}
       extra={
-        <section className="buyer-section" aria-label="Media kits">
+        <section className="x-section x-dark" aria-label="Media kits">
           <div className="container">
-            <span className="badge badge-navy">Press Materials</span>
-            <h2>Media <span className="accent">Kits</span></h2>
-            <p className="lead">Bio, headshot, book summaries and suggested interview questions.</p>
-            <div className="downloads">
-              <a href="/downloads/chris-marvel-talent-portfolio.pdf" className="btn btn-navy" target="_blank" rel="noopener">Talent Portfolio (PDF)</a>
-              <a href="/pinklemon/The-Pink-Lemon-Media-Kit.pdf" className="btn btn-navy" target="_blank" rel="noopener">The Pink Lemon Media Kit (PDF)</a>
+            <span className="x-eyebrow">Press Materials</span>
+            <h2 className="x-h2">Media <span className="accent">Kits</span></h2>
+            <p className="x-lead">Bio, headshot, book summaries and suggested interview questions.</p>
+            <div className="x-downloads">
+              <a href="/downloads/chris-marvel-talent-portfolio.pdf" className="x-dl" target="_blank" rel="noopener"><span><b>Talent Portfolio</b><small>Bio, keynotes, experience and booking details</small></span><span className="arrow">PDF &darr;</span></a>
+              <a href="/pinklemon/The-Pink-Lemon-Media-Kit.pdf" className="x-dl" target="_blank" rel="noopener"><span><b>The Pink Lemon Media Kit</b><small>Book summary, author bio and interview questions</small></span><span className="arrow">PDF &darr;</span></a>
             </div>
           </div>
         </section>

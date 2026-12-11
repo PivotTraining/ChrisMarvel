@@ -96,15 +96,13 @@ export default function Home() {
       <header className="hero" id="home">
         <div className="container">
           <div className="hero-content">
-            <span className="badge badge-gold">Performance Strategist &amp; Keynote Speaker</span>
-            <h1>Increase Engagement.<br />Elevate Thinking.<br />Drive <span className="accent">Performance.</span></h1>
+            <span className="badge badge-gold">Keynote Speaker &bull; Author &bull; Human Performance Strategist</span>
+            <h1>You are not finished<br /><span className="accent">becoming.</span></h1>
             <p className="hero-tagline">
-              Chris Marvel partners with organizations, schools, and universities to solve disengagement, burnout, and inconsistent performance &mdash; by teaching people how to think, regulate, and execute under pressure.
+              Where you are doesn&rsquo;t have to determine who you become.
             </p>
             <p className="hero-description">
-              This is not motivation. This is a <strong>performance system</strong>. Using psychology, behavioral science,
-              and real-world application, Chris helps institutions increase engagement, strengthen decision-making,
-              and drive measurable outcomes &mdash; from Fortune 500 boardrooms to K&ndash;12 classrooms to university campuses.
+              Chris Marvel Davis brings psychology, storytelling, and real-world coaching experience to the conversations that shape how we lead, overcome adversity, and pursue excellence. For people, teams, and organizations ready to grow beyond their present circumstances.
             </p>
             <div className="hero-buttons">
               <a href="#contact" className="btn btn-gold" onClick={(e) => { e.preventDefault(); scrollTo('contact') }}>Book Chris to Speak</a>
@@ -124,15 +122,15 @@ export default function Home() {
       </header>
 
       {/* ===== TRUSTED BY BAR ===== */}
-      <section className="trusted-bar" aria-label="Organizations that trust Chris Marvel">
+      <section className="trusted-bar" aria-label="Selected professional experience of Chris Marvel">
         <div className="container">
-          <div className="trusted-bar-label">Trusted By Leading Organizations &amp; Institutions</div>
+          <div className="trusted-bar-label">Selected Corporate, Education &amp; Athletic Experience</div>
           <div className="trusted-logos">
             <span>Johnson &amp; Johnson</span>
             <span>Cleveland Metro Schools</span>
             <span>Clark County Schools</span>
             <span>Head Start</span>
-            <span>NFL / NBA</span>
+            <span>Professional Athlete Coaching</span>
           </div>
         </div>
       </section>
@@ -163,7 +161,7 @@ export default function Home() {
       <section className="mission" id="about" aria-label="About performance strategist Chris Marvel">
         <div className="container">
           <div className="mission-content">
-            <span className="badge badge-gold">About the Strategist</span>
+            <span className="badge badge-gold">Meet Chris Marvel</span>
             <h2>From the Inner City<br />To the <span className="accent">Main Stage</span></h2>
             <p>
               Chris Marvel was raised in <strong>Cleveland, Ohio</strong> &mdash; in an era defined by inner-city drugs,
@@ -178,18 +176,14 @@ export default function Home() {
               their comfort zone in order to grow, achieve, and become great.
             </p>
             <p>
-              Today, Chris is a <strong>performance strategist and keynote speaker</strong> who uses psychology, behavioral science,
-              and real-world application to help organizations and institutions increase engagement, elevate thinking,
-              and drive measurable performance outcomes. As founder of <strong>Pivot Training &amp; Development</strong> alongside
-              co-founder Jazmine Davis, Chris has built a performance development company headquartered in Cleveland, Ohio
-              and Atlanta, Georgia that is reshaping how organizations approach execution, engagement, and culture.
+              Today, Chris is a <strong>keynote speaker, author, and human performance strategist</strong> with a master&rsquo;s degree in psychology. His experience includes personal development coaching for NBA champion Lamar Odom, Pro Football Hall of Famer Terrell Owens, and former NFL wide receiver Ted Ginn Jr., as well as corporate work with Johnson &amp; Johnson. Alongside co-founder Jazmine Davis, he leads <strong>Pivot Training &amp; Development</strong>, bringing the psychology of performance and leadership into organizations, schools, and communities.
             </p>
             <div className="credentials-row">
               <span className="credential-tag">M.S. Psychology</span>
               <span className="credential-tag">Performance Strategist</span>
               <span className="credential-tag">Published Author</span>
               <span className="credential-tag">10+ Years Experience</span>
-              <span className="credential-tag">NFL/NBA Coach</span>
+              <span className="credential-tag">Pro Athlete Personal Development Coach</span>
             </div>
             <a href="#contact" className="btn btn-navy" onClick={(e) => { e.preventDefault(); scrollTo('contact') }} style={{ marginTop: '32px' }}>Get In Touch</a>
           </div>
@@ -272,12 +266,17 @@ export default function Home() {
       <section className="keynotes" id="keynotes" aria-label="Keynote speaking topics and programs">
         <div className="container">
           <span className="badge badge-gold">Signature Keynotes &amp; Workshops</span>
-          <h2>Keynote Talks That Drive <span className="accent">Results</span></h2>
+          <h2>Messages that inspire. <span className="accent">Ideas that endure.</span></h2>
           <p className="keynotes-subtitle">
-            Every keynote is shaped to the room before he arrives, and customizable for corporate, K&ndash;12, university, and nonprofit audiences.
-            Available as 60-minute keynotes, half-day workshops, full-day training, or multi-session programs.
+            One philosophy, many stages. Each keynote connects personal development with the demands of the audience &mdash; from corporate leadership and athletic programs to universities, schools, and communities. Available as keynotes, workshops, and extended training.
           </p>
           <div className="keynote-grid">
+            <article className="keynote-card fade-in">
+              <div className="keynote-card-icon" aria-hidden="true">&#127819;</div>
+              <h3>The Pink Lemon</h3>
+              <p><strong>The Art of Turning Loss Into Leverage.</strong> Not every loss is the same. Chris explores how distinguishing setbacks, missed opportunities, and necessary endings can help people learn, make better decisions, and move forward with purpose.</p>
+              <a className="btn btn-outline-white keynote-card-link" href="/pinklemon">Explore The Pink Lemon</a>
+            </article>
             <article className="keynote-card fade-in">
               <div className="keynote-card-icon">&#9889;</div>
               <h3>Pressure Is a Privilege</h3>
@@ -300,10 +299,15 @@ export default function Home() {
               <div className="keynote-card-icon">&#128161;</div>
               <h3>The What If Effect</h3>
               <p>
-                Based on Chris Marvel&rsquo;s bestselling book &mdash; a framework for breaking through the mental barriers
+                Based on Chris Marvel&rsquo;s book &mdash; a framework for breaking through the mental barriers
                 that keep people stuck. Transform fear-based thinking into possibility-driven strategy and unlock
                 the next level of performance. A <strong>keynote for anyone ready to execute at a higher level</strong>.
               </p>
+            </article>
+            <article className="keynote-card fade-in">
+              <div className="keynote-card-icon" aria-hidden="true">&#128260;</div>
+              <h3>The Psychology of the Pivot</h3>
+              <p><strong>Change, Uncertainty and Reinvention.</strong> For leaders and teams navigating transition, Chris explores the human side of change: how to question familiar assumptions, respond to uncertainty, and build momentum without losing sight of purpose.</p>
             </article>
             {/* The student talk. Named 9 September: the three keynotes above are
                 written for the adults in the building, and nothing was built to be
@@ -434,9 +438,9 @@ export default function Home() {
           <img src="/images/gallery-ballroom.jpg" alt="Chris Marvel presenting to a full room of educators seated at banquet tables in a hotel ballroom" loading="lazy" />
         </div>
         <div className="container">
-          <div className="cta-banner-sub">Ready to Elevate Performance?</div>
-          <h2>Stop Losing Performance<br />To Disengagement &amp; <span className="accent">Burnout</span></h2>
-          <p>Whether it&rsquo;s a corporate keynote, K&ndash;12 training, university program, or multi-session engagement &mdash; Chris Marvel delivers measurable results that last.</p>
+          <div className="cta-banner-sub">Bring the Message to Your Stage</div>
+          <h2>Develop the person.<br />Elevate the <span className="accent">performance.</span></h2>
+          <p>From national sales meetings and leadership conferences to athletic programs and education, Chris brings a message that challenges people to think differently and act with purpose.</p>
           <a href="#contact" className="btn btn-gold" onClick={(e) => { e.preventDefault(); scrollTo('contact') }}>Book Chris Marvel Now</a>
         </div>
       </section>
@@ -449,31 +453,31 @@ export default function Home() {
           <div className="faq-grid">
             <details className="faq-item" open>
               <summary>What does Chris Marvel speak about?</summary>
-              <p>Chris is a performance strategist who helps organizations, schools, and universities increase engagement, elevate thinking, and drive measurable performance outcomes. His signature keynotes include &ldquo;Pressure Is a Privilege,&rdquo; &ldquo;The Invisible Injury,&rdquo; and &ldquo;The What If Effect&rdquo; &mdash; plus the student talk &ldquo;Take the Bat Off Your Shoulders.&rdquo; Topics are fully customizable for corporate, education, university, and nonprofit audiences.</p>
+              <p>Chris speaks about personal development, leadership, adversity, identity, and human performance. Signature keynotes include &ldquo;The Pink Lemon,&rdquo; &ldquo;Pressure Is a Privilege,&rdquo; &ldquo;The Invisible Injury,&rdquo; &ldquo;The What If Effect,&rdquo; and &ldquo;The Psychology of the Pivot,&rdquo; alongside programs for students and athletes.</p>
             </details>
             <details className="faq-item">
               <summary>How much does it cost to book Chris Marvel?</summary>
-              <p>Speaking engagements start at $7,500 for corporate keynotes. K&ndash;12, university, and nonprofit rates are available upon request. Pricing varies based on event type, duration, travel requirements, and customization. Contact booking@chrismarvelspeaks.com for a custom quote.</p>
+              <p>Speaking fees are quoted according to event format, audience, location, and customization. Corporate, athletic, education, and nonprofit engagements are considered separately. Contact booking@chrismarvelspeaks.com for a tailored proposal.</p>
             </details>
             <details className="faq-item">
               <summary>What types of events does Chris speak at?</summary>
               <p>Chris speaks at corporate conferences, leadership summits, professional development days, K&ndash;12 school district training, university student success programs (TRIO, First-Year Experience), HBCU events, nonprofit galas, team retreats, and industry conventions. He offers 60-minute keynotes, half-day workshops, full-day training, and multi-session programs.</p>
             </details>
             <details className="faq-item">
-              <summary>What makes this different from a motivational speaker?</summary>
-              <p>A motivational talk is measured by how the room felt on the day. Chris works to a harder standard: if nothing is different by Monday, it didn&rsquo;t work. Every booking starts with what the room is actually carrying rather than a topic chosen in advance, the content is grounded in psychology and behavioral science rather than anecdote, and where it fits, a short baseline before and after shows what moved. Everyone promises impact &mdash; he&rsquo;d rather show you.</p>
+              <summary>What can audiences expect from a Chris Marvel keynote?</summary>
+              <p>Chris combines the energy of motivational speaking with psychology, personal stories, and practical application. Every engagement starts with understanding the audience and the circumstances they face, so people leave with ideas they can put to work after the event.</p>
             </details>
             <details className="faq-item">
               <summary>What makes Chris Marvel different from other speakers?</summary>
-              <p>Most speakers inspire temporarily and focus on awareness. Chris installs systems, changes behavior, and drives performance outcomes. He uses psychology, behavioral science, and real-world application to deliver a performance system that transforms how people think, behave, and execute &mdash; across corporate teams, classrooms, and campuses.</p>
+              <p>Chris brings together academic training in psychology, personal development coaching for professional athletes, authorship, and experience in corporate and educational environments. His focus is on the development of the person behind the performance.</p>
             </details>
             <details className="faq-item">
               <summary>What organizations has Chris worked with?</summary>
-              <p>Chris has delivered keynotes and training for Johnson &amp; Johnson, Cleveland Metropolitan School District, Clark County Schools, Head Start, and has coached professional athletes from the NFL and NBA including Lamar Odom, Terrell Owens, and Ted Ginn Jr. He works across corporate, K&ndash;12, university, and nonprofit sectors.</p>
+              <p>Chris has delivered keynotes and training for Johnson &amp; Johnson, Cleveland Metropolitan School District, Clark County Schools, Head Start, and has provided personal development coaching to professional athletes including Lamar Odom, Terrell Owens, and Ted Ginn Jr. He works across corporate, K&ndash;12, university, and nonprofit sectors.</p>
             </details>
             <details className="faq-item">
               <summary>How do I book Chris for my event?</summary>
-              <p>Fill out the booking inquiry form below or email booking@chrismarvelspeaks.com. Please include your event date, audience size, and goals. Early booking is recommended as Chris&rsquo;s calendar fills quickly.</p>
+              <p>Fill out the booking inquiry form below or email booking@chrismarvelspeaks.com. Please include your event date, audience size, and goals. You can also request a 15-minute introductory call and keynote preview with Chris.</p>
             </details>
             <details className="faq-item">
               <summary>Can Chris customize his keynote for our industry?</summary>
@@ -488,12 +492,9 @@ export default function Home() {
         <div className="container">
           <div className="contact-info">
             <span className="badge badge-gold">Book Chris Marvel</span>
-            <h2>Let&rsquo;s Drive <span className="accent">Performance</span></h2>
+            <h2>Let&rsquo;s bring your audience <span className="accent">something meaningful.</span></h2>
             <p className="contact-description">
-              Whether your organization is losing performance to <strong>disengagement and burnout</strong>,
-              your school district needs to <strong>increase engagement and accountability</strong>,
-              or your university wants to <strong>improve student retention and persistence</strong> &mdash;
-              Chris Marvel delivers a performance system that gets measurable results.
+              Tell us about your event, your audience, and the conversation you want to start. The booking team can coordinate a 15-minute introductory call with Chris, including a brief keynote preview, to explore the right fit.
             </p>
             <ul className="contact-details">
               <li>
@@ -511,7 +512,7 @@ export default function Home() {
               <li>
                 <div>
                   <span className="label">Investment Range</span>
-                  Starting at $7,500 | Education &amp; nonprofit rates available
+                  Custom proposals by audience, format, and scope
                 </div>
               </li>
             </ul>
@@ -583,8 +584,7 @@ export default function Home() {
             <div className="footer-col">
               <div className="footer-brand-name">Chris <span>Marvel</span></div>
               <p className="footer-brand-tagline">
-                Performance strategist and keynote speaker helping organizations, schools, and universities
-                increase engagement, elevate thinking, and drive measurable outcomes.
+                Keynote speaker, author, and human performance strategist. Helping people think differently, lead themselves, and pursue excellence.
               </p>
               <div className="social-links">
                 <a href="https://www.linkedin.com/in/chrismarvel" target="_blank" rel="noopener noreferrer" aria-label="Chris Marvel on LinkedIn">in</a>

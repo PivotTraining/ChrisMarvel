@@ -49,12 +49,12 @@ export default function RegisterForm() {
         heading={firstName ? `Welcome, ${firstName}. We’re so glad you’re joining us.` : 'Welcome. We’re so glad you’re joining us.'}
         intro="Thank you for saving a seat for Stop Being Your Kid’s Motivation. Making time for this on a weeknight says a lot about how much you care about your athlete."
         steps={[
-          'Watch your inbox for an email from Chris with your Zoom link before Thursday, December 17. Check your spam folder if it hasn’t shown up by that afternoon.',
+          'Watch your inbox for an email from Chris with your Zoom link before Monday, December 21. Check your spam folder if it hasn’t shown up by that afternoon.',
           'Join at 7:00 PM ET. The webinar runs 45 minutes.',
           'Bring your questions and something to write with.',
         ]}
         closing="Chris is looking forward to meeting you."
-        signoff="See you on December 17,"
+        signoff="See you on December 21,"
       />
     )
   }
@@ -62,7 +62,7 @@ export default function RegisterForm() {
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
       <input type="hidden" name="access_key" value="2ed4e63f-0743-4e95-8ee7-c115f3661ad8" />
-      <input type="hidden" name="subject" value="Captain's Room: parent webinar registration (Dec 17)" />
+      <input type="hidden" name="subject" value="Captain's Room: parent webinar registration (Dec 21)" />
       <input type="hidden" name="from_name" value="ChrisMarvelSpeaks.com, Captain's Room" />
       <input type="checkbox" name="botcheck" className={styles.honeypot} tabIndex={-1} autoComplete="off" aria-hidden="true" />
 

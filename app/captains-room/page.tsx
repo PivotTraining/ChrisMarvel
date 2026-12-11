@@ -7,7 +7,7 @@ import FoundingSpot from './FoundingSpot'
 
 const title = "Captain's Room | Youth Athlete Leadership Group"
 const description =
-  "An 8-week live leadership group for athletes ages 10 to 18, led by Chris Marvel Davis. Free parent webinar, Stop Being Your Kid's Motivation, Thursday, December 17 at 7:00 PM ET."
+  "An 8-week live leadership group for athletes ages 10 to 18, led by Chris Marvel Davis. Free parent webinar, Stop Being Your Kid's Motivation, Monday, December 21 at 7:00 PM ET."
 const shareImage = '/images/captains-room-share.jpg'
 
 
@@ -162,7 +162,7 @@ export default function CaptainsRoomPage() {
                 For the parent whose kid has the talent and waits to be told. Learn how a young athlete leads
                 themselves first, then their team.
               </p>
-              <p className={styles.when}>Thursday, December 17 at 7:00 PM ET. 45 minutes on Zoom.</p>
+              <p className={styles.when}>Monday, December 21 at 7:00 PM ET. 45 minutes on Zoom.</p>
               <p>
                 Chris will share what he learned about pressure from working with pro athletes. You&rsquo;ll leave
                 with three questions for the ride home and one thing to try this week: stop reminding them to
@@ -356,7 +356,7 @@ export default function CaptainsRoomPage() {
           <div className="container">
             <ChevronLogo tone="dark" size={64} className={styles.closingCrest} />
             <h2>Start with the free parent webinar</h2>
-            <p>Thursday, December 17 at 7:00 PM ET. 45 minutes on Zoom.</p>
+            <p>Monday, December 21 at 7:00 PM ET. 45 minutes on Zoom.</p>
             <a className={`btn ${styles.btnVolt}`} href="#register">Save my seat</a>
             <p className={styles.disclaimer}>
               Captain&rsquo;s Room is leadership and performance coaching. It is not therapy or clinical treatment and

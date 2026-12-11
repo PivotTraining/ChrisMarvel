@@ -65,7 +65,7 @@ export default function FoundingSpot() {
           'Ask him anything you want to know about the eight weeks before you decide.',
           'Founding spots are $797 for the first 10 families who enroll by December 31.',
         ]}
-        closing="If you haven’t yet, you’re welcome to join the free parent webinar on Thursday, December 17 at 7:00 PM ET. It’s a relaxed way to hear how Captain’s Room works."
+        closing="If you haven’t yet, you’re welcome to join the free parent webinar on Monday, December 21 at 7:00 PM ET. It’s a relaxed way to hear how Captain’s Room works."
         action={{ href: '#register', label: 'Save a seat for the webinar' }}
         signoff="Talk soon,"
       />

@@ -63,7 +63,7 @@ export default function FoundingSpot() {
         steps={[
           'Chris will email you about a founding spot for your athlete.',
           'Ask him anything you want to know about the eight weeks before you decide.',
-          'Founding spots are $797 for the first 10 families who enroll by December 31.',
+          'Founding spots are $497 for the first 10 families who enroll by December 31, with 2-payment and 3-payment plans.',
         ]}
         closing="If you haven’t yet, you’re welcome to join the free parent webinar on Monday, December 21 at 7:00 PM ET. It’s a relaxed way to hear how Captain’s Room works."
         action={{ href: '#register', label: 'Save a seat for the webinar' }}
@@ -75,7 +75,7 @@ export default function FoundingSpot() {
   return (
     <form className={styles.foundingForm} onSubmit={handleSubmit}>
       <input type="hidden" name="access_key" value="2ed4e63f-0743-4e95-8ee7-c115f3661ad8" />
-      <input type="hidden" name="subject" value="Captain's Room: founding spot question ($797)" />
+      <input type="hidden" name="subject" value="Captain's Room: founding spot question ($497)" />
       <input type="hidden" name="from_name" value="ChrisMarvelSpeaks.com, Captain's Room" />
       <input type="checkbox" name="botcheck" className={styles.honeypot} tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <h3>Ask about a founding spot</h3>

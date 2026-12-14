@@ -6,14 +6,16 @@ METHOD:PUBLISH
 BEGIN:VEVENT
 UID:captains-room-webinar-20261221@chrismarvelspeaks.com
 DTSTAMP:20261214T000000Z
+SEQUENCE:1
 DTSTART:20261222T000000Z
 DTEND:20261222T004500Z
 SUMMARY:Stop Being Your Kid's Motivation (free parent webinar)
 DESCRIPTION:Free parent webinar with Chris Marvel Davis for parents of athl
- etes ages 10 to 18. Chris will email your Zoom link before Monday. Page: h
- ttps://chrismarvelspeaks.com/captains-room
-LOCATION:Zoom (link by email from Chris)
-URL:https://chrismarvelspeaks.com/captains-room
+ etes ages 10 to 18. Join on Zoom: https://us06web.zoom.us/j/7486866639?omn
+ =81311262593 (you will wait in a waiting room until Chris lets you in). Pa
+ ge: https://chrismarvelspeaks.com/captains-room
+LOCATION:https://us06web.zoom.us/j/7486866639?omn=81311262593
+URL:https://us06web.zoom.us/j/7486866639?omn=81311262593
 BEGIN:VALARM
 ACTION:DISPLAY
 DESCRIPTION:Parent webinar starts in 1 hour

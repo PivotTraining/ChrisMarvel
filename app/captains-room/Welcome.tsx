@@ -12,13 +12,14 @@ type WelcomeProps = {
   closing: string
   signoff: string
   action?: { href: string; label: string }
+  zoom?: { label: string; href: string }
   calendar?: { label: string; links: { href: string; label: string; download?: boolean }[] }
   className?: string
   focus?: boolean
 }
 
 // The card a parent sees right after a Captain's Room form goes through.
-export default function Welcome({ tag, heading, intro, steps, closing, signoff, action, calendar, className, focus = true }: WelcomeProps) {
+export default function Welcome({ tag, heading, intro, steps, closing, signoff, action, zoom, calendar, className, focus = true }: WelcomeProps) {
   const ref = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -42,6 +43,14 @@ export default function Welcome({ tag, heading, intro, steps, closing, signoff, 
             <li key={step}>{step}</li>
           ))}
         </ol>
+        {zoom && (
+          <div className={styles.welcomeZoom}>
+            <p className={styles.welcomeLabel}>{zoom.label}</p>
+            <a className={styles.welcomeZoomLink} href={zoom.href} target="_blank" rel="noopener noreferrer">
+              {zoom.href}
+            </a>
+          </div>
+        )}
         {calendar && (
           <div className={styles.welcomeCal}>
             <p className={styles.welcomeLabel}>{calendar.label}</p>

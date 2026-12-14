@@ -7,14 +7,16 @@ import Welcome from './Welcome'
 type Status = 'idle' | 'sending' | 'done' | 'error'
 
 // Monday, Dec 21, 2026, 7:00 to 7:45 PM ET (00:00 to 00:45 UTC on Dec 22).
+// Chris chose to show the Zoom link on the confirmation card and in the calendar entry (Dec 14).
+const zoomUrl = 'https://us06web.zoom.us/j/7486866639?omn=81311262593'
 const calendarDetails =
-  "Free parent webinar with Chris Marvel Davis for parents of athletes ages 10 to 18. Chris will email your Zoom link before Monday. Page: https://chrismarvelspeaks.com/captains-room"
+  `Free parent webinar with Chris Marvel Davis for parents of athletes ages 10 to 18. Join on Zoom: ${zoomUrl} (you will wait in a waiting room until Chris lets you in). Page: https://chrismarvelspeaks.com/captains-room`
 const googleCalendarUrl =
   'https://calendar.google.com/calendar/render?action=TEMPLATE' +
   `&text=${encodeURIComponent("Stop Being Your Kid's Motivation (free parent webinar)")}` +
   '&dates=20261222T000000Z/20261222T004500Z' +
   `&details=${encodeURIComponent(calendarDetails)}` +
-  `&location=${encodeURIComponent('Zoom (link by email from Chris)')}`
+  `&location=${encodeURIComponent(zoomUrl)}`
 
 export default function RegisterForm() {
   const [status, setStatus] = useState<Status>('idle')
@@ -59,10 +61,14 @@ export default function RegisterForm() {
         heading={firstName ? `Welcome, ${firstName}. We’re so glad you’re joining us.` : 'Welcome. We’re so glad you’re joining us.'}
         intro="Thank you for saving a seat for Stop Being Your Kid’s Motivation. Making time for this on a weeknight says a lot about how much you care about your athlete."
         steps={[
-          'Watch your inbox for an email from Chris with your Zoom link before Monday, December 21. Check your spam folder if it hasn’t shown up by that afternoon.',
-          'Join at 7:00 PM ET. The webinar runs 45 minutes.',
+          'Save your Zoom link below, or add the webinar to your calendar. The calendar entry has the link in it.',
+          'Join at 7:00 PM ET on Monday, December 21. You’ll wait in a short waiting room until Chris lets you in. The webinar runs 45 minutes.',
           'Bring your questions and something to write with.',
         ]}
+        zoom={{
+          label: 'Your Zoom link',
+          href: zoomUrl,
+        }}
         calendar={{
           label: 'Add it to your calendar',
           links: [

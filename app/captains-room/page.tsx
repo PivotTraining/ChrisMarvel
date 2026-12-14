@@ -310,15 +310,20 @@ export default function CaptainsRoomPage() {
             <div className={styles.priceGrid}>
               <div className={styles.priceMain}>
                 <span className={styles.priceTag}>Founding families</span>
-                <strong>$797</strong>
+                <strong>$497</strong>
                 <p>For the first 10 families who enroll by December 31.</p>
+                <p className={styles.priceAfter}>
+                  Founding families can also pay in 2 payments of $260 ($520 total) or 3 payments of $175 ($525
+                  total).
+                </p>
                 <p className={styles.priceAfter}>
                   After the founding spots fill: $997, or 2 payments of $525 ($1,050 total).
                 </p>
                 <p className={styles.priceAfter}>
                   Payment is due January 10, the day before the first session. On the 2-payment plan, the second
-                  payment is due February 1. Enrollment closes after the first session; families who sign up later
-                  join the next group.
+                  payment is due February 1. On the 3-payment plan, the second and third payments are due February 1
+                  and February 15. Enrollment closes after the first session; families who sign up later join the
+                  next group.
                 </p>
               </div>
               <div className={styles.priceIncluded}>

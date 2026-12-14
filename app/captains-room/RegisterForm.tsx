@@ -6,6 +6,16 @@ import Welcome from './Welcome'
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
 
+// Monday, Dec 21, 2026, 7:00 to 7:45 PM ET (00:00 to 00:45 UTC on Dec 22).
+const calendarDetails =
+  "Free parent webinar with Chris Marvel Davis for parents of athletes ages 10 to 18. Chris will email your Zoom link before Monday. Page: https://chrismarvelspeaks.com/captains-room"
+const googleCalendarUrl =
+  'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+  `&text=${encodeURIComponent("Stop Being Your Kid's Motivation (free parent webinar)")}` +
+  '&dates=20261222T000000Z/20261222T004500Z' +
+  `&details=${encodeURIComponent(calendarDetails)}` +
+  `&location=${encodeURIComponent('Zoom (link by email from Chris)')}`
+
 export default function RegisterForm() {
   const [status, setStatus] = useState<Status>('idle')
   const [firstName, setFirstName] = useState('')
@@ -53,6 +63,13 @@ export default function RegisterForm() {
           'Join at 7:00 PM ET. The webinar runs 45 minutes.',
           'Bring your questions and something to write with.',
         ]}
+        calendar={{
+          label: 'Add it to your calendar',
+          links: [
+            { href: googleCalendarUrl, label: 'Google Calendar' },
+            { href: '/captains-room-webinar.ics', label: 'Apple or Outlook', download: true },
+          ],
+        }}
         closing="Chris is looking forward to meeting you."
         signoff="See you on December 21,"
       />

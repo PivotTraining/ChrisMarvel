@@ -553,6 +553,18 @@
   font: 800 .95rem/1 var(--font-heading);
 }
 .welcomeAction { display: inline-block; margin-top: 18px; }
+.welcomeCal { margin: 4px 0 20px; }
+.welcomeCalLinks { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.welcomeCalLink {
+  display: inline-block;
+  padding: 10px 16px;
+  border: 2px solid var(--cr-blue);
+  border-radius: 8px;
+  color: var(--cr-blue);
+  font: 700 .9rem/1.2 var(--font-heading);
+  text-decoration: none;
+}
+.welcomeCalLink:hover, .welcomeCalLink:focus-visible { background: var(--cr-blue); color: #fff; }
 .page .welcomeSign {
   margin-top: 22px;
   padding-top: 16px;

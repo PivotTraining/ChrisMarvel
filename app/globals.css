@@ -223,6 +223,22 @@ nav .container { display: flex; align-items: center; justify-content: space-betw
 @media (max-width: 1024px) { .pl-feature .container { grid-template-columns: 1fr; text-align: center; padding: 36px 24px; gap: 32px; } .pl-feature-cover { margin: 0 auto; } .pl-feature-cover img { width: 200px; } .pl-feature .book-buttons { justify-content: center; } }
 @media (max-width: 768px) { .pl-feature { padding: 48px 16px; background: linear-gradient(180deg, #F7CC1B 0 50%, #F8AFCB 50% 100%); } .pl-feature-content h2 { font-size: 2rem; } .pl-feature-badge { letter-spacing: 1px; font-size: .68rem; } }
 
+/* Captain's Room homepage feature: black and white with one blue accent, matching /captains-room */
+.cr-feature { padding: 90px 0; background: #0b0d12; border-top: 4px solid #2563eb; }
+.cr-feature .container { display: grid; grid-template-columns: auto 1fr; gap: 60px; align-items: center; }
+.cr-feature-mark { display: flex; justify-content: center; padding: 0 20px; }
+.cr-feature-badge { display: inline-block; background: #2563eb; color: #fff; font-family: var(--font-heading); font-size: .75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 8px 16px; border-radius: 50px; margin-bottom: 20px; }
+.cr-feature-content h2 { font-family: var(--font-heading); font-size: 2.8rem; font-weight: 900; text-transform: uppercase; line-height: 1.1; color: #fff; margin-bottom: 12px; }
+.cr-feature-content h2 span { color: #6b9cff; }
+.cr-feature-content .cr-feature-sub { font-size: 1.2rem; font-weight: 600; color: #fff; margin-bottom: 14px; }
+.cr-feature-content p { font-size: 1rem; line-height: 1.8; color: rgba(255,255,255,.78); margin-bottom: 16px; max-width: 720px; }
+.cr-feature-btn { background: #2563eb; color: #fff; border: 2px solid #2563eb; }
+.cr-feature-btn:hover { background: #1d4ed8; border-color: #1d4ed8; }
+.cr-feature-btn-ghost { background: transparent; color: #fff; border: 2px solid rgba(255,255,255,.5); }
+.cr-feature-btn-ghost:hover { border-color: #fff; background: rgba(255,255,255,.08); }
+@media (max-width: 1024px) { .cr-feature .container { grid-template-columns: 1fr; text-align: center; gap: 28px; } .cr-feature-content p { margin-left: auto; margin-right: auto; } .cr-feature .book-buttons { justify-content: center; } .cr-feature-mark svg { width: 96px; height: auto; } }
+@media (max-width: 768px) { .cr-feature { padding: 48px 16px; } .cr-feature-content h2 { font-size: 2rem; } .cr-feature-badge { letter-spacing: 1px; font-size: .68rem; } }
+
 
 /* ===== REEL ===== */
 .reel-section { padding: 100px 0; background: var(--white); text-align: center; }

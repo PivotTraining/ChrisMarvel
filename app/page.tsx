@@ -2,6 +2,7 @@
 
 import './globals.css'
 import { useEffect, useState } from 'react'
+import { ChevronMark } from './captains-room/ChevronMark'
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -83,6 +84,7 @@ export default function Home() {
             <li role="none"><a href="#reel" role="menuitem" onClick={(e) => { e.preventDefault(); scrollTo('reel') }}>Reel</a></li>
             <li role="none"><a href="/book" role="menuitem">Book</a></li>
             <li role="none"><a href="/pinklemon" role="menuitem">The Pink Lemon</a></li>
+            <li role="none"><a href="/captains-room" role="menuitem">Captain&rsquo;s Room</a></li>
             <li role="none"><a href="/communities" role="menuitem">Communities</a></li>
             <li role="none"><a href="#contact" className="nav-cta" role="menuitem" onClick={(e) => { e.preventDefault(); scrollTo('contact') }}>Book Chris</a></li>
           </ul>
@@ -133,6 +135,29 @@ export default function Home() {
             <span>Clark County Schools</span>
             <span>Head Start</span>
             <span>NFL / NBA</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ===== CAPTAIN'S ROOM: FREE PARENT WEBINAR ===== */}
+      <section className="cr-feature" id="captains-room" aria-labelledby="cr-feature-h">
+        <div className="container">
+          <a href="/captains-room" className="cr-feature-mark" aria-label="Go to the Captain's Room page">
+            <ChevronMark size={150} tone="dark" title="" />
+          </a>
+          <div className="cr-feature-content">
+            <span className="cr-feature-badge">Free Parent Webinar &middot; Monday, Dec 21 &middot; 7 PM ET</span>
+            <h2 id="cr-feature-h">Captain&rsquo;s <span>Room</span></h2>
+            <p className="cr-feature-sub">Stop Being Your Kid&rsquo;s Motivation</p>
+            <p>
+              A free 45-minute Zoom for parents of athletes ages 10 to 18. Chris walks through how a young athlete learns to lead
+              themselves first, then their team, and what parents can hand back to them along the way. Captain&rsquo;s Room,
+              the 8-week live leadership group, starts January 11.
+            </p>
+            <div className="book-buttons">
+              <a href="/captains-room#register" className="btn cr-feature-btn">Save a Free Seat</a>
+              <a href="/captains-room" className="btn cr-feature-btn-ghost">See Captain&rsquo;s Room</a>
+            </div>
           </div>
         </div>
       </section>

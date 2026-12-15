@@ -3,17 +3,22 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   metadataBase: new URL('https://chrismarvelspeaks.com'),
   title: {
-    default: 'Chris Marvel — Performance Strategist & Keynote Speaker | Increase Engagement & Drive Results',
+    default: 'Chris Marvel Davis | Keynote Speaker, Author & Human Performance Strategist',
     template: '%s | Chris Marvel Speaks',
   },
   description:
-    'Book Chris Marvel — performance strategist and keynote speaker who helps organizations, schools, and universities increase engagement, elevate thinking, and drive measurable performance outcomes. Corporate keynotes, workshops, and training programs starting at $7,500.',
+    'Chris Marvel Davis brings psychology, storytelling, and professional athlete coaching experience to personal development, leadership, resilience, and human performance. Book Chris for keynotes and workshops.',
   keywords: [
     'Chris Marvel',
     'Chris Marvel speaker',
     'Chris Marvel keynote',
     'book Chris Marvel',
     'performance strategist',
+    'motivational keynote speaker',
+    'human performance strategist',
+    'personal development speaker',
+    'The Pink Lemon',
+    'professional athlete personal development coach',
     'keynote speaker',
     'corporate keynote speaker',
     'performance speaker',
@@ -33,7 +38,7 @@ export const metadata: Metadata = {
     'K-12 keynote speaker',
     'university keynote speaker',
     'student success speaker',
-    'NFL performance coach',
+    'professional athlete coaching',
     'The What If Effect',
     'Pivot Training and Development',
     'burnout speaker',
@@ -51,14 +56,14 @@ export const metadata: Metadata = {
   creator: 'Chris Marvel Davis',
   publisher: 'Pivot Training & Development',
   category: 'Professional Speaker',
-  classification: 'Performance Strategist, Keynote Speaker, Workforce & Student Performance',
+  classification: 'Keynote Speaker, Author, Human Performance and Personal Development',
   alternates: {
     canonical: 'https://chrismarvelspeaks.com',
   },
   openGraph: {
-    title: 'Chris Marvel — Performance Strategist & Keynote Speaker',
+    title: 'Chris Marvel Davis — Keynote Speaker, Author & Human Performance Strategist',
     description:
-      'I partner with organizations, schools, and universities that are losing performance due to disengagement and burnout — and we fix that by rebuilding how people think, respond, and perform when it matters most.',
+      'You are not finished becoming. Chris Marvel Davis explores the psychology of personal development, leadership, adversity, and excellence.',
     type: 'website',
     locale: 'en_US',
     url: 'https://chrismarvelspeaks.com',
@@ -68,16 +73,16 @@ export const metadata: Metadata = {
         url: '/images/og-card.jpg',
         width: 1200,
         height: 630,
-        alt: 'Chris Marvel — Performance Strategist and Keynote Speaker',
+        alt: 'Chris Marvel Davis — Keynote Speaker, Author and Human Performance Strategist',
         type: 'image/jpeg',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Chris Marvel — Performance Strategist & Keynote Speaker',
+    title: 'Chris Marvel Davis — Keynote Speaker, Author & Human Performance Strategist',
     description:
-      'I help organizations, schools, and universities increase engagement and performance by teaching people how to think, regulate, and execute under pressure.',
+      'Where you are does not have to determine who you become. Explore keynote speaking, leadership, and human performance with Chris Marvel Davis.',
     images: ['/images/og-card.jpg'],
     creator: '@chrismarvel',
   },
@@ -117,9 +122,9 @@ const personSchema = {
   givenName: 'Christopher',
   familyName: 'Davis',
   additionalName: 'Chris Marvel',
-  jobTitle: 'Performance Strategist & Keynote Speaker',
+  jobTitle: 'Keynote Speaker, Author & Human Performance Strategist',
   description:
-    'Chris Marvel is a performance strategist and keynote speaker who uses psychology, behavioral science, and real-world application to help organizations and institutions increase engagement, elevate thinking, and drive measurable performance outcomes.',
+    'Chris Marvel Davis is a keynote speaker, author, and human performance strategist with a master’s degree in psychology and experience in personal development coaching for professional athletes, corporate programs, and education.',
   url: 'https://chrismarvelspeaks.com',
   mainEntityOfPage: 'https://chrismarvelspeaks.com/about',
   image: 'https://chrismarvelspeaks.com/images/hero-headshot.jpg',
@@ -142,6 +147,9 @@ const personSchema = {
   },
   knowsAbout: [
     'Performance Strategy',
+    'Personal Development',
+    'Identity and Human Potential',
+    'Resilience and Adversity',
     'Behavioral Science',
     'Psychology',
     'Keynote Speaking',
@@ -158,8 +166,8 @@ const personSchema = {
   ],
   hasOccupation: {
     '@type': 'Occupation',
-    name: 'Performance Strategist & Keynote Speaker',
-    description: 'Performance strategist using psychology and behavioral science to help organizations increase engagement and drive measurable outcomes',
+    name: 'Keynote Speaker, Author & Human Performance Strategist',
+    description: 'Keynote speaker and human performance strategist applying psychology and storytelling to personal development, leadership, and performance.',
     occupationLocation: { '@type': 'Country', name: 'United States' },
     skills: 'Keynote Speaking, Workshop Facilitation, Corporate Training, Performance Development, Student Assemblies',
   },
@@ -178,7 +186,7 @@ const websiteSchema = {
   '@id': 'https://chrismarvelspeaks.com/#website',
   url: 'https://chrismarvelspeaks.com',
   name: 'Chris Marvel Speaks',
-  description: 'Official website of performance strategist and keynote speaker Chris Marvel Davis',
+  description: 'Official website of Chris Marvel Davis, keynote speaker, author, and human performance strategist',
   publisher: { '@id': 'https://chrismarvelspeaks.com/#person' },
   inLanguage: 'en-US',
 }
@@ -189,11 +197,10 @@ const serviceSchema = {
   '@type': 'ProfessionalService',
   '@id': 'https://chrismarvelspeaks.com/#service',
   name: 'Chris Marvel — Performance Strategy & Keynote Speaking',
-  description: 'Professional keynote speaking, corporate workshops, K-12 training, university programs, and multi-session performance development engagements nationwide.',
+  description: 'Keynote speaking and workshops on personal development, leadership, adversity, and human performance for corporate, athletic, educational, and community audiences.',
   url: 'https://chrismarvelspeaks.com',
   email: 'booking@chrismarvelspeaks.com',
   image: 'https://chrismarvelspeaks.com/images/hero-headshot.jpg',
-  priceRange: 'Starting at $7,500',
   areaServed: { '@type': 'Country', name: 'United States' },
   provider: { '@id': 'https://chrismarvelspeaks.com/#person' },
   serviceType: ['Keynote Speaking', 'Corporate Workshop', 'Performance Development Training', 'K-12 Professional Development', 'University Student Success Programs'],
@@ -235,7 +242,7 @@ const faqSchema = {
       name: 'What does Chris Marvel speak about?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Chris Marvel is a performance strategist who helps organizations, schools, and universities increase engagement, elevate thinking, and drive measurable performance outcomes. His signature keynotes include "Pressure Is a Privilege," "The Invisible Injury," and "The What If Effect," plus the student talk "Take the Bat Off Your Shoulders." Topics are customizable for corporate, K-12, university, and nonprofit audiences.',
+        text: 'Chris speaks about personal development, leadership, adversity, identity, and human performance. Signature keynotes include "The Pink Lemon," "Pressure Is a Privilege," "The Invisible Injury," "The What If Effect," and "The Psychology of the Pivot," alongside programs for students and athletes.',
       },
     },
     {
@@ -243,15 +250,15 @@ const faqSchema = {
       name: 'How much does it cost to book Chris Marvel?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Speaking engagements start at $7,500 for corporate keynotes. K-12, university, and nonprofit rates are available. Pricing varies based on event type, duration, and customization. Contact booking@chrismarvelspeaks.com for a custom quote.',
+        text: 'Speaking fees are quoted according to event format, audience, location, and customization. Corporate, athletic, education, and nonprofit engagements are considered separately. Contact booking@chrismarvelspeaks.com for a tailored proposal.',
       },
     },
     {
       '@type': 'Question',
-      name: 'What makes this different from a motivational speaker?',
+      name: 'What can audiences expect from a Chris Marvel keynote?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'A motivational talk is measured by how the room felt on the day. Chris works to a harder standard: if nothing is different by Monday, it did not work. Every booking starts with what the room is actually carrying rather than a topic chosen in advance, the content is grounded in psychology and behavioral science, and where it fits a short baseline before and after shows what moved.',
+        text: 'Chris combines the energy of motivational speaking with psychology, personal stories, and practical application. Every engagement starts with understanding the audience and the circumstances they face, so people leave with ideas they can put to work after the event.',
       },
     },
     {
@@ -259,7 +266,7 @@ const faqSchema = {
       name: 'What makes Chris Marvel different from other speakers?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Most speakers inspire temporarily and focus on awareness. Chris Marvel installs systems, changes behavior, and drives performance outcomes. He uses psychology, behavioral science, and real-world application to deliver a performance system that transforms how people think, behave, and execute.',
+        text: 'Chris brings together academic training in psychology, personal development coaching for professional athletes, authorship, and experience in corporate and educational environments. His focus is on the development of the person behind the performance.',
       },
     },
     {
@@ -275,7 +282,7 @@ const faqSchema = {
       name: 'What organizations has Chris Marvel worked with?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Chris has worked with Johnson & Johnson, Cleveland Metropolitan School District, Clark County Schools, Head Start, and professional athletes from the NFL and NBA including Lamar Odom, Terrell Owens, and Ted Ginn Jr.',
+        text: 'Chris has worked with Johnson & Johnson, Cleveland Metropolitan School District, Clark County Schools, Head Start, and has provided personal development coaching to professional athletes including Lamar Odom, Terrell Owens, and Ted Ginn Jr.',
       },
     },
     {
@@ -291,7 +298,7 @@ const faqSchema = {
       name: 'How do I book Chris Marvel for my event?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Visit chrismarvelspeaks.com and fill out the booking inquiry form or email booking@chrismarvelspeaks.com. Provide your event date, audience size, and performance goals for a custom proposal.',
+        text: 'Visit chrismarvelspeaks.com and fill out the booking inquiry form or email booking@chrismarvelspeaks.com. Provide your event date, audience size, and goals for a tailored proposal. You can also request a 15-minute introductory call and keynote preview with Chris.',
       },
     },
   ],

@@ -139,6 +139,29 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ===== SPEAKER REEL ===== */}
+      <section className="reel-section" id="reel" aria-labelledby="reel-h">
+        <div className="container">
+          <span className="badge badge-navy">See Chris Marvel In Action</span>
+          <h2 id="reel-h">Watch the <span className="accent">Reel</span></h2>
+          <p className="reel-subtitle">See Chris on stage with schools, companies and sports teams. This is what your audience gets.</p>
+          <div className="reel-container reel-embed">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/9xYaJ-BwUaI?rel=0&modestbranding=1&playsinline=1"
+              title="Chris Marvel Davis Speaker Reel 2027"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+          <div className="reel-actions">
+            <a href="#contact" className="btn btn-gold" onClick={(e) => { e.preventDefault(); scrollTo('contact') }}>Book Chris to Speak</a>
+            <a href="https://youtu.be/9xYaJ-BwUaI" target="_blank" rel="noopener noreferrer" className="reel-yt-link">Watch on YouTube</a>
+          </div>
+        </div>
+      </section>
+
       {/* ===== CAPTAIN'S ROOM: FREE PARENT WEBINAR ===== */}
       <section className="cr-feature" id="captains-room" aria-labelledby="cr-feature-h">
         <div className="container">
@@ -360,19 +383,6 @@ export default function Home() {
             </article>
           </div>
           <a href="#contact" className="btn btn-gold" onClick={(e) => { e.preventDefault(); scrollTo('contact') }}>Request a Keynote Topic</a>
-        </div>
-      </section>
-
-      {/* ===== SPEAKER REEL ===== */}
-      <section className="reel-section" id="reel" aria-label="Chris Marvel keynote speaker demo reel">
-        <div className="container">
-          <span className="badge badge-navy">See Chris Marvel In Action</span>
-          <h2>Speaker <span className="accent">Reel</span></h2>
-          <p className="reel-subtitle">Watch what happens when psychology meets the stage. See why organizations, schools, and universities book Chris Marvel for their most important events.</p>
-          <a href="https://youtu.be/AAAURVaEE48?si=4LKNwd9qRLYzhkNp" target="_blank" rel="noopener noreferrer" className="reel-container" aria-label="Watch Chris Marvel keynote speaker demo reel on YouTube">
-            <img src="/images/gallery-stage.jpg" alt="Watch Chris Marvel&rsquo;s speaker reel" loading="lazy" />
-            <div className="play-btn" role="button" aria-label="Play speaker demo reel video"></div>
-          </a>
         </div>
       </section>
 
@@ -614,7 +624,7 @@ export default function Home() {
               <div className="social-links">
                 <a href="https://www.linkedin.com/in/chrismarvel" target="_blank" rel="noopener noreferrer" aria-label="Chris Marvel on LinkedIn">in</a>
                 <a href="https://www.instagram.com/chrismarvel/" target="_blank" rel="noopener noreferrer" aria-label="Chris Marvel on Instagram">ig</a>
-                <a href="https://youtu.be/AAAURVaEE48?si=4LKNwd9qRLYzhkNp" target="_blank" rel="noopener noreferrer" aria-label="Chris Marvel on YouTube">yt</a>
+                <a href="https://youtu.be/9xYaJ-BwUaI" target="_blank" rel="noopener noreferrer" aria-label="Chris Marvel on YouTube">yt</a>
               </div>
             </div>
 

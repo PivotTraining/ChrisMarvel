@@ -33,7 +33,8 @@ const BOOK_OUT = Date.parse('2026-12-30T05:00:00Z') // Dec 30, 2026
 
 const UTM = 'utm_source=instagram&utm_medium=link_in_bio&utm_campaign=chrismarvel_links'
 const PIVOT = 'https://www.pivottraining.us'
-const REEL = 'https://youtu.be/AAAURVaEE48'
+const REEL = 'https://youtu.be/9xYaJ-BwUaI'
+const REEL_EMBED = 'https://www.youtube-nocookie.com/embed/9xYaJ-BwUaI?rel=0&modestbranding=1&playsinline=1'
 
 type LinkBtn = { href: string; label: string; primary?: boolean }
 
@@ -176,6 +177,20 @@ export default function LinksPage() {
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </a>
+
+        <section className={styles.reel} aria-labelledby="reel-h">
+          <h2 id="reel-h" className={styles.reelTitle}>Watch the speaker reel</h2>
+          <div className={styles.reelFrame}>
+            <iframe
+              src={REEL_EMBED}
+              title="Chris Marvel Davis Speaker Reel 2027"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        </section>
 
         <p className={styles.hint}>Tap a section to open it</p>
 

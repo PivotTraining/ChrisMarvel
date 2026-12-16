@@ -52,6 +52,10 @@
   animation: rise 0.6s 0.08s ease both;
 }
 .cta:hover { transform: translateY(-2px); box-shadow: 0 14px 36px rgba(201, 168, 76, 0.6); }
+.reel { margin-top: 4px; padding: 14px; border-radius: 20px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(201, 168, 76, 0.45); }
+.reelTitle { margin: 0 0 10px; font-family: var(--font-heading); font-weight: 900; font-size: 1.05rem; letter-spacing: 0.3px; text-transform: uppercase; color: #fff; }
+.reelFrame { position: relative; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #0b1326; }
+.reelFrame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
 .hint { margin: 6px 0 0; text-align: center; font-size: 0.75rem; color: rgba(255, 255, 255, 0.55); letter-spacing: 0.4px; }
 
 /* Dropdown sections */

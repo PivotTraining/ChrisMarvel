@@ -310,15 +310,31 @@ export default function CaptainsRoomPage() {
             <div className={styles.priceGrid}>
               <div className={styles.priceMain}>
                 <span className={styles.priceTag}>Founding families</span>
-                <strong>$797</strong>
+                <strong>$497</strong>
                 <p>For the first 10 families who enroll by December 31.</p>
-                <p className={styles.priceAfter}>
-                  After the founding spots fill: $997, or 2 payments of $525 ($1,050 total).
+                <div className={styles.payButtons}>
+                  <a className={`btn ${styles.btnMain}`} href="https://buy.stripe.com/14A14n5FP1Ze3f9433a3u0F">
+                    Enroll: pay $497
+                  </a>
+                  <a className={styles.payPlan} href="https://buy.stripe.com/6oUbJ14BLfQ4cPJ433a3u0G">
+                    2 payments of $260
+                  </a>
+                  <a className={styles.payPlan} href="https://buy.stripe.com/eVqcN5fgpfQ4bLF2YZa3u0H">
+                    3 payments of $175
+                  </a>
+                </div>
+                <p className={styles.paySmall}>
+                  On 2 payments ($520 total), the first is charged today and the second one month later. On 3
+                  payments ($525 total), the first is charged today and the others one and two months later.
+                  Checkout asks for your athlete&apos;s name, age group and a phone number.
                 </p>
                 <p className={styles.priceAfter}>
-                  Payment is due January 10, the day before the first session. On the 2-payment plan, the second
-                  payment is due February 1. Enrollment closes after the first session; families who sign up later
-                  join the next group.
+                  After the founding spots fill: $997, or 2 payments of $525 ($1,050 total). That payment is due
+                  January 10, the day before the first session, and on the 2-payment plan the second payment is due
+                  February 1.
+                </p>
+                <p className={styles.priceAfter}>
+                  Enrollment closes after the first session; families who sign up later join the next group.
                 </p>
               </div>
               <div className={styles.priceIncluded}>

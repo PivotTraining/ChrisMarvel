@@ -9,6 +9,7 @@ type Status = 'closed' | 'open' | 'sending' | 'done' | 'error'
 // Separate from the free webinar sign-up: for families who already want a founding spot.
 export default function FoundingSpot() {
   const [status, setStatus] = useState<Status>('closed')
+  const [invoice, setInvoice] = useState(false)
   const [firstName, setFirstName] = useState('')
   const [fromPreview, setFromPreview] = useState(false)
 
@@ -33,7 +34,7 @@ export default function FoundingSpot() {
         body: new FormData(form),
         headers: { Accept: 'application/json' },
       })
-      if (!res.ok) throw new Error('not ok')
+      if (!res.ok || !(await res.json()).success) throw new Error('not ok')
       form.reset()
       setStatus('done')
     } catch {
@@ -44,12 +45,24 @@ export default function FoundingSpot() {
   if (status === 'closed') {
     return (
       <div className={styles.priceActions}>
+        <button type="button" className={`btn ${styles.btnVolt}`} onClick={() => { setInvoice(true); setStatus('open') }}>
+          Request a $797 invoice
+        </button>
         <button type="button" className={`btn ${styles.btnVolt}`} onClick={() => setStatus('open')}>
           Ask about a founding spot
         </button>
-        <a className={styles.priceLink} href="#register">Or start with the free parent webinar</a>
+
       </div>
     )
+  }
+
+  if (status === 'done' && invoice) {
+    return <Welcome focus className={styles.welcomeFounding}
+      tag="Invoice request sent" heading="Thank you for your request"
+      intro="Your request is in. No payment has been taken."
+      steps={['Chris will check founding availability and follow up by email.', 'Review the invoice and payment instructions before paying.']}
+      closing="Your spot is not reserved by this request. For help, email booking@chrismarvelspeaks.com."
+      signoff="Thank you," />
   }
 
   if (status === 'done') {
@@ -75,10 +88,11 @@ export default function FoundingSpot() {
   return (
     <form className={styles.foundingForm} onSubmit={handleSubmit}>
       <input type="hidden" name="access_key" value="2ed4e63f-0743-4e95-8ee7-c115f3661ad8" />
-      <input type="hidden" name="subject" value="Captain's Room: founding spot question ($797)" />
+      <input type="hidden" name="subject" value={invoice ? "Captain's Room - INVOICE REQUEST - $797" : "Captain's Room: founding spot question ($797)"} />
       <input type="hidden" name="from_name" value="ChrisMarvelSpeaks.com, Captain's Room" />
       <input type="checkbox" name="botcheck" className={styles.honeypot} tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <h3>Ask about a founding spot</h3>
+      <h3>{invoice ? 'Request a $797 founding family invoice' : 'Ask about a founding spot'}</h3>
+      {invoice && <p>Use a parent or guardian’s email. We’ll confirm availability by email. No payment is taken here.</p>}
       <div className={styles.foundingFields}>
         <div className={styles.field}>
           <label htmlFor="fs-name">Parent name</label>
@@ -99,10 +113,11 @@ export default function FoundingSpot() {
         </div>
       </div>
       <button className={`btn ${styles.btnMain} ${styles.submit}`} type="submit" disabled={status === 'sending'}>
-        {status === 'sending' ? 'Sending...' : 'Send my question'}
+        {status === 'sending' ? 'Sending...' : invoice ? 'Request invoice' : 'Send my question'}
       </button>
+      <button type="button" disabled={status==='sending'} style={{background:'transparent',border:0,color:'#1747AF',cursor:'pointer',textDecoration:'underline'}} onClick={() => { setInvoice(false); setStatus('closed') }}>Back to options</button>
       {status === 'error' && (
-        <p className={styles.formError} role="alert">That didn&rsquo;t go through. Please try again in a minute.</p>
+        <p className={styles.formError} role="alert">That didn&rsquo;t go through. Please email <a href="mailto:booking@chrismarvelspeaks.com?subject=Captain%27s%20Room%20invoice%20request">booking@chrismarvelspeaks.com</a>.</p>
       )}
     </form>
   )

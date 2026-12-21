@@ -32,7 +32,7 @@
   color: var(--cr-ink);
 }
 .page p + p { margin-top: 14px; }
-.page [id] { scroll-margin-top: 84px; }
+.page [id] { scroll-margin-top: 124px; }
 
 /* Buttons for this page */
 .btnMain, .btnVolt, .btnGhost {

@@ -99,6 +99,9 @@ const faqs = [
 ]
 
 export default function CaptainsRoomPage() {
+  // Only allow a live, Stripe-hosted founding payment link. Keep the question form available independently.
+  const foundingUrl = process.env.CAPTAINS_ROOM_FOUNDING_PAYMENT_LINK?.trim() ?? ''
+  const checkoutReady = /^https:\/\/buy\.stripe\.com\/(?!test_)[a-zA-Z0-9]+$/.test(foundingUrl)
   return (
     <div className={styles.page}>
       <nav className={styles.nav} aria-label="Main navigation">
@@ -313,6 +316,15 @@ export default function CaptainsRoomPage() {
                 <span className={styles.priceTag}>Founding families</span>
                 <strong>$797</strong>
                 <p>For the first 10 families who enroll by December 31.</p>
+                {checkoutReady && (
+                  <div style={{ marginTop: 20, marginBottom: 20 }}>
+                    <a className={`btn ${styles.btnMain}`} href={foundingUrl}
+                      style={{ display: 'block', textAlign: 'center', whiteSpace: 'normal', paddingInline: 12 }}>
+                      Enroll for $797
+                    </a>
+                    <p style={{ marginTop: 10, fontSize: '0.93rem' }}>One payment through Stripe. Use a parent or guardian’s email for enrollment.</p>
+                  </div>
+                )}
                 <p className={styles.priceAfter}>
                   After the founding spots fill: $997, or 2 payments of $525 ($1,050 total).
                 </p>

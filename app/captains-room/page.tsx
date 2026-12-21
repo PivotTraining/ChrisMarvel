@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import '../globals.css'
 import styles from './captains-room.module.css'
-import ChevronLogo from './ChevronMark'
+import RoomLogo from './RoomLogo'
 import RegisterForm from './RegisterForm'
 import FoundingSpot from './FoundingSpot'
 
@@ -103,17 +103,17 @@ export default function CaptainsRoomPage() {
     <div className={styles.page}>
       <nav className={styles.nav} aria-label="Main navigation">
         <div className="container">
-          <a className="nav-logo" href="/" aria-label="Chris Marvel homepage">
-            Chris<img src="/images/chris-marvel-logo.png" alt="" className="nav-logo-icon" width={28} height={28} /><span>Marvel</span>
+          <a href="/" aria-label="Chris Marvel homepage" style={{ minWidth: 0 }}>
+            <RoomLogo width={180} />
           </a>
-          <a className={styles.navCta} href="#register">Free parent webinar</a>
+          <a className={styles.navCta} href="#register">Free webinar</a>
         </div>
       </nav>
 
       <main>
         <header className={styles.hero}>
           <div className={`container ${styles.heroInner}`}>
-            <ChevronLogo tone="dark" size={72} className={styles.wordmark} />
+            <div className={styles.wordmark}><RoomLogo width={344} /></div>
             <div className={styles.heroGrid}>
               <div>
                 <h1>Become the teammate <span>others follow</span></h1>
@@ -127,6 +127,7 @@ export default function CaptainsRoomPage() {
             <div className={styles.heroActions}>
               <a className={`btn ${styles.btnMain}`} href="#register">Save a seat at the parent webinar</a>
               <a className={`btn ${styles.btnGhost}`} href="#weeks">See the 8 weeks</a>
+              <a className={`btn ${styles.btnGhost}`} href="#price-title">Pricing and enrollment</a>
             </div>
               </div>
               <aside className={styles.practiceCard} aria-labelledby="practice-title">
@@ -293,7 +294,7 @@ export default function CaptainsRoomPage() {
                 Chris has spent more than ten years training people to perform when it counts. He was personal
                 development coach to NFL Hall of Famer Terrell Owens and life coach to NBA champion Lamar Odom. With
                 his wife and business partner Jazmine, he has led more than 40 events on stage for schools, companies
-                and Head Start programs.
+                and Head Start programs. Chris has delivered keynotes and training for Cleveland Metropolitan School District and Clark County Schools.
               </p>
               <p>
                 He is the author of <em>The What If Effect</em>, and his new book on performance,{' '}
@@ -306,7 +307,7 @@ export default function CaptainsRoomPage() {
 
         <section className={styles.price} aria-labelledby="price-title">
           <div className="container">
-            <h2 id="price-title">Price</h2>
+            <h2 id="price-title">Program pricing and enrollment</h2>
             <div className={styles.priceGrid}>
               <div className={styles.priceMain}>
                 <span className={styles.priceTag}>Founding families</span>
@@ -335,6 +336,7 @@ export default function CaptainsRoomPage() {
               </div>
             </div>
             <FoundingSpot />
+            <p className={styles.priceSmall}>Asking about a spot is free. Chris will follow up by email. This form does not take payment or reserve a place.</p>
           </div>
         </section>
 
@@ -354,7 +356,7 @@ export default function CaptainsRoomPage() {
 
         <section className={styles.closing}>
           <div className="container">
-            <ChevronLogo tone="dark" size={64} className={styles.closingCrest} />
+            <div className={styles.closingCrest}><RoomLogo width={290} /></div>
             <h2>Start with the free parent webinar</h2>
             <p>Monday, December 21 at 7:00 PM ET. 45 minutes on Zoom.</p>
             <a className={`btn ${styles.btnVolt}`} href="#register">Save my seat</a>

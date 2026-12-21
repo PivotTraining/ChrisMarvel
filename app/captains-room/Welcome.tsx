@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { ChevronMark } from './ChevronMark'
+import RoomLogo from './RoomLogo'
 import styles from './captains-room.module.css'
 
 type WelcomeProps = {
@@ -29,7 +29,7 @@ export default function Welcome({ tag, heading, intro, steps, closing, signoff, 
   return (
     <div ref={ref} className={`${styles.welcome} ${className ?? ''}`} role="status" tabIndex={-1}>
       <div className={styles.welcomeTop}>
-        <ChevronMark size={52} tone="dark" title="" className={styles.welcomeMark} />
+        <RoomLogo width={225} />
         <span className={styles.welcomeTag}>{tag}</span>
         <h3 className={styles.welcomeHeading}>{heading}</h3>
       </div>

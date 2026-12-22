@@ -46,7 +46,7 @@ export default function FoundingSpot() {
     return (
       <div className={styles.priceActions}>
         <button type="button" className={`btn ${styles.btnVolt}`} onClick={() => { setInvoice(true); setStatus('open') }}>
-          Request a $797 invoice
+          Request a $497 invoice
         </button>
         <button type="button" className={`btn ${styles.btnVolt}`} onClick={() => setStatus('open')}>
           Ask about a founding spot
@@ -76,7 +76,7 @@ export default function FoundingSpot() {
         steps={[
           'Chris will email you about a founding spot for your athlete.',
           'Ask him anything you want to know about the eight weeks before you decide.',
-          'Founding spots are $797 for the first 10 families who enroll by December 31.',
+          'Founding spots are $497 for the first 10 families who enroll by December 31.',
         ]}
         closing="The first session is Monday, January 11 at 7:00 PM ET on Zoom."
         signoff="Talk soon,"
@@ -87,10 +87,10 @@ export default function FoundingSpot() {
   return (
     <form className={styles.foundingForm} onSubmit={handleSubmit}>
       <input type="hidden" name="access_key" value="2ed4e63f-0743-4e95-8ee7-c115f3661ad8" />
-      <input type="hidden" name="subject" value={invoice ? "Captain's Room - INVOICE REQUEST - $797" : "Captain's Room: founding spot question ($797)"} />
+      <input type="hidden" name="subject" value={invoice ? "Captain's Room - INVOICE REQUEST - $497" : "Captain's Room: founding spot question ($497)"} />
       <input type="hidden" name="from_name" value="ChrisMarvelSpeaks.com, Captain's Room" />
       <input type="checkbox" name="botcheck" className={styles.honeypot} tabIndex={-1} autoComplete="off" aria-hidden="true" />
-      <h3>{invoice ? 'Request a $797 founding family invoice' : 'Ask about a founding spot'}</h3>
+      <h3>{invoice ? 'Request a $497 founding family invoice' : 'Ask about a founding spot'}</h3>
       {invoice && <p>Use a parent or guardian’s email. We’ll confirm availability by email. No payment is taken here.</p>}
       <div className={styles.foundingFields}>
         <div className={styles.field}>

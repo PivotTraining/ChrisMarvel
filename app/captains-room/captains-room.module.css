@@ -353,6 +353,14 @@
 }
 .priceMain p { color: var(--cr-muted); font-size: .98rem; }
 .priceMain .priceTag { color: #fff; background: var(--cr-blue); padding: 6px 9px; border-radius: 3px; display: inline-block; }
+.payButtons { display: flex; flex-direction: column; gap: 10px; margin: 20px 0; }
+.payButtons .btn { display: block; text-align: center; white-space: normal; padding-inline: 12px; }
+.payPlan {
+  display: block; text-align: center; padding: 12px; border-radius: 4px;
+  border: 2px solid var(--cr-blue); color: var(--cr-blue); font-weight: 700; text-decoration: none;
+}
+.payPlan:hover { background: var(--cr-blue); color: #fff; }
+.payNote { margin-top: 4px; font-size: .88rem !important; }
 .priceAfter { margin-top: 14px !important; padding-top: 14px; border-top: 1px solid var(--cr-line); font-size: .92rem !important; }
 .priceIncluded {
   background: var(--cr-ink);

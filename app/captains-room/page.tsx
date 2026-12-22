@@ -2,12 +2,11 @@ import type { Metadata } from 'next'
 import '../globals.css'
 import styles from './captains-room.module.css'
 import RoomLogo from './RoomLogo'
-import RegisterForm from './RegisterForm'
 import FoundingSpot from './FoundingSpot'
 
 const title = "Captain's Room | Youth Athlete Leadership Group"
 const description =
-  "An 8-week live leadership group for athletes ages 10 to 18, led by Chris Marvel Davis. Free parent webinar, Stop Being Your Kid's Motivation, Monday, December 21 at 7:00 PM ET."
+  "An 8-week live leadership group for athletes ages 10 to 18, led by Chris Marvel Davis. Starts Monday, January 11, live on Zoom."
 const shareImage = '/images/captains-room-share.jpg'
 
 
@@ -109,7 +108,7 @@ export default function CaptainsRoomPage() {
           <a href="/" aria-label="Chris Marvel homepage" style={{ minWidth: 0 }}>
             <RoomLogo width={180} />
           </a>
-          <a className={styles.navCta} href="#register">Free webinar</a>
+          <a className={styles.navCta} href="#price-title">Enroll</a>
         </div>
       </nav>
 
@@ -128,9 +127,8 @@ export default function CaptainsRoomPage() {
                   Led by Chris Marvel Davis, personal development coach to Terrell Owens and life coach to Lamar Odom.
                 </p>
             <div className={styles.heroActions}>
-              <a className={`btn ${styles.btnMain}`} href="#register">Save a seat at the parent webinar</a>
+              <a className={`btn ${styles.btnMain}`} href="#price-title">Pricing and enrollment</a>
               <a className={`btn ${styles.btnGhost}`} href="#weeks">See the 8 weeks</a>
-              <a className={`btn ${styles.btnGhost}`} href="#price-title">Pricing and enrollment</a>
             </div>
               </div>
               <aside className={styles.practiceCard} aria-labelledby="practice-title">
@@ -157,26 +155,6 @@ export default function CaptainsRoomPage() {
           </div>
         </header>
 
-        <section className={styles.webinar} id="register" aria-labelledby="webinar-title">
-          <div className={`container ${styles.webinarGrid}`}>
-            <div>
-              <p className={styles.eyebrow}>Free parent webinar</p>
-              <h2 id="webinar-title">Stop Being Your Kid&rsquo;s Motivation</h2>
-              <p className={styles.rideHome}>
-                For the parent whose kid has the talent and waits to be told. Learn how a young athlete leads
-                themselves first, then their team.
-              </p>
-              <p className={styles.when}>Monday, December 21 at 7:00 PM ET. 45 minutes on Zoom.</p>
-              <p>
-                Chris will share what he learned about pressure from working with pro athletes. You&rsquo;ll leave
-                with three questions for the ride home and one thing to try this week: stop reminding them to
-                practice, and ask them to pick one thing they&rsquo;ll do on their own before the next game. At the
-                end he&rsquo;ll walk through Captain&rsquo;s Room for families who want the full eight weeks.
-              </p>
-            </div>
-            <RegisterForm />
-          </div>
-        </section>
 
         <section className={`${styles.section} ${styles.cream}`} aria-labelledby="problem-title">
           <div className={`container ${styles.narrow}`}>
@@ -369,9 +347,9 @@ export default function CaptainsRoomPage() {
         <section className={styles.closing}>
           <div className="container">
             <div className={styles.closingCrest}><RoomLogo width={290} /></div>
-            <h2>Start with the free parent webinar</h2>
-            <p>Monday, December 21 at 7:00 PM ET. 45 minutes on Zoom.</p>
-            <a className={`btn ${styles.btnVolt}`} href="#register">Save my seat</a>
+            <h2>The first session is Monday, January 11</h2>
+            <p>Enrollment closes after the first session. Families who sign up later join the next group.</p>
+            <a className={`btn ${styles.btnVolt}`} href="#price-title">See pricing and enroll</a>
             <p className={styles.disclaimer}>
               Captain&rsquo;s Room is leadership and performance coaching. It is not therapy or clinical treatment and
               does not promise playing time, rankings or scholarships.

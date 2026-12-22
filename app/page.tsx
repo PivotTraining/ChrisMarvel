@@ -162,23 +162,22 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ===== CAPTAIN'S ROOM: FREE PARENT WEBINAR ===== */}
+      {/* ===== CAPTAIN'S ROOM: ENROLLMENT ===== */}
       <section className="cr-feature" id="captains-room" aria-labelledby="cr-feature-h">
         <div className="container">
           <a href="/captains-room" className="cr-feature-mark" aria-label="Go to the Captain's Room page">
             <ChevronMark size={150} tone="dark" title="" />
           </a>
           <div className="cr-feature-content">
-            <span className="cr-feature-badge">Free Parent Webinar &middot; Monday, Dec 21 &middot; 7 PM ET</span>
+            <span className="cr-feature-badge">Now Enrolling &middot; Starts Monday, Jan 11</span>
             <h2 id="cr-feature-h">Captain&rsquo;s <span>Room</span></h2>
-            <p className="cr-feature-sub">Stop Being Your Kid&rsquo;s Motivation</p>
+            <p className="cr-feature-sub">Become the teammate others follow</p>
             <p>
-              A free 45-minute Zoom for parents of athletes ages 10 to 18. Chris walks through how a young athlete learns to lead
-              themselves first, then their team, and what parents can hand back to them along the way. Captain&rsquo;s Room,
-              the 8-week live leadership group, starts January 11.
+              An 8-week live leadership group on Zoom for athletes ages 10 to 18. Athletes practice resetting after mistakes,
+              asking coaches for feedback, and stepping up when teammates need them. The first session is Monday, January 11.
             </p>
             <div className="book-buttons">
-              <a href="/captains-room#register" className="btn cr-feature-btn">Save a Free Seat</a>
+              <a href="/captains-room#price-title" className="btn cr-feature-btn">Pricing and Enrollment</a>
               <a href="/captains-room" className="btn cr-feature-btn-ghost">See Captain&rsquo;s Room</a>
             </div>
           </div>

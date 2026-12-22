@@ -5,12 +5,12 @@ import '../globals.css'
 import styles from './links.module.css'
 import { ChevronMark } from '../captains-room/ChevronMark'
 
-// Rebuilt at most once an hour, so the date-based sections switch on their own.
+// Rebuilt at most once an hour.
 export const revalidate = 3600
 
 const title = 'Chris Marvel Davis | Links'
 const description =
-  "Book Chris to speak, read Chapter One of The Pink Lemon free, and save a seat for the Captain's Room parent webinar."
+  "Book Chris to speak, watch the speaker reel, and enroll your athlete in Captain's Room, an 8-week leadership group starting January 11."
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -26,10 +26,6 @@ export const metadata: Metadata = {
   },
   twitter: { card: 'summary_large_image', title, description, creator: '@chrismarvel' },
 }
-
-// Cut-over times, written in UTC. Midnight Eastern is 05:00 UTC in December.
-const WEBINAR_OVER = Date.parse('2026-12-22T05:00:00Z') // after Mon Dec 21, 7 PM ET
-const BOOK_OUT = Date.parse('2026-12-30T05:00:00Z') // Dec 30, 2026
 
 const UTM = 'utm_source=instagram&utm_medium=link_in_bio&utm_campaign=chrismarvel_links'
 const PIVOT = 'https://www.pivottraining.us'
@@ -143,10 +139,6 @@ const socials = [
 ]
 
 export default function LinksPage() {
-  const now = Date.now()
-  const webinarOpen = now < WEBINAR_OVER
-  const bookOut = now >= BOOK_OUT
-
   return (
     <main className={styles.page}>
       <div className={styles.glow} aria-hidden />
@@ -196,50 +188,21 @@ export default function LinksPage() {
 
         <Drop
           tone="blue"
-          open={webinarOpen}
+          open
           icon={<ChevronMark size={30} tone="dark" title="" />}
           label="Captain's Room"
-          sub={webinarOpen ? 'Free parent webinar · Mon, Dec 21' : 'Leadership for young athletes'}
+          sub="Leadership for young athletes · Starts Jan 11"
         >
-          {webinarOpen ? (
-            <>
-              <span className={styles.live}>
-                <span className={styles.dot} aria-hidden />
-                Free · Mon, Dec 21 · 7 PM ET
-              </span>
-              <p className={styles.panelTitle}>Stop Being Your Kid&apos;s Motivation</p>
-              <p className={styles.panelText}>For parents of athletes ages 10 to 18.</p>
-              <Btn href="/captains-room#register" label="Save my free seat" primary />
-              <Btn href="/captains-room" label="How Captain's Room works" />
-            </>
-          ) : (
-            <>
-              <p className={styles.panelTitle}>Leadership for young athletes</p>
-              <p className={styles.panelText}>An 8-week live group for ages 10 to 18.</p>
-              <Btn href="/captains-room" label="See Captain's Room" primary />
-            </>
-          )}
-        </Drop>
-
-        <Drop
-          tone="pink"
-          icon={<Image src="/pinklemon/cover-web.jpg" alt="" width={720} height={1113} sizes="40px" className={styles.tileCover} />}
-          label="The Pink Lemon"
-          sub={bookOut ? 'My new book · Out now' : 'My new book · Out Dec 30'}
-        >
-          {bookOut ? (
-            <>
-              <p className={styles.panelText}>The new book on pressure and performance is out now.</p>
-              <Btn href="/pinklemon#buy" label="Get your copy" primary />
-              <Btn href="/pinklemon#chapter" label="Read Chapter One free" />
-            </>
-          ) : (
-            <>
-              <p className={styles.panelText}>The new book comes out Dec 30. Start reading today.</p>
-              <Btn href="/pinklemon#chapter" label="Read Chapter One free" primary />
-              <Btn href="/pinklemon" label="About the book" />
-            </>
-          )}
+          <span className={styles.live}>
+            <span className={styles.dot} aria-hidden />
+            Enrolling now · Starts Mon, Jan 11
+          </span>
+          <p className={styles.panelTitle}>Leadership for young athletes</p>
+          <p className={styles.panelText}>
+            An 8-week live group on Zoom for athletes ages 10 to 18. Enrollment closes after the first session on January 11.
+          </p>
+          <Btn href="/captains-room#price-title" label="Pricing and enrollment" primary />
+          <Btn href="/captains-room#weeks" label="See the 8 weeks" />
         </Drop>
 
         <Drop tone="gold" icon={MicIcon} label="Book Chris to speak" sub="Keynotes for schools, companies and teams">

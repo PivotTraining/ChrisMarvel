@@ -97,10 +97,12 @@ const faqs = [
   { q: 'What happens after I enroll?', a: "You'll get a welcome email with the consent form, the Zoom link and the kickoff details within one business day." },
 ]
 
+// Live Stripe payment links for the founding price (checked Dec 22, 2026).
+const FOUNDING_FULL = 'https://buy.stripe.com/14A14n5FP1Ze3f9433a3u0F'
+const FOUNDING_TWO = 'https://buy.stripe.com/6oUbJ14BLfQ4cPJ433a3u0G'
+const FOUNDING_THREE = 'https://buy.stripe.com/eVqcN5fgpfQ4bLF2YZa3u0H'
+
 export default function CaptainsRoomPage() {
-  // Only allow a live, Stripe-hosted founding payment link. Keep the question form available independently.
-  const foundingUrl = process.env.CAPTAINS_ROOM_FOUNDING_PAYMENT_LINK?.trim() ?? ''
-  const checkoutReady = /^https:\/\/buy\.stripe\.com\/(?!test_)[a-zA-Z0-9]+$/.test(foundingUrl)
   return (
     <div className={styles.page}>
       <nav className={styles.nav} aria-label="Main navigation">
@@ -292,17 +294,20 @@ export default function CaptainsRoomPage() {
             <div className={styles.priceGrid}>
               <div className={styles.priceMain}>
                 <span className={styles.priceTag}>Founding families</span>
-                <strong>$797</strong>
+                <strong>$497</strong>
                 <p>For the first 10 families who enroll by December 31.</p>
-                {checkoutReady && (
-                  <div style={{ marginTop: 20, marginBottom: 20 }}>
-                    <a className={`btn ${styles.btnMain}`} href={foundingUrl}
-                      style={{ display: 'block', textAlign: 'center', whiteSpace: 'normal', paddingInline: 12 }}>
-                      Enroll for $797
-                    </a>
-                    <p style={{ marginTop: 10, fontSize: '0.93rem' }}>One payment through Stripe. Use a parent or guardian’s email for enrollment.</p>
-                  </div>
-                )}
+                <div className={styles.payButtons}>
+                  <a className={`btn ${styles.btnMain}`} href={FOUNDING_FULL}>
+                    Enroll for $497
+                  </a>
+                  <a className={styles.payPlan} href={FOUNDING_TWO}>2 payments of $260</a>
+                  <a className={styles.payPlan} href={FOUNDING_THREE}>3 payments of $175</a>
+                  <p className={styles.payNote}>
+                    Checkout is through Stripe. On 2 payments ($520 total), the first is charged today and the second
+                    one month later. On 3 payments ($525 total), the first is charged today and the others one and two
+                    months later. Use a parent or guardian&rsquo;s email.
+                  </p>
+                </div>
                 <p className={styles.priceAfter}>
                   After the founding spots fill: $997, or 2 payments of $525 ($1,050 total).
                 </p>

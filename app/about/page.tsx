@@ -80,8 +80,8 @@ export default function AboutPage() {
             </p>
             <p>
               Before Pivot, Chris spent years coaching people at the top of their fields, including NFL Hall of Famer Terrell Owens,
-              NBA champion Lamar Odom and NFL receiver Ted Ginn Jr. He was raised in Cleveland, Ohio, and holds a bachelor&rsquo;s
-              and a master&rsquo;s degree in psychology from Walden University.
+              NBA champion Lamar Odom and NFL receiver Ted Ginn Jr. He was raised in Cleveland, Ohio, and holds a B.S. in Psychology
+              from Walden University, with graduate study in clinical mental health counseling.
             </p>
             <p>
               He is the author of <em>The What If Effect</em>, <em>The Pink Lemon</em> and <em>Love Laws</em>, which he published

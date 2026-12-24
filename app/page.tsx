@@ -209,7 +209,7 @@ export default function Home() {
               and Atlanta, Georgia that is reshaping how organizations approach execution, engagement, and culture.
             </p>
             <div className="credentials-row">
-              <span className="credential-tag">M.S. Psychology</span>
+              <span className="credential-tag">B.S. Psychology</span>
               <span className="credential-tag">Performance Strategist</span>
               <span className="credential-tag">Published Author</span>
               <span className="credential-tag">10+ Years Experience</span>

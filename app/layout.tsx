@@ -130,7 +130,6 @@ const personSchema = {
   ],
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Walden University' },
   hasCredential: [
-    { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Master of Science in Psychology' },
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'degree', name: 'Bachelor of Science in Psychology' },
     { '@type': 'EducationalOccupationalCredential', credentialCategory: 'certificate', name: 'Certified Life Coach' },
   ],

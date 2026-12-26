@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import '../../globals.css'
 import '../go-nervous.css'
 import '../reader.css'
+import '../door.css'
 import Thanks from './Thanks'
 import ShortVersion from '../five-to-go/ShortVersion'
 import content from '../five-to-go/content.json'
@@ -15,13 +16,13 @@ export const metadata: Metadata = {
 export default function WelcomePage() {
   return (
     <main className="gn-page gr">
-      <header className="gr-hero">
-        <img className="gr-book" src="/images/go-nervous-book.jpg" alt="The orange GO NERVOUS book standing on a dark marble table" width={1080} height={905} />
-        <div className="gr-hero-copy">
+      <header className="dr dr-get dr-in-room">
+        <div className="dr-im" role="img" aria-label="The orange GO NERVOUS book standing in a bright orange room" />
+        <div className="dr-wrap dr-tx">
           <Thanks />
-          <div className="gn-actions">
-            <a className="btn gn-btn-orange" href="/go-nervous/five-to-go">Read Five to Go</a>
-            <a className="gr-light" href="/files/go-nervous-january-18.ics" download>Add January 18 to your calendar</a>
+          <div className="dr-acts">
+            <a className="dr-btn" href="/go-nervous/five-to-go">Read Five to Go</a>
+            <a href="/files/go-nervous-january-18.ics" download>Add January 18 to your calendar</a>
           </div>
         </div>
       </header>

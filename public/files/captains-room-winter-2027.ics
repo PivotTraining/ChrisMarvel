@@ -1,0 +1,97 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Chris Marvel Davis//Captain's Room//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:captains-room-kickoff-2027@chrismarvelspeaks.com
+DTSTAMP:20261226T220000Z
+DTSTART:20270111T000000Z
+DTEND:20270111T004500Z
+SUMMARY:Captain's Room parent kickoff
+DESCRIPTION:For parents. On Zoom. Chris emails you the link.
+URL:https://chrismarvelspeaks.com/captains-room
+END:VEVENT
+BEGIN:VEVENT
+UID:captains-room-2027-week-1@chrismarvelspeaks.com
+DTSTAMP:20261226T220000Z
+DTSTART:20270112T000000Z
+DTEND:20270112T010000Z
+SUMMARY:Captain's Room\, week 1
+DESCRIPTION:On Zoom. Chris emails you the link.
+URL:https://chrismarvelspeaks.com/captains-room
+END:VEVENT
+BEGIN:VEVENT
+UID:captains-room-2027-week-2@chrismarvelspeaks.com
+DTSTAMP:20261226T220000Z
+DTSTART:20270119T000000Z
+DTEND:20270119T010000Z
+SUMMARY:Captain's Room\, week 2
+DESCRIPTION:On Zoom. Chris emails you the link.
+URL:https://chrismarvelspeaks.com/captains-room
+END:VEVENT
+BEGIN:VEVENT
+UID:captains-room-2027-week-3@chrismarvelspeaks.com
+DTSTAMP:20261226T220000Z
+DTSTART:20270126T000000Z
+DTEND:20270126T010000Z
+SUMMARY:Captain's Room\, week 3
+DESCRIPTION:On Zoom. Chris emails you the link.
+URL:https://chrismarvelspeaks.com/captains-room
+END:VEVENT
+BEGIN:VEVENT
+UID:captains-room-2027-week-4@chrismarvelspeaks.com
+DTSTAMP:20261226T220000Z
+DTSTART:20270202T000000Z
+DTEND:20270202T010000Z
+SUMMARY:Captain's Room\, week 4
+DESCRIPTION:On Zoom. Chris emails you the link.
+URL:https://chrismarvelspeaks.com/captains-room
+END:VEVENT
+BEGIN:VEVENT
+UID:captains-room-2027-week-5@chrismarvelspeaks.com
+DTSTAMP:20261226T220000Z
+DTSTART:20270209T000000Z
+DTEND:20270209T010000Z
+SUMMARY:Captain's Room\, week 5
+DESCRIPTION:On Zoom. Chris emails you the link.
+URL:https://chrismarvelspeaks.com/captains-room
+END:VEVENT
+BEGIN:VEVENT
+UID:captains-room-2027-week-6@chrismarvelspeaks.com
+DTSTAMP:20261226T220000Z
+DTSTART:20270216T000000Z
+DTEND:20270216T010000Z
+SUMMARY:Captain's Room\, week 6
+DESCRIPTION:On Zoom. Chris emails you the link.
+URL:https://chrismarvelspeaks.com/captains-room
+END:VEVENT
+BEGIN:VEVENT
+UID:captains-room-2027-week-7@chrismarvelspeaks.com
+DTSTAMP:20261226T220000Z
+DTSTART:20270223T000000Z
+DTEND:20270223T010000Z
+SUMMARY:Captain's Room\, week 7
+DESCRIPTION:On Zoom. Chris emails you the link.
+URL:https://chrismarvelspeaks.com/captains-room
+END:VEVENT
+BEGIN:VEVENT
+UID:captains-room-2027-week-8@chrismarvelspeaks.com
+DTSTAMP:20261226T220000Z
+DTSTART:20270302T000000Z
+DTEND:20270302T010000Z
+SUMMARY:Captain's Room\, week 8
+DESCRIPTION:On Zoom. Chris emails you the link. Parents join for the last
+  15 minutes.
+URL:https://chrismarvelspeaks.com/captains-room
+END:VEVENT
+BEGIN:VEVENT
+UID:captains-room-closing-2027@chrismarvelspeaks.com
+DTSTAMP:20261226T220000Z
+DTSTART:20270308T000000Z
+DTEND:20270308T004500Z
+SUMMARY:Captain's Room parent closing
+DESCRIPTION:For parents. On Zoom. Chris emails you the link.
+URL:https://chrismarvelspeaks.com/captains-room
+END:VEVENT
+END:VCALENDAR

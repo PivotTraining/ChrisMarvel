@@ -94,13 +94,14 @@ const faqs = [
   { q: 'Is this therapy or counseling?', a: 'No. It is leadership and performance coaching.' },
   { q: 'What does my athlete need?', a: 'Zoom on a laptop or tablet, a quiet room and the camera on.' },
   { q: 'Can we join after the first session?', a: 'No. Enrollment closes after the first session on January 11. Families who sign up after that are placed in the next group.' },
+  { q: 'What happens after the 8 weeks?', a: 'The 8 weeks end March 1. After that, your athlete keeps a seat in one live 60-minute group session on Zoom each month, for the same $97 a month, until you cancel.' },
+  { q: 'What if we only want the 8 weeks?', a: "That's fine. Make your second payment, then cancel before the third one. You'll have paid $194 in total." },
   { q: 'What happens after I enroll?', a: "You'll get a welcome email with the consent form, the Zoom link and the kickoff details within one business day." },
 ]
 
-// Live Stripe payment links for the founding price (checked Dec 22, 2026).
-const FOUNDING_FULL = 'https://buy.stripe.com/14A14n5FP1Ze3f9433a3u0F'
-const FOUNDING_TWO = 'https://buy.stripe.com/6oUbJ14BLfQ4cPJ433a3u0G'
-const FOUNDING_THREE = 'https://buy.stripe.com/eVqcN5fgpfQ4bLF2YZa3u0H'
+// $97 today, then $97 every month starting 45 days later. The link stops at 20 sign-ups.
+const MONTHLY_LINK = 'https://buy.stripe.com/aFa6oH9W5cDS7vp0QRa3u0I'
+const MANAGE_PLAN = 'https://billing.stripe.com/p/login/14kdTF2qy4JQcec3cc'
 
 export default function CaptainsRoomPage() {
   return (
@@ -293,28 +294,26 @@ export default function CaptainsRoomPage() {
             <h2 id="price-title">Program pricing and enrollment</h2>
             <div className={styles.priceGrid}>
               <div className={styles.priceMain}>
-                <span className={styles.priceTag}>Founding families</span>
-                <strong>$497</strong>
-                <p>For the first 10 families who enroll by December 31.</p>
+                <span className={styles.priceTag}>First 20 families</span>
+                <strong>$97 <span className={styles.perMonth}>a month</span></strong>
+                <p>The first 20 families keep $97 a month for as long as they stay. After that, new families pay $147 a month.</p>
                 <div className={styles.payButtons}>
-                  <a className={`btn ${styles.btnMain}`} href={FOUNDING_FULL}>
-                    Enroll for $497
+                  <a className={`btn ${styles.btnMain}`} href={MONTHLY_LINK}>
+                    Enroll for $97 a month
                   </a>
-                  <a className={styles.payPlan} href={FOUNDING_TWO}>2 payments of $260</a>
-                  <a className={styles.payPlan} href={FOUNDING_THREE}>3 payments of $175</a>
                   <p className={styles.payNote}>
-                    Checkout is through Stripe. On 2 payments ($520 total), the first is charged today and the second
-                    one month later. On 3 payments ($525 total), the first is charged today and the others one and two
-                    months later. Use a parent or guardian&rsquo;s email.
+                    You pay $97 today. Your next $97 is charged 45 days later, and then it&rsquo;s $97 every month until you
+                    cancel. That comes to $194 for the 8 weeks. Checkout is through Stripe. Use a parent or
+                    guardian&rsquo;s email.
                   </p>
                 </div>
                 <p className={styles.priceAfter}>
-                  After the founding spots fill: $997, or 2 payments of $525 ($1,050 total).
+                  You can cancel any time at <a href={MANAGE_PLAN}>your Stripe plan page</a>, or email{' '}
+                  <a href="mailto:booking@chrismarvelspeaks.com">booking@chrismarvelspeaks.com</a>. Cancel before your next
+                  payment date and you won&rsquo;t be charged again.
                 </p>
                 <p className={styles.priceAfter}>
-                  Payment is due January 10, the day before the first session. On the 2-payment plan, the second
-                  payment is due February 1. Enrollment closes after the first session; families who sign up later
-                  join the next group.
+                  Enrollment closes after the first session on January 11. Families who sign up later join the next group.
                 </p>
               </div>
               <div className={styles.priceIncluded}>
@@ -325,13 +324,13 @@ export default function CaptainsRoomPage() {
                 <p className={styles.priceSmall}>Plus 8 live sessions, two parent sessions and a recap email every Tuesday.</p>
                 <p className={styles.priceSmall}>
                   <strong className={styles.promise}>Our promise:</strong> if you&rsquo;re not satisfied after the first
-                  session, tell us before the second session and we&rsquo;ll refund 75% of what you paid.
+                  session, tell us before the second session on January 18 and we&rsquo;ll refund your first $97 in full.
                   If we ever have to cancel a session, we&rsquo;ll reschedule it and email you the new date.
                 </p>
               </div>
             </div>
             <FoundingSpot />
-            <p className={styles.priceSmall}>Asking about a spot is free. Chris will follow up by email. This form does not take payment or reserve a place.</p>
+            <p className={styles.priceSmall}>Asking is free. Chris will follow up by email. This form does not take payment or reserve a place.</p>
           </div>
         </section>
 

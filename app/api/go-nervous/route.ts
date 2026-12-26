@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic'
 
 const FROM = process.env.GO_NERVOUS_FROM || 'Chris Marvel Davis <booking@chrismarvelspeaks.com>'
 const REPLY_TO = process.env.GO_NERVOUS_REPLY_TO || 'booking@chrismarvelspeaks.com'
-const ALERT_TO = process.env.GO_NERVOUS_ALERT_TO || 'hello@pivottraining.us'
+const ALERT_TO = process.env.GO_NERVOUS_ALERT_TO || 'booking@chrismarvelspeaks.com'
 
 /* A small brake on repeat posts from one address. Each server keeps its own count. */
 const seen = new Map<string, number[]>()

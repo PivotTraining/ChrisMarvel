@@ -99,6 +99,7 @@ export async function POST(req: Request) {
     }),
   )
 
-  if (!saved && !alert.ok && alert.status !== 409) return NextResponse.json({ ok: false }, { status: 502 })
+  // No alert means nobody at the office knows about this sign-up, so the older form service tells them.
+  if (!alert.ok && alert.status !== 409) return NextResponse.json({ ok: false }, { status: 502 })
   return NextResponse.json({ ok: true, emailed })
 }

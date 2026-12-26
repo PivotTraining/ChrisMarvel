@@ -92,7 +92,7 @@ export default function GoNervousPage() {
           <div>
             <h2 id="gn-launch-h">Get an email when it&rsquo;s out</h2>
             <p>Leave your name and email, and I&rsquo;ll send you the link when the book comes out on January 18.</p>
-            <p className="gn-also">I&rsquo;ll also send you Five to Go right away. It&rsquo;s a short piece from the book with five steps for the few minutes before you walk into something you&rsquo;re nervous about.</p>
+            <p className="gn-also">You&rsquo;ll also get Five to Go right away. It&rsquo;s a short piece from the book with five steps for the few minutes before you walk into something you&rsquo;re nervous about.</p>
           </div>
           <LaunchForm />
         </div>

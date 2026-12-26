@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Chris Marvel Davis//The Ride Home//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:the-ride-home-2026-12-28@chrismarvelspeaks.com
+DTSTAMP:20261226T220000Z
+DTSTART:20261229T000000Z
+DTEND:20261229T004500Z
+SUMMARY:The Ride Home with Chris Marvel Davis
+DESCRIPTION:A free session for sports parents\, on Zoom. Your link is in 
+ your confirmation email.
+URL:https://chrismarvelspeaks.com
+END:VEVENT
+END:VCALENDAR

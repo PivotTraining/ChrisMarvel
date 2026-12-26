@@ -1,0 +1,62 @@
+/* The pages a reader sees after signing up: the thank-you page, Five to Go and unsubscribe.
+   Lettering follows the book cover: heavy condensed Archivo, with a book serif for reading. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,900;100,700;100,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
+.gr{--o:#FE5722;--ink:#111;--serif:'Newsreader',Georgia,serif;--sans:'Archivo','Montserrat',sans-serif}
+.gr h1,.gr .gr-q,.gr .gr-cover h1,.gr .gr-short h2,.gr .gr-step h2,.gr .gr-steps h3,.gr .gr-n,.gr .gr-big{font-family:var(--sans);font-weight:900;font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em;word-spacing:.1em}
+.gr p{font-family:var(--serif);font-size:1.25rem;line-height:1.6;margin:0 0 20px}
+.gr .btn{font-family:var(--sans);font-weight:800;font-size:1rem;letter-spacing:0;text-transform:none;padding:17px 30px}
+
+.gr-hero{background:#111;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:640px}
+.gr-book{width:100%;height:100%;object-fit:cover;object-position:49% 40%}
+.gr-hero-copy{padding:64px clamp(24px,5vw,80px);align-self:center;max-width:680px}
+.gr-hero-copy h1{font-size:clamp(3.2rem,6vw,5.4rem);line-height:.95;margin:0 0 22px;overflow-wrap:anywhere}
+.gr-hero-copy p{color:rgba(255,255,255,.9)}
+.gr-light{font-family:var(--sans);font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:5px;padding:10px 0}
+
+.gr-short{background:var(--o);color:var(--ink);padding:72px 0}
+.gr .gr-short h2{font-size:clamp(3.4rem,9vw,5.6rem);line-height:.92;margin:0 0 28px}
+.gr-steps{list-style:none;margin:0;padding:0}
+.gr-steps li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;border-top:3px solid var(--ink);padding:18px 0 20px}
+.gr .gr-n{font-size:3.7rem;line-height:.85}
+.gr .gr-steps h3{font-size:1.9rem;line-height:1;margin:0 0 6px}
+.gr .gr-steps p{margin:0;line-height:1.45}
+.gr-blank{display:inline-block;width:76px;border-bottom:2px solid currentColor;margin:0 2px}
+.gr .gr-more{margin:18px 0 0;padding-top:22px;border-top:3px solid var(--ink)}
+.gr-more a,.gr-foot a,.gr-plain a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+
+.gr-cover{background:var(--o);color:var(--ink);padding:44px 0 48px}
+.gr .gr-by{font-family:var(--sans);font-weight:700;font-size:1.05rem;margin:0 0 40px}
+.gr .gr-cover h1{font-size:clamp(7rem,34vw,17rem);line-height:.8;margin:0 0 44px -.02em}
+.gr-cover h1 span{display:block}
+.gr-cover h1 span:last-child{font-size:.64em;margin-top:.14em;white-space:nowrap}
+.gr .gr-sub{font-weight:500;font-size:clamp(1.5rem,4vw,2rem);line-height:1.2;margin:0 0 12px}
+.gr .gr-from{font-family:var(--sans);font-weight:700;font-size:.95rem;margin:0}
+
+.gr-body{padding:56px 0 24px}
+.gr-ask{background:#111;color:#fff;padding:64px 0;margin:0}
+.gr-body .gr-ask{margin:40px 0 24px}
+.gr .gr-q{font-size:clamp(2.9rem,8vw,4.8rem);line-height:.95;color:var(--o);margin:30px 0}
+.gr-ask p:last-child{margin-bottom:0}
+.gr-step{padding:44px 0 12px}
+.gr .gr-big{display:block;font-size:9.5rem;line-height:.78;color:var(--o);margin-bottom:18px}
+.gr .gr-step h2{font-size:3.4rem;line-height:.95;margin:0 0 16px}
+.gr-end{border-top:1px solid #d9d4cd;margin-top:44px;padding-top:40px}
+.gr .gr-end h2,.gr .gr-src h2{font-family:var(--sans);font-weight:800;font-size:1.6rem;letter-spacing:0;line-height:1.2;margin:0 0 16px}
+.gr-yours>div{margin:0 0 20px}
+.gr-yours label{display:block;font-family:var(--sans);font-weight:700;margin-bottom:8px}
+.gr-yours textarea{width:100%;font-family:var(--serif);font-size:1.2rem;line-height:1.4;padding:12px 14px;border:1px solid #8b8781;border-radius:4px;color:#111;background:#fff;resize:vertical}
+.gr-yours textarea:focus-visible{outline:3px solid var(--o);outline-offset:1px}
+.gr .gr-note{font-size:1.05rem;color:#55504a}
+.gr-src{padding:48px 0 32px}
+.gr .gr-src p{font-size:1rem;line-height:1.5;color:#4a4640;margin-bottom:12px}
+.gr-foot{background:#111;color:#fff;padding:32px 24px;text-align:center;font-family:'Archivo','Montserrat',sans-serif}
+.gr-plain{padding:80px 0}
+.gr-plain p{font-size:1.15rem;line-height:1.6;margin:18px 0}
+
+@media(max-width:860px){
+  .gr-hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .gr-book{height:auto;aspect-ratio:1080/860}
+  .gr-hero-copy{padding:36px 24px 48px}
+  .gr-short,.gr-ask{padding:52px 0}
+  .gr-steps li{grid-template-columns:50px minmax(0,1fr)}
+}

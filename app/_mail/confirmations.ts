@@ -4,6 +4,9 @@ import { build, buildAlert, REPLY, SITE, type Mail } from './template'
 
 const hi = (name: string, rest = '') => (name ? `Hi ${name}${rest}` : 'Hi') + ','
 const ART = '/images/email'
+const shorten = (s: string) => (s.length > 400 ? s.slice(0, 400).replace(/\s+\S*$/, '') + '…' : s)
+const sent = (ok: boolean) => (ok ? 'Sent' : 'Did not go out. Please write to them yourself.')
+const filled = (rows: [string, string][]) => rows.filter(([, v]) => v)
 
 /** Someone asked to hear when GO NERVOUS comes out. */
 export function goNervousSignup(d: { name: string; unsubscribe: string }, assets?: string): Mail {
@@ -34,7 +37,7 @@ export function goNervousSignup(d: { name: string; unsubscribe: string }, assets
 }
 
 /** A parent paid for a seat in Captain's Room. `nextPayment` is 45 days after the first one. */
-export function captainsRoomSeat(d: { name: string; athlete: string; group: string; nextPayment: string }, assets?: string): Mail {
+export function captainsRoomSeat(d: { name: string; athlete: string; group: string; paid: string; nextPayment: string }, assets?: string): Mail {
   return build(
     {
       look: 'captainsRoom',
@@ -50,9 +53,9 @@ export function captainsRoomSeat(d: { name: string; athlete: string; group: stri
       key: { label: 'First session', big: 'January 11', line: 'Monday, 7:00 to 8:00 PM ET on Zoom' },
       details: [
         ['Parent kickoff on Zoom', 'Sunday, January 10, 7:00 to 7:45 PM ET'],
-        ['Group', d.group],
+        ...(d.group ? [['Group', d.group] as [string, string]] : []),
         ['After the first session', 'Every Monday at 7:00 PM ET through March 1'],
-        ['Paid today', '$97'],
+        ['Paid today', d.paid],
         ['Next payment', `$97 on ${d.nextPayment}, then $97 every month until you cancel`],
       ],
       stepsTitle: 'Before January 11',
@@ -74,7 +77,7 @@ export function captainsRoomSeat(d: { name: string; athlete: string; group: stri
 }
 
 /** A parent used "Ask a question first" on the Captain's Room page. */
-export function captainsRoomQuestion(d: { name: string }, assets?: string): Mail {
+export function captainsRoomQuestion(d: { name: string; question: string }, assets?: string): Mail {
   return build(
     {
       look: 'captainsRoom',
@@ -87,6 +90,7 @@ export function captainsRoomQuestion(d: { name: string }, assets?: string): Mail
       button: { href: `${SITE}/captains-room#weeks`, label: 'See the 8 weeks' },
       key: { label: 'First session', big: 'January 11', line: 'Monday, 7:00 PM ET on Zoom' },
       details: [
+        ...(d.question ? [['Your question', shorten(d.question)] as [string, string]] : []),
         ['Who it’s for', 'Athletes ages 10 to 18, boys and girls, any sport'],
         ['Price', '$97 a month for the first 20 families'],
       ],
@@ -99,7 +103,6 @@ export function captainsRoomQuestion(d: { name: string }, assets?: string): Mail
 
 /** Someone filled out the speaking form on the homepage. */
 export function speakingInquiry(d: { name: string; organization: string; eventType: string; message: string }, assets?: string): Mail {
-  const note = d.message.trim().length > 400 ? d.message.trim().slice(0, 400).replace(/\s+\S*$/, '') + '…' : d.message.trim()
   return build(
     {
       look: 'speaking',
@@ -114,13 +117,11 @@ export function speakingInquiry(d: { name: string; organization: string; eventTy
       button: { href: 'https://youtu.be/9xYaJ-BwUaI', label: 'Watch the speaker reel' },
       key: { label: 'Jazmine will write to you within', big: '48 hours', line: 'If it’s been longer than that, reply to this email.' },
       detailsTitle: 'What you sent us',
-      details: (
-        [
-          ['Organization', d.organization],
-          ['Event', d.eventType],
-          ['Your note', note],
-        ] as [string, string][]
-      ).filter(([, v]) => v),
+      details: filled([
+        ['Organization', d.organization],
+        ['Event', d.eventType],
+        ['Your note', shorten(d.message)],
+      ]),
       photo: { src: `${ART}/on-stage.jpg`, alt: 'Chris speaking to a full ballroom', width: 1200, height: 800 },
       closing: ['If any of that is wrong, reply and we’ll fix it. I’m looking forward to hearing about your event.'],
       why: 'You’re getting this because you filled out the speaking form at chrismarvelspeaks.com.',
@@ -154,20 +155,35 @@ export function eventSignup(
   )
 }
 
-/** What lands in Chris's own inbox when a form comes in. */
-export const alertGoNervous = (d: { name: string; email: string; when: string }) =>
-  buildAlert({ look: 'goNervous', name: d.name, email: d.email, did: 'signed up for GO NERVOUS', rows: [['Email', d.email], ['When', d.when], ['Welcome email', 'Sent'], ['List', 'Added to the GO NERVOUS list']] })
+/* What lands in the booking@ inbox when a form or a payment comes in. */
+export const alertGoNervous = (d: { name: string; email: string; when: string; emailed: boolean; saved: boolean }) =>
+  buildAlert({
+    look: 'goNervous', name: d.name, email: d.email, did: 'signed up for GO NERVOUS',
+    rows: [['Email', d.email], ['When', d.when], ['Welcome email', sent(d.emailed)], ['List', d.saved ? 'Added to the GO NERVOUS list' : 'Not saved to the list. Please add them by hand.']],
+  })
 
-export const alertSpeaking = (d: { name: string; email: string; phone: string; organization: string; eventType: string; message: string; when: string }) =>
+export const alertSpeaking = (d: { name: string; email: string; phone: string; organization: string; eventType: string; message: string; when: string; emailed: boolean }) =>
   buildAlert({
     look: 'speaking', name: d.name, email: d.email, did: 'wants you to speak',
-    rows: ([['Organization', d.organization], ['Event', d.eventType], ['Their note', d.message], ['Email', d.email], ['Phone', d.phone], ['When', d.when]] as [string, string][]).filter(([, v]) => v),
+    rows: filled([['Organization', d.organization], ['Event', d.eventType], ['Their note', d.message], ['Email', d.email], ['Phone', d.phone], ['When', d.when], ['Confirmation email', sent(d.emailed)]]),
+  })
+
+export const alertCaptainsRoomQuestion = (d: { name: string; email: string; question: string; age: string; when: string; emailed: boolean }) =>
+  buildAlert({
+    look: 'captainsRoom', name: d.name, email: d.email, did: 'has a question about Captain’s Room',
+    rows: filled([['Their question', d.question], ['Email', d.email], ['Athlete’s age', d.age], ['When', d.when], ['Confirmation email', sent(d.emailed)]]),
+  })
+
+export const alertCaptainsRoomSeat = (d: { name: string; email: string; phone: string; athlete: string; group: string; paid: string; when: string; emailed: boolean }) =>
+  buildAlert({
+    look: 'captainsRoom', name: d.name, email: d.email, did: 'enrolled in Captain’s Room',
+    rows: filled([['Athlete', d.athlete], ['Group', d.group], ['Paid', d.paid], ['Email', d.email], ['Phone', d.phone], ['When', d.when], ['Send within one business day', 'The consent form and the Zoom link'], ['Confirmation email', sent(d.emailed)]]),
   })
 
 /* Made-up people, used only on the preview. */
 export const SAMPLES: Record<string, (assets?: string) => Mail> = {
   'go-nervous': (a) => goNervousSignup({ name: 'Maria', unsubscribe: `mailto:${REPLY}?subject=Unsubscribe` }, a),
-  'captains-room': (a) => captainsRoomSeat({ name: 'Maria', athlete: 'Jordan', group: 'Ages 14 to 18', nextPayment: 'February 9' }, a),
+  'captains-room': (a) => captainsRoomSeat({ name: 'Maria', athlete: 'Jordan', group: 'Ages 14 to 18', paid: '$97', nextPayment: 'February 9' }, a),
   speaking: (a) =>
     speakingInquiry({ name: 'Dana', organization: 'Sample State University', eventType: 'Conference Speaker', message: 'We have a two-day staff conference in April, about 300 people, and we need an opening keynote.' }, a),
   event: (a) =>
@@ -180,7 +196,9 @@ export const SAMPLES: Record<string, (assets?: string) => Mail> = {
       question: { lead: 'Bring your answer to this one. I’m going to ask you to put it in the chat.', big: 'What’s the first thing you say when your kid gets in the car?' },
       closing: 'If something comes up and you can’t make it, reply and let me know.', page: 'chrismarvelspeaks.com',
     }, a),
-  question: (a) => captainsRoomQuestion({ name: 'Maria' }, a),
-  alert: () => alertGoNervous({ name: 'Maria Sample', email: 'maria@example.com', when: 'Saturday, December 26, 6:40 PM ET' }),
-  'alert-speaking': () => alertSpeaking({ name: 'Dana Sample', email: 'dana@example.com', phone: '', organization: 'Sample State University', eventType: 'Conference Speaker', message: 'We have a two-day staff conference in April, about 300 people, and we need an opening keynote.', when: 'Saturday, December 26, 6:40 PM ET' }),
+  question: (a) => captainsRoomQuestion({ name: 'Maria', question: 'My son plays travel ball on some Mondays. What happens if he misses a week?' }, a),
+  alert: () => alertGoNervous({ name: 'Maria Sample', email: 'maria@example.com', when: 'Saturday, December 26, 6:40 PM ET', emailed: true, saved: true }),
+  'alert-speaking': () => alertSpeaking({ name: 'Dana Sample', email: 'dana@example.com', phone: '', organization: 'Sample State University', eventType: 'Conference Speaker', message: 'We have a two-day staff conference in April, about 300 people, and we need an opening keynote.', when: 'Saturday, December 26, 6:40 PM ET', emailed: true }),
+  'alert-question': () => alertCaptainsRoomQuestion({ name: 'Maria Sample', email: 'maria@example.com', question: 'My son plays travel ball on some Mondays. What happens if he misses a week?', age: '14', when: 'Saturday, December 26, 6:40 PM ET', emailed: true }),
+  'alert-seat': () => alertCaptainsRoomSeat({ name: 'Maria Sample', email: 'maria@example.com', phone: '', athlete: 'Jordan Sample', group: 'Ages 14 to 18', paid: '$97', when: 'Saturday, December 26, 6:40 PM ET', emailed: true }),
 }

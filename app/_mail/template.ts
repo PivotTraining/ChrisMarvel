@@ -31,7 +31,7 @@ export const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c] as string)
 /* Curly apostrophes, and a time that never breaks across two lines. */
 const curl = (s: string) =>
-  esc(s).replace(/&#39;/g, '&rsquo;').replace(/ (AM|PM)( ET)?/g, (_, m: string, z?: string) => `&nbsp;${m}${z ? '&nbsp;ET' : ''}`)
+  esc(s).replace(/&#39;/g, '&rsquo;').replace(/\n/g, '<br>').replace(/ (AM|PM)( ET)?/g, (_, m: string, z?: string) => `&nbsp;${m}${z ? '&nbsp;ET' : ''}`)
 
 export type Link = { href: string; label: string }
 export type Confirmation = {
@@ -200,7 +200,7 @@ export function buildAlert(a: { look: LookName; name: string; email: string; did
 <tr><td class="edge" style="padding:14px 26px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
 ${a.rows.map(([k, v], i) => `<tr><td class="rule" style="padding:15px 0 16px;${i ? `border-top:1px solid ${RULE};` : ''}"><p class="ink2" style="margin:0 0 2px;font-family:${PLAIN};font-size:14px;line-height:20px;color:${SOFT}">${curl(k)}</p><p class="ink" style="margin:0;font-family:${PLAIN};font-size:18px;line-height:26px;font-weight:700;color:${INK};word-break:break-word">${curl(v)}</p></td></tr>`).join('\n')}
 </table></td></tr>
-<tr><td class="edge" style="padding:10px 26px 40px">${button(l, { href: `mailto:${a.email}`, label: `Write to ${who.split(/\s+/)[0]}` })}</td></tr>`
+<tr><td class="edge" style="padding:10px 26px 40px">${button(l, { href: `mailto:${a.email}`, label: 'Write back' })}</td></tr>`
   return {
     subject: line,
     html: page(line, a.preview ?? a.rows.map(([, v]) => v).slice(0, 2).join(', '), rows, DAY),

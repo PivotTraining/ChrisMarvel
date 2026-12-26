@@ -2,11 +2,13 @@
 
 import './globals.css'
 import { useEffect, useState } from 'react'
+import { sendForm } from './_lib/sendForm'
 import { ChevronMark } from './captains-room/ChevronMark'
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [formSubmitted, setFormSubmitted] = useState(false)
+  const [formEmailed, setFormEmailed] = useState(false)
   const [formSubmitting, setFormSubmitting] = useState(false)
   const [eventType, setEventType] = useState('')
 
@@ -51,18 +53,11 @@ export default function Home() {
     e.preventDefault()
     setFormSubmitting(true)
     const form = e.currentTarget
-    const data = new FormData(form)
 
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' },
-      })
-      if (res.ok) {
-        setFormSubmitted(true)
-        form.reset()
-      }
+      setFormEmailed(await sendForm(form, '/api/inquiry'))
+      setFormSubmitted(true)
+      form.reset()
     } catch {
       alert('Something went wrong. Please email booking@chrismarvelspeaks.com directly.')
     }
@@ -550,12 +545,15 @@ export default function Home() {
               <div className="form-success">
                 <h3>Thank You!</h3>
                 <p>Your booking inquiry has been submitted. Jazmine will be in touch within 24&ndash;48 hours to discuss your event.</p>
+                {formEmailed && <p>We also emailed you a confirmation from booking@chrismarvelspeaks.com. If you don&rsquo;t see it in a few minutes, look in your spam folder.</p>}
               </div>
             ) : (
               <form onSubmit={handleSubmit} aria-label="Speaker booking inquiry form">
                 <input type="hidden" name="access_key" value="2ed4e63f-0743-4e95-8ee7-c115f3661ad8" />
                 <input type="hidden" name="subject" value="New Booking Inquiry — ChrisMarvelSpeaks.com" />
                 <input type="hidden" name="from_name" value="ChrisMarvelSpeaks.com" />
+                <input type="hidden" name="form" value="speaking" />
+                <input type="checkbox" name="botcheck" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" aria-hidden="true" />
                 <div className="form-row">
                   <div className="form-group">
                     <label htmlFor="name">Your Name</label>

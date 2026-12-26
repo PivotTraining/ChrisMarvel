@@ -1,8 +1,10 @@
 /* The pages a reader sees after signing up: the thank-you page, Five to Go and unsubscribe.
    Lettering follows the book cover: heavy condensed Archivo, with a book serif for reading. */
-@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62,900;100,700;100,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap');
-.gr{--o:#FE5722;--ink:#111;--serif:'Newsreader',Georgia,serif;--sans:'Archivo','Montserrat',sans-serif}
-.gr h1,.gr .gr-q,.gr .gr-cover h1,.gr .gr-short h2,.gr .gr-step h2,.gr .gr-steps h3,.gr .gr-n,.gr .gr-big{font-family:var(--sans);font-weight:900;font-stretch:62%;text-transform:uppercase;letter-spacing:-.01em;word-spacing:.1em}
+@font-face{font-family:'GN Black';src:url('/fonts/archivo-condensed-black.woff2') format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:'GN Sans';src:url('/fonts/archivo-extrabold.woff2') format('woff2');font-weight:700 800;font-display:swap}
+@font-face{font-family:'GN Text';src:url('/fonts/newsreader.woff2') format('woff2');font-weight:400 600;font-display:swap}
+.gr{--o:#FE5722;--ink:#111;--serif:'GN Text',Georgia,serif;--sans:'GN Sans','Montserrat',sans-serif;--black:'GN Black','Montserrat',sans-serif}
+.gr h1,.gr .gr-q,.gr .gr-cover h1,.gr .gr-short h2,.gr .gr-step h2,.gr .gr-steps h3,.gr .gr-n,.gr .gr-big{font-family:var(--black);font-weight:900;text-transform:uppercase;letter-spacing:-.01em;word-spacing:.1em}
 .gr p{font-family:var(--serif);font-size:1.25rem;line-height:1.6;margin:0 0 20px}
 .gr .btn{font-family:var(--sans);font-weight:800;font-size:1rem;letter-spacing:0;text-transform:none;padding:17px 30px}
 
@@ -49,7 +51,7 @@
 .gr .gr-note{font-size:1.05rem;color:#55504a}
 .gr-src{padding:48px 0 32px}
 .gr .gr-src p{font-size:1rem;line-height:1.5;color:#4a4640;margin-bottom:12px}
-.gr-foot{background:#111;color:#fff;padding:32px 24px;text-align:center;font-family:'Archivo','Montserrat',sans-serif}
+.gr-foot{background:#111;color:#fff;padding:32px 24px;text-align:center;font-family:'GN Sans','Montserrat',sans-serif}
 .gr-plain{padding:80px 0}
 .gr-plain p{font-size:1.15rem;line-height:1.6;margin:18px 0}
 

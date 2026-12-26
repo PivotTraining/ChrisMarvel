@@ -281,8 +281,8 @@ export default function CaptainsRoomPage() {
                 and Head Start programs. Chris has delivered keynotes and training for Cleveland Metropolitan School District and Clark County Schools.
               </p>
               <p>
-                He is the author of <em>The What If Effect</em>, and his new book on performance,{' '}
-                <a href="/pinklemon"><em>The Pink Lemon</em></a>, comes out December 30, 2026. He is also a father of
+                He is the author of <em>The What If Effect</em>, and his new book,{' '}
+                <a href="/go-nervous"><em>GO NERVOUS</em></a>, comes out January 18, 2027. He is also a father of
                 three sons, including a youth basketball player.
               </p>
             </div>

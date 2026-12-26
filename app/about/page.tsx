@@ -6,7 +6,7 @@ import './about.css'
 export const metadata: Metadata = {
   title: 'About Chris Marvel Davis',
   description:
-    'Chris Marvel Davis is a performance strategist, keynote speaker and author, co-founder of Pivot Training & Development, and author of The What If Effect, The Pink Lemon and Love Laws.',
+    'Chris Marvel Davis is a performance strategist, keynote speaker and author, co-founder of Pivot Training & Development, and author of The What If Effect, Love Laws and the upcoming GO NERVOUS.',
   alternates: { canonical: 'https://chrismarvelspeaks.com/about' },
   openGraph: {
     title: 'About Chris Marvel Davis',
@@ -30,8 +30,8 @@ const profileSchema = {
 }
 
 const BOOKS = [
+  { title: 'GO NERVOUS', href: '/go-nervous', note: 'The Lie We Believe About Being Ready. Out January 18, 2027.' },
   { title: 'The What If Effect', href: '/book/what-if-effect', note: 'Twelve questions that will change your life.' },
-  { title: 'The Pink Lemon', href: '/pinklemon', note: 'Out December 30, 2026. Chapter One is free.' },
   { title: 'Love Laws', href: '/book/love-laws', note: 'The Rules of Love & Relationships in the 21st Century (2015).' },
 ]
 
@@ -51,7 +51,7 @@ export default function AboutPage() {
         <div className="container">
           <a href="/" className="nav-logo" aria-label="Chris Marvel homepage">Chris<img src="/images/chris-marvel-logo.png" alt="Chris Marvel logo" className="nav-logo-icon" width={28} height={28}/><span>Marvel</span></a>
           <ul className="nav-links" role="menubar">
-            <li role="none"><a href="/about" role="menuitem" aria-current="page">About</a></li><li role="none"><a href="/#keynotes" role="menuitem">Keynotes</a></li><li role="none"><a href="/book" role="menuitem">Books</a></li><li role="none"><a href="/pinklemon" role="menuitem">The Pink Lemon</a></li><li role="none"><a href="/captains-room" role="menuitem">Captain&rsquo;s Room</a></li><li role="none"><a href="/communities" role="menuitem">Communities</a></li><li role="none"><a href="/#contact" className="nav-cta" role="menuitem">Book Chris</a></li>
+            <li role="none"><a href="/about" role="menuitem" aria-current="page">About</a></li><li role="none"><a href="/#keynotes" role="menuitem">Keynotes</a></li><li role="none"><a href="/book" role="menuitem">Books</a></li><li role="none"><a href="/go-nervous" role="menuitem">Go Nervous</a></li><li role="none"><a href="/captains-room" role="menuitem">Captain&rsquo;s Room</a></li><li role="none"><a href="/communities" role="menuitem">Communities</a></li><li role="none"><a href="/#contact" className="nav-cta" role="menuitem">Book Chris</a></li>
           </ul>
         </div>
       </nav>
@@ -84,8 +84,8 @@ export default function AboutPage() {
               and a master&rsquo;s degree in psychology from Walden University.
             </p>
             <p>
-              He is the author of <em>The What If Effect</em>, <em>The Pink Lemon</em> and <em>Love Laws</em>, which he published
-              in 2015 as Chris Marvel. He lives in metro Atlanta with his wife and their three sons.
+              He is the author of <em>The What If Effect</em> and <em>Love Laws</em>, which he published in 2015 as Chris Marvel.
+              His new book, <em>GO NERVOUS</em>, comes out January 18, 2027. He lives in metro Atlanta with his wife and their three sons.
             </p>
 
             <div className="ab-section">

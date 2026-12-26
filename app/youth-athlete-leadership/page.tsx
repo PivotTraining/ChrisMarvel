@@ -98,7 +98,7 @@ export default function YouthAthleteLeadershipPage() {
             </div>
             <p>
               Chris draws on his graduate training in psychology and his experience coaching professional athletes on personal development.
-              The setback work includes an exercise from <a href="/pinklemon"><em>The Pink Lemon</em></a> that helps athletes reflect on what happened
+              The setback work includes an exercise that helps athletes reflect on what happened
               and choose a next step.
             </p>
             <p className={styles.note}>Next Play is an educational leadership and mental performance program. It does not provide therapy or clinical treatment.</p>

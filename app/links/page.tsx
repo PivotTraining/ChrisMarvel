@@ -10,7 +10,7 @@ export const revalidate = 3600
 
 const title = 'Chris Marvel Davis | Links'
 const description =
-  "Book Chris to speak, watch the speaker reel, and enroll your athlete in Captain's Room, an 8-week leadership group starting January 11."
+  "See the new book GO NERVOUS, book Chris to speak, watch the speaker reel, and enroll your athlete in Captain's Room, an 8-week leadership group starting January 11."
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -54,7 +54,7 @@ function Btn({ href, label, primary }: LinkBtn) {
 }
 
 type DropProps = {
-  tone: 'blue' | 'pink' | 'gold' | 'teal' | 'violet'
+  tone: 'blue' | 'orange' | 'pink' | 'gold' | 'teal' | 'violet'
   icon: ReactNode
   label: string
   sub: string
@@ -203,6 +203,13 @@ export default function LinksPage() {
           </p>
           <Btn href="/captains-room#price-title" label="Pricing and enrollment" primary />
           <Btn href="/captains-room#weeks" label="See the 8 weeks" />
+        </Drop>
+
+        <Drop tone="orange" icon={BooksIcon} label="GO NERVOUS" sub="My new book · Out January 18">
+          <p className={styles.panelTitle}>The lie we believe about being ready</p>
+          <p className={styles.panelText}>For people who have done the work and are still waiting to feel ready.</p>
+          <Btn href="/go-nervous" label="See the book" primary />
+          <Btn href="/go-nervous#launch" label="Tell me when it’s out" />
         </Drop>
 
         <Drop tone="gold" icon={MicIcon} label="Book Chris to speak" sub="Keynotes for schools, companies and teams">

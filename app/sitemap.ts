@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/captains-room`, lastModified: lastMod, changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/about`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.95 },
     { url: `${baseUrl}/book`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.95 },
-    { url: `${baseUrl}/pinklemon`, lastModified: lastMod, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${baseUrl}/go-nervous`, lastModified: lastMod, changeFrequency: 'weekly', priority: 0.95 },
     { url: `${baseUrl}/book/love-laws`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${baseUrl}/book/what-if-effect`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.9 },
     { url: `${baseUrl}/on-camera`, lastModified: lastMod, changeFrequency: 'monthly', priority: 0.9 },

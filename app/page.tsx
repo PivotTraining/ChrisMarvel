@@ -138,6 +138,28 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ===== GO NERVOUS: NEW BOOK ===== */}
+      <section className="gn-feature" id="go-nervous" aria-labelledby="gn-feature-h">
+        <div className="container">
+          <a href="/go-nervous" className="gn-feature-cover" aria-label="GO NERVOUS book page">
+            <img src="/images/go-nervous-cover.jpg" alt="GO NERVOUS: The Lie We Believe About Being Ready, by Chris Marvel Davis" width={720} height={1080} />
+          </a>
+          <div className="gn-feature-content">
+            <span className="gn-feature-badge">New Book &middot; Out January 18, 2027</span>
+            <h2 id="gn-feature-h">Go Nervous</h2>
+            <p className="gn-feature-sub">The Lie We Believe About Being Ready</p>
+            <p>
+              You&rsquo;ve done the work. You know what you want to say, and you know who you need to say it to. You&rsquo;re waiting on a
+              morning when your stomach settles down, and that morning keeps not coming.
+            </p>
+            <div className="book-buttons">
+              <a href="/go-nervous" className="btn gn-feature-btn">See the Book</a>
+              <a href="/go-nervous#launch" className="btn gn-feature-btn-ghost">Tell Me When It&rsquo;s Out</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ===== SPEAKER REEL ===== */}
       <section className="reel-section" id="reel" aria-labelledby="reel-h">
         <div className="container">
@@ -367,11 +389,11 @@ export default function Home() {
         <div className="container">
           <span className="badge badge-gold">Books by Chris Marvel Davis</span>
           <h2 id="books-gallery-h">The <span className="accent">Books</span></h2>
-          <p className="books-gallery-intro">Every title has its own page. Pick one to read more, grab a free chapter or find where to buy it.</p>
+          <p className="books-gallery-intro">Every title has its own page. Pick one to read more or find where to buy it.</p>
           <div className="bg-grid">
-            <a className="bg-card" href="/pinklemon#story">
-              <div className="bg-art bg-art-yellow"><img src="/pinklemon/story-cover-web.jpg" alt="Same Sour Attitude book cover" loading="lazy" width={720} height={1113} /></div>
-              <div className="bg-info"><span className="bg-tag">Coming soon &middot; Fiction</span><h3>Same Sour Attitude</h3><p>A Pink Lemon story. One summer at Bellwether Market.</p><span className="bg-link">View book &rarr;</span></div>
+            <a className="bg-card" href="/go-nervous">
+              <div className="bg-art bg-art-black"><img src="/images/go-nervous-cover.jpg" alt="GO NERVOUS book cover" loading="lazy" width={720} height={1080} /></div>
+              <div className="bg-info"><span className="bg-tag bg-tag-new">Out January 18, 2027</span><h3>GO NERVOUS</h3><p>The lie we believe about being ready.</p><span className="bg-link">View book &rarr;</span></div>
             </a>
             <a className="bg-card" href="/book/what-if-effect">
               <div className="bg-art"><img src="/images/book-cover-v13.png" alt="The What If Effect book cover" loading="lazy" width={400} height={640} /></div>
@@ -606,7 +628,8 @@ export default function Home() {
                 <li><a href="#about" onClick={(e) => { e.preventDefault(); scrollTo('about') }}>About Chris</a></li>
                 <li><a href="#standard" onClick={(e) => { e.preventDefault(); scrollTo('standard') }}>The Standard</a></li>
                 <li><a href="#keynotes" onClick={(e) => { e.preventDefault(); scrollTo('keynotes') }}>Keynote Topics</a></li>
-                <li><a href="#book" onClick={(e) => { e.preventDefault(); scrollTo('book') }}>The What If Effect</a></li>
+                <li><a href="#book" onClick={(e) => { e.preventDefault(); scrollTo('book') }}>Books</a></li>
+                <li><a href="/go-nervous">Go Nervous</a></li>
                 <li><a href="#faq" onClick={(e) => { e.preventDefault(); scrollTo('faq') }}>FAQ</a></li>
               </ul>
             </div>

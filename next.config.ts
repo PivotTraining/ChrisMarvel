@@ -5,13 +5,15 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: '/book/what-if-effect', destination: '/book/index.html' },
-      { source: '/pinklemon', destination: '/pinklemon/index.html' },
     ]
   },
   async redirects() {
     return [
-      { source: '/pink-lemon', destination: '/pinklemon', permanent: true },
-      { source: '/thepinklemon', destination: '/pinklemon', permanent: true },
+      // GO NERVOUS replaced The Pink Lemon. Old links in posts and bios land on the new book.
+      { source: '/pinklemon/:path*', destination: '/go-nervous', permanent: true },
+      { source: '/pink-lemon', destination: '/go-nervous', permanent: true },
+      { source: '/thepinklemon', destination: '/go-nervous', permanent: true },
+      { source: '/gonervous', destination: '/go-nervous', permanent: true },
       { source: '/two-rooms', destination: '/on-camera', permanent: true },
       { source: '/two-rooms/thank-you', destination: '/on-camera/thank-you', permanent: true },
       { source: '/two-rooms/field-kit', destination: '/on-camera/field-kit', permanent: true },

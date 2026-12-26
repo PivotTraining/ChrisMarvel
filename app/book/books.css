@@ -10,22 +10,22 @@
 .lib-feature{margin-top:-80px;padding-bottom:70px}
 .lib-feature-card.lib-wrap{max-width:1112px}
 .lib-feature-card{display:grid;grid-template-columns:minmax(0,420px) 1fr;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 24px 60px rgba(17,29,53,.16);padding:0}
-.lib-feature-art{background:linear-gradient(90deg,#F7CC1B 0 50%,#F8AFCB 50% 100%);display:grid;place-items:center;padding:44px 40px}
+.lib-feature-art{background:#111;display:grid;place-items:center;padding:44px 40px}
 .lib-feature-art img{width:100%;max-width:280px;height:auto;border-radius:4px;box-shadow:0 22px 40px rgba(0,0,0,.25);transition:transform .25s ease}
 .lib-feature-art:hover img{transform:translateY(-4px) rotate(-1deg)}
 .lib-feature-copy{padding:48px 52px;display:flex;flex-direction:column;justify-content:center}
-.lib-badge{align-self:flex-start;background:#151210;color:#F7CC1B;font-size:.72rem;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;padding:8px 14px;border-radius:50px;margin-bottom:18px}
+.lib-badge{align-self:flex-start;background:#151210;color:#fff;font-size:.72rem;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;padding:8px 14px;border-radius:50px;margin-bottom:18px}
 .lib-feature-copy h2{font-family:'Montserrat',sans-serif;font-size:clamp(2.2rem,4vw,3.2rem);font-weight:900;letter-spacing:-1px;line-height:1.05;color:#151210;margin:0 0 10px}
-.lib-feature-copy .lib-feature-sub{font-size:1.2rem;font-weight:600;color:#D3265E;margin:0 0 14px}
+.lib-feature-copy .lib-feature-sub{font-size:1.2rem;font-weight:600;color:#B93A12;margin:0 0 14px}
 .lib-feature-copy p{font-size:1.02rem;line-height:1.75;color:#556070;margin:0 0 14px}
 .lib-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
-.lib-btn-lemon{background:#F7CC1B;color:#151210;border:2px solid #151210}
-.lib-btn-lemon:hover{background:#F8AFCB}
+.lib-btn-orange{background:#FE5722;color:#111;border-color:#FE5722}
+.lib-btn-orange:hover{background:#ff7347;border-color:#ff7347}
 
 .lib-shelf{padding:10px 0 90px}
 .lib-shelf-h{font-family:'Montserrat',sans-serif;font-size:1.5rem;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:#111d35;margin:0 0 26px;display:flex;align-items:center;gap:16px}
 .lib-shelf-h:after{content:'';flex:1;height:2px;background:#e1e4e8}
-.lib-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.lib-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .lib-card{background:#fff;border-radius:14px;overflow:hidden;border:1px solid #e6e8eb;box-shadow:0 10px 26px rgba(17,29,53,.06);display:flex;flex-direction:column;transition:transform .22s ease,box-shadow .22s ease}
 .lib-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(17,29,53,.12)}
 .lib-art{aspect-ratio:4/5;display:grid;place-items:center;padding:26px;overflow:hidden}
@@ -33,7 +33,6 @@
 .lib-card:hover .lib-art img{transform:scale(1.03) rotate(-1deg)}
 .lib-art-navy{background:linear-gradient(145deg,#111d35,#1b2a4a)}
 .lib-art-teal{background:#244b58}
-.lib-art-pink{background:#F8AFCB}
 .lib-art-wood{background:linear-gradient(180deg,#f4f3f1,#e2dfdb)}
 .lib-info{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1}
 .lib-tag{font-size:.68rem;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#7a8392;margin-bottom:8px}

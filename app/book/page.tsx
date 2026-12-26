@@ -4,11 +4,11 @@ import './books.css'
 
 export const metadata: Metadata = {
   title: 'Books by Chris Marvel Davis | ChrisMarvelSpeaks.com',
-  description: 'Books by Chris Marvel Davis: The Pink Lemon, Same Sour Attitude, The What If Effect, ON CAMERA and Love Laws.',
+  description: 'Books by Chris Marvel Davis: GO NERVOUS, The What If Effect, ON CAMERA and Love Laws.',
   alternates: { canonical: 'https://chrismarvelspeaks.com/book' },
   openGraph: {
     title: 'Books by Chris Marvel Davis',
-    description: 'The Pink Lemon, Same Sour Attitude, The What If Effect, ON CAMERA and Love Laws.',
+    description: 'GO NERVOUS, The What If Effect, ON CAMERA and Love Laws.',
     url: 'https://chrismarvelspeaks.com/book',
     type: 'website',
   },
@@ -45,15 +45,6 @@ const SHELF: Shelf[] = [
     art: 'lib-art-teal',
   },
   {
-    key: 'same-sour',
-    title: 'Same Sour Attitude',
-    tag: 'Coming soon · Fiction',
-    blurb: 'A Pink Lemon story. One summer at Bellwether Market, a manager’s job opens across town and a box of striped pink lemons arrives the same week.',
-    href: '/pinklemon#story',
-    art: 'lib-art-pink',
-    img: { src: '/pinklemon/story-cover-web.jpg', alt: 'Same Sour Attitude book cover' },
-  },
-  {
     key: 'love-laws',
     title: 'Love Laws',
     tag: '2015 · Relationships',
@@ -71,7 +62,7 @@ export default function BooksPage() {
         <div className="container">
           <a href="/" className="nav-logo" aria-label="Chris Marvel homepage">Chris<img src="/images/chris-marvel-logo.png" alt="Chris Marvel logo" className="nav-logo-icon" width={28} height={28}/><span>Marvel</span></a>
           <ul className="nav-links" role="menubar">
-            <li role="none"><a href="/about" role="menuitem">About</a></li><li role="none"><a href="/#standard" role="menuitem">The Standard</a></li><li role="none"><a href="/#keynotes" role="menuitem">Keynotes</a></li><li role="none"><a href="/#reel" role="menuitem">Reel</a></li><li role="none"><a href="/book" role="menuitem" aria-current="page">Books</a></li><li role="none"><a href="/pinklemon" role="menuitem">The Pink Lemon</a></li><li role="none"><a href="/captains-room" role="menuitem">Captain&rsquo;s Room</a></li><li role="none"><a href="/communities" role="menuitem">Communities</a></li><li role="none"><a href="/#contact" className="nav-cta" role="menuitem">Book Chris</a></li>
+            <li role="none"><a href="/about" role="menuitem">About</a></li><li role="none"><a href="/#standard" role="menuitem">The Standard</a></li><li role="none"><a href="/#keynotes" role="menuitem">Keynotes</a></li><li role="none"><a href="/#reel" role="menuitem">Reel</a></li><li role="none"><a href="/book" role="menuitem" aria-current="page">Books</a></li><li role="none"><a href="/go-nervous" role="menuitem">Go Nervous</a></li><li role="none"><a href="/captains-room" role="menuitem">Captain&rsquo;s Room</a></li><li role="none"><a href="/communities" role="menuitem">Communities</a></li><li role="none"><a href="/#contact" className="nav-cta" role="menuitem">Book Chris</a></li>
           </ul>
         </div>
       </nav>
@@ -80,26 +71,26 @@ export default function BooksPage() {
         <div className="lib-wrap">
           <span className="lib-kicker">The library</span>
           <h1>Books by Chris Marvel Davis</h1>
-          <p>Five titles on losing and winning, performance, speaking on camera, and love. Each one has its own page with more about the book and where to get it.</p>
+          <p>Four titles on nerves, the questions we ask ourselves, speaking on camera, and love. Each one has its own page with more about the book and where to get it.</p>
         </div>
       </header>
 
       <section className="lib-feature" aria-labelledby="lib-feature-h">
         <div className="lib-wrap lib-feature-card">
-          <a href="/pinklemon" className="lib-feature-art" aria-label="The Pink Lemon book page">
-            <img src="/pinklemon/cover-web.jpg" alt="The Pink Lemon book cover" width={720} height={1113} />
+          <a href="/go-nervous" className="lib-feature-art" aria-label="GO NERVOUS book page">
+            <img src="/images/go-nervous-cover.jpg" alt="GO NERVOUS book cover" width={720} height={1080} />
           </a>
           <div className="lib-feature-copy">
-            <span className="lib-badge">New book &middot; Out December 30, 2026</span>
-            <h2 id="lib-feature-h">The Pink Lemon</h2>
-            <p className="lib-feature-sub">Why losing isn&rsquo;t always what it looks like.</p>
+            <span className="lib-badge">New book &middot; Out January 18, 2027</span>
+            <h2 id="lib-feature-h">GO NERVOUS</h2>
+            <p className="lib-feature-sub">The Lie We Believe About Being Ready</p>
             <p>
-              Getting beaten, losing by an inch, having something taken, chasing the wrong prize and walking away on purpose all get called a loss.
-              The book pulls them apart, so you stop answering every one of them with the same advice. Paperback and ebook.
+              You&rsquo;ve done the work, and you&rsquo;re still waiting on a morning when your stomach settles down. Chris goes after the idea
+              that you have to feel ready before you begin, with stories from his own family and business and research he explains in plain words.
             </p>
             <div className="lib-actions">
-              <a href="/pinklemon" className="btn btn-navy">See the Book</a>
-              <a href="/pinklemon#chapter" className="btn lib-btn-lemon">Read Chapter One Free</a>
+              <a href="/go-nervous" className="btn btn-navy">See the Book</a>
+              <a href="/go-nervous#launch" className="btn lib-btn-orange">Tell Me When It&rsquo;s Out</a>
             </div>
           </div>
         </div>

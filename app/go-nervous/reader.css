@@ -8,13 +8,6 @@
 .gr p{font-family:var(--serif);font-size:1.25rem;line-height:1.6;margin:0 0 20px}
 .gr .btn{font-family:var(--sans);font-weight:800;font-size:1rem;letter-spacing:0;text-transform:none;padding:17px 30px}
 
-.gr-hero{background:#111;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:640px}
-.gr-book{width:100%;height:100%;object-fit:cover;object-position:49% 40%}
-.gr-hero-copy{padding:64px clamp(24px,5vw,80px);align-self:center;max-width:680px}
-.gr-hero-copy h1{font-size:clamp(3.2rem,6vw,5.4rem);line-height:.95;margin:0 0 22px;overflow-wrap:anywhere}
-.gr-hero-copy p{color:rgba(255,255,255,.9)}
-.gr-light{font-family:var(--sans);font-weight:700;color:#fff;text-decoration:underline;text-underline-offset:5px;padding:10px 0}
-
 .gr-short{background:var(--o);color:var(--ink);padding:72px 0}
 .gr .gr-short h2{font-size:clamp(3.4rem,9vw,5.6rem);line-height:.92;margin:0 0 28px}
 .gr-steps{list-style:none;margin:0;padding:0}
@@ -56,9 +49,6 @@
 .gr-plain p{font-size:1.15rem;line-height:1.6;margin:18px 0}
 
 @media(max-width:860px){
-  .gr-hero{grid-template-columns:minmax(0,1fr);min-height:0}
-  .gr-book{height:auto;aspect-ratio:1080/860}
-  .gr-hero-copy{padding:36px 24px 48px}
   .gr-short,.gr-ask{padding:52px 0}
   .gr-steps li{grid-template-columns:50px minmax(0,1fr)}
 }

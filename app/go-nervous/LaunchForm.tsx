@@ -65,7 +65,7 @@ export default function LaunchForm() {
         <label htmlFor="gn-email">Email</label>
         <input id="gn-email" name="email" type="email" autoComplete="email" required />
       </div>
-      <button className="btn gn-btn-dark" type="submit" disabled={status === 'sending'}>
+      <button className="dr-btn" type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Adding you...' : 'Tell me when it’s out'}
       </button>
       {status === 'error' && (

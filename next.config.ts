@@ -7,6 +7,12 @@ const nextConfig: NextConfig = {
       { source: '/book/what-if-effect', destination: '/book/index.html' },
     ]
   },
+  async headers() {
+    return [
+      // The door film is 48 small pictures that never change, so a return visit doesn't fetch them again.
+      { source: '/images/go-nervous-door/:file', headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }] },
+    ]
+  },
   async redirects() {
     return [
       // GO NERVOUS replaced The Pink Lemon. Old links in posts and bios land on the new book.

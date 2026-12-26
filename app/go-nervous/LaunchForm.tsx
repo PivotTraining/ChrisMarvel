@@ -4,9 +4,29 @@ import { useState } from 'react'
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
 
-/* Sign-ups go through the site's usual form service and land in the business
-   inbox as email. Nothing is sent back to the reader automatically: the launch
-   note is written and sent by hand. Keep the wording here true to that. */
+/* A sign-up goes to our own address first. That saves the name to the launch
+   list, emails the reader Five to Go and alerts the business inbox.
+   If our address can't take it, the form service we used before still does, and
+   the thank-you page then leaves out the line about checking for an email. */
+const LIVE_HOST = /(^|\.)chrismarvelspeaks\.com$/
+
+async function signUp(form: HTMLFormElement) {
+  const data = new FormData(form)
+  const own = await fetch('/api/go-nervous', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name: data.get('name'), email: data.get('email'), botcheck: data.get('botcheck') }),
+  })
+    .then(async (r) => (r.ok ? ((await r.json()) as { ok: boolean; emailed: boolean }) : null))
+    .catch(() => null)
+  if (own?.ok) return own.emailed
+  // Preview copies of the site never email anybody.
+  if (!LIVE_HOST.test(window.location.hostname)) return true
+  const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+  if (!res.ok) throw new Error('not ok')
+  return false
+}
+
 export default function LaunchForm() {
   const [status, setStatus] = useState<Status>('idle')
 
@@ -15,21 +35,20 @@ export default function LaunchForm() {
     setStatus('sending')
     const form = e.currentTarget
     try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
-      })
-      if (!res.ok) throw new Error('not ok')
-      form.reset()
+      const emailed = await signUp(form)
+      const name = String(new FormData(form).get('name') || '').trim().slice(0, 40)
+      try {
+        sessionStorage.setItem('gn-welcome', JSON.stringify({ name, emailed }))
+      } catch {}
       setStatus('done')
+      window.location.assign('/go-nervous/welcome')
     } catch {
       setStatus('error')
     }
   }
 
   if (status === 'done') {
-    return <p className="gn-done" role="status">You&rsquo;re on the list. We&rsquo;ll email you when the book is out.</p>
+    return <p className="gn-done" role="status">You&rsquo;re on the list. <a href="/go-nervous/welcome">Read Five to Go now.</a></p>
   }
 
   return (

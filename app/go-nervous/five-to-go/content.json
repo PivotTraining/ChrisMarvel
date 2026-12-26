@@ -1,0 +1,74 @@
+{
+  "title": "Five to Go",
+  "subtitle": "For the few minutes before you walk in",
+  "intro": [
+    "I want to give you something you can use in a hallway, because that’s usually where you are when you need it. I call it Five to Go. You breathe, you name it, you own it, you see it, and you go. The whole thing takes five minutes or less.",
+    "You’ll probably still be nervous when you get to the last step, and I’m fine with that. We’re getting your nerves in order so you can do what you came to do. I’d give these same five steps to a young ballplayer before a game, and I’d give them to you before an interview, a big meeting or a hard talk with somebody you love."
+  ],
+  "questionLead": "Think of something you’ve been telling people you’re getting ready to do. Pick one you still want. Now imagine waking up tomorrow with the same money in the bank, the same experience and the same people who can tell you no. The only difference is that when you think about doing it, you feel perfectly comfortable.",
+  "question": "If I weren’t nervous, would I know what to do next?",
+  "questionAfter": "If you’d know, you’ve probably done the work this step asks for, and the five steps are for you. If you wouldn’t, you may need more training, better information or somebody in your corner first, and it’s good to find that out before you go.",
+  "steps": [
+    {
+      "name": "Breathe",
+      "body": [
+        "Breathe in through your nose, take a second short breath on top of that one, and then let all of it out slowly through your mouth. Do that for about a minute. If you get lightheaded, stop and breathe normally.",
+        "Researchers at Stanford had people do this kind of breathing for five minutes a day for a month, and they were less anxious at the end of a session than they were when they sat down. I have to be fair about it. Another group just sat quietly and paid attention to their breath, and their anxiety came down about the same amount. So don’t worry about doing it perfectly."
+      ],
+      "short": "In through your nose, a second short breath on top, then let it all out slowly."
+    },
+    {
+      "name": "Name it",
+      "body": [
+        "Say what you’re nervous about, and say it out loud if you can. Say, “I’m nervous because I want this job, and my body is getting ready.”",
+        "A group of psychologists at UCLA worked with eighty-eight people who were afraid of spiders, and they brought in a live tarantula. Some of those people were told to say exactly how they felt about it while they were looking at it. A week later, their hands were sweating less around a tarantula than everybody else’s were. When they were asked how scared they were, though, they said they were about as scared as the other groups. I love that study. They were still scared, and their bodies were handling it better."
+      ],
+      "short": "Say what’s going on: “I’m nervous because ______, and my body is getting ready.”"
+    },
+    {
+      "name": "Own it",
+      "body": [
+        "Say what’s true about the moment you’re in. There are three hundred people in the room. There are ten seconds left in the game, and I need to score. Don’t make it any smaller than it is, and don’t make it any bigger.",
+        "Then own the part of it that’s yours. The three hundred people aren’t yours. Your first sentence is yours. The other team’s defense isn’t yours. Your shot is, and so is every hour you put in before you got here. This step comes from my own coaching, and I can’t point you to a study that tested it. I use it because once you’ve said what’s true and picked out your part, you have a lot less to carry in there with you."
+      ],
+      "short": "Say what’s true about the moment, then pick out the part that’s yours."
+    },
+    {
+      "name": "See it",
+      "body": [
+        "See what you need to do, and see what’s next. Close your eyes for a second and check what’s playing. If you’re picturing the bad things that can happen, change it. In one study, people who were usually comfortable giving speeches were asked to hold a bad picture of themselves in their minds before they spoke. They were more anxious than the people who held a good one, and they thought they did worse.",
+        "So see yourself making your very first move, and put that move in a sentence that starts with “when.” When she says, “Tell me about yourself,” I’ll start with the project I’m proudest of. When I catch the ball, I’m going left. Two researchers pulled together ninety-four studies on plans like that, and people who made them were more likely to do what they set out to do."
+      ],
+      "short": "See your next move: “When ______, I will ______.”"
+    },
+    {
+      "name": "Go",
+      "body": [
+        "Walk in the room, take the shot, dial the number. You’ve taken your breath, you’ve said what’s going on, you’ve owned your part, and you know what’s next. Your heart may still be beating fast, and you can take it with you. The other four steps are there to get you to this one.",
+        "Sometimes you won’t have five minutes. A player with ten seconds on the clock gets one breath, and he can still run through all five before the ball comes in."
+      ],
+      "short": "Walk in the room, take the shot or dial the number. You may still be nervous when you do."
+    }
+  ],
+  "honestTitle": "What I can and can’t promise you",
+  "honest": [
+    "Nobody has tested these five steps together as a set, so I won’t tell you a laboratory has proven Five to Go. There’s research behind breathing, naming it and seeing it. Owning it comes from my coaching, and going is what my whole book is about.",
+    "If you have all night, use it to prepare, because five minutes in a hallway won’t replace the work. Try the five steps the next time you’re standing outside a door, and find out what they do for you.",
+    "These steps are for the ordinary nerves that show up when something matters to you. If anxiety is keeping you from living your life, please talk to a doctor or a counselor. If you’re thinking about hurting yourself, you can call or text 988 in the United States at any hour."
+  ],
+  "yoursTitle": "Your five",
+  "yoursLead": "Fill this in for the thing that came to mind.",
+  "yours": [
+    "I’m nervous because",
+    "What’s true about this moment is",
+    "The part that’s mine is",
+    "When",
+    "I will"
+  ],
+  "sources": [
+    "Breathe: Balban and others, “Brief Structured Respiration Practices Enhance Mood and Reduce Physiological Arousal,” Cell Reports Medicine 4 (2023), 100895.",
+    "Name it: Kircanski, Lieberman and Craske, “Feelings Into Words: Contributions of Language to Exposure Therapy,” Psychological Science 23 (2012), 1086–1091. A 2018 study in Cognitive Therapy and Research found that naming feelings may not ease distress for people with public speaking anxiety.",
+    "See it: Hirsch and others, “The Causal Role of Negative Imagery in Social Anxiety: A Test in Confident Public Speakers,” Journal of Behavior Therapy and Experimental Psychiatry 37 (2006), 159–170.",
+    "See it: Gollwitzer and Sheeran, “Implementation Intentions and Goal Achievement: A Meta-Analysis of Effects and Processes,” Advances in Experimental Social Psychology 38 (2006), 69–119."
+  ]
+}

@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Chris Marvel Davis//GO NERVOUS//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:go-nervous-2027-01-18@chrismarvelspeaks.com
+DTSTAMP:20261226T220000Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:GO NERVOUS comes out today
+DESCRIPTION:The Kindle book by Chris Marvel Davis. Check your email for the link\, or go to https://chrismarvelspeaks.com/go-nervous
+URL:https://chrismarvelspeaks.com/go-nervous
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

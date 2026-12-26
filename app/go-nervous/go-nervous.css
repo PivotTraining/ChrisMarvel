@@ -28,6 +28,7 @@
 .gn-launch{background:#f4f2ef;padding:64px 0;scroll-margin-top:0}
 .gn-launch-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
 .gn-launch p{font-size:1.05rem;line-height:1.7;color:#333;margin:0}
+.gn-launch .gn-also{margin-top:16px}
 .gn-form{display:grid;gap:16px}
 .gn-field{display:grid;gap:6px}
 .gn-field label{font-weight:700;font-size:.95rem}

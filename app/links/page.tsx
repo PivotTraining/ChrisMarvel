@@ -5,8 +5,12 @@ import '../globals.css'
 import styles from './links.module.css'
 import { ChevronMark } from '../captains-room/ChevronMark'
 
-// Rebuilt at most once an hour.
-export const revalidate = 3600
+// Rebuilt at most once a minute, so tonight's webinar button comes off by itself.
+export const revalidate = 60
+
+// The Ride Home, free parent webinar: Mon Dec 28 2026, 7:00 to 7:45 PM ET.
+const RIDE_HOME = 'https://us06web.zoom.us/meeting/register/PrnboA2HQtC0O3esV5fX5g'
+const RIDE_HOME_ENDS = Date.parse('2026-12-28T19:45:00-05:00')
 
 const title = 'Chris Marvel Davis | Links'
 const description =
@@ -139,6 +143,7 @@ const socials = [
 ]
 
 export default function LinksPage() {
+  const rideHome = Date.now() < RIDE_HOME_ENDS
   return (
     <main className={styles.page}>
       <div className={styles.glow} aria-hidden />
@@ -162,6 +167,15 @@ export default function LinksPage() {
             <p className={styles.place}>Atlanta, GA · Speaking nationwide</p>
           </div>
         </header>
+
+        {rideHome && (
+          <a className={styles.cta} href={RIDE_HOME} target="_blank" rel="noopener noreferrer">
+            Free parent webinar tonight, 7 PM ET
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden>
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </a>
+        )}
 
         <a className={styles.cta} href="/#contact">
           Book Chris to speak

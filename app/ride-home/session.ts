@@ -11,3 +11,9 @@ export const RIDE_HOME = {
 export function rideHomeOpen() {
   return Date.now() < Date.parse(RIDE_HOME.ends)
 }
+
+// Sign-ups are saved here. The key is the public one: it can add a row and can't read any.
+export const SIGN_UPS = {
+  url: 'https://avodlhpatcgsziphvznc.supabase.co/rest/v1/ride_home_signups',
+  key: 'sb_publishable_n56QbWtctv1mCQCzqOmTBg_7cE1Nrnp',
+}

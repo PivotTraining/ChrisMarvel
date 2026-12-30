@@ -24,7 +24,6 @@ export default function SignUpForm() {
     const form = e.currentTarget
     const data = new FormData(form)
     const name = String(data.get('name') ?? '').trim()
-    data.set('subject', `The Ride Home sign-up (Jan 5): ${name}`)
     setFirstName(name.split(/\s+/)[0] ?? '')
     try {
       const res = await fetch('https://api.web3forms.com/submit', {
@@ -32,7 +31,9 @@ export default function SignUpForm() {
         body: data,
         headers: { Accept: 'application/json' },
       })
-      if (!res.ok) throw new Error('not ok')
+      const reply = await res.json().catch(() => null)
+      // The form service can answer 200 and still not send the email.
+      if (!res.ok || !reply?.success) throw new Error('not sent')
       setStatus('done')
     } catch {
       setStatus('error')
@@ -59,7 +60,8 @@ export default function SignUpForm() {
   return (
     <form className={styles.form} onSubmit={handleSubmit}>
       <input type="hidden" name="access_key" value="2ed4e63f-0743-4e95-8ee7-c115f3661ad8" />
-      <input type="hidden" name="from_name" value="The Ride Home sign-up" />
+      <input type="hidden" name="subject" value="Captain's Room: The Ride Home sign-up (Jan 5)" />
+      <input type="hidden" name="from_name" value="ChrisMarvelSpeaks.com, Captain's Room" />
       <input type="checkbox" name="botcheck" className={styles.honeypot} tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
       <div className={styles.field}>

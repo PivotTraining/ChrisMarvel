@@ -3,8 +3,21 @@
 import { useEffect, useState } from 'react'
 import styles from './captains-room.module.css'
 import Welcome from './Welcome'
+import { saveQuestion } from '../_lib/lists'
 
 type Status = 'closed' | 'open' | 'sending' | 'done' | 'error'
+
+// Asks the form service to email the question. It can say yes and still not deliver,
+// so the list in saveQuestion is the record we count on.
+async function notify(data: FormData) {
+  const res = await fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    body: data,
+    headers: { Accept: 'application/json' },
+  })
+  const reply = await res.json().catch(() => null)
+  return res.ok && Boolean(reply?.success)
+}
 
 // For parents who want to ask something before they enroll.
 export default function FoundingSpot() {
@@ -25,20 +38,10 @@ export default function FoundingSpot() {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     setStatus('sending')
-    const form = e.currentTarget
-    setFirstName(String(new FormData(form).get('name') ?? '').trim().split(/\s+/)[0] ?? '')
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
-      })
-      if (!res.ok || !(await res.json()).success) throw new Error('not ok')
-      form.reset()
-      setStatus('done')
-    } catch {
-      setStatus('error')
-    }
+    const data = new FormData(e.currentTarget)
+    setFirstName(String(data.get('name') ?? '').trim().split(/\s+/)[0] ?? '')
+    const [saved, emailed] = await Promise.all([saveQuestion(data).catch(() => false), notify(data).catch(() => false)])
+    setStatus(saved || emailed ? 'done' : 'error')
   }
 
   if (status === 'closed') {
@@ -95,6 +98,10 @@ export default function FoundingSpot() {
             ))}
           </select>
         </div>
+      </div>
+      <div className={styles.field}>
+        <label htmlFor="fs-question">Your question</label>
+        <textarea id="fs-question" name="message" rows={4} maxLength={5000} required />
       </div>
       <button className={`btn ${styles.btnMain} ${styles.submit}`} type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Sending...' : 'Send my question'}

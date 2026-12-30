@@ -3,6 +3,7 @@
 import './globals.css'
 import { useEffect, useState } from 'react'
 import { ChevronMark } from './captains-room/ChevronMark'
+import { emailBooking, saveBooking } from './_lib/bookings'
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -53,17 +54,14 @@ export default function Home() {
     const form = e.currentTarget
     const data = new FormData(form)
 
-    try {
-      const res = await fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' },
-      })
-      if (res.ok) {
-        setFormSubmitted(true)
-        form.reset()
-      }
-    } catch {
+    const [saved, emailed] = await Promise.all([
+      saveBooking(data).catch(() => false),
+      emailBooking(data).catch(() => false),
+    ])
+    if (saved || emailed) {
+      setFormSubmitted(true)
+      form.reset()
+    } else {
       alert('Something went wrong. Please email booking@chrismarvelspeaks.com directly.')
     }
     setFormSubmitting(false)

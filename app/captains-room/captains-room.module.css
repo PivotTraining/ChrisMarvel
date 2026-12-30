@@ -208,7 +208,7 @@
 .fieldRow { display: grid; grid-template-columns: 1fr 1.4fr; gap: 14px; }
 .field label { font: 700 .85rem/1.2 var(--font-heading); color: var(--cr-ink); }
 .optional { font-weight: 400; color: var(--cr-muted); }
-.field input, .field select {
+.field input, .field select, .field textarea {
   font: inherit;
   font-size: 1rem;
   padding: 12px 14px;
@@ -218,7 +218,7 @@
   color: var(--cr-ink);
   width: 100%;
 }
-.field input:focus, .field select:focus {
+.field input:focus, .field select:focus, .field textarea:focus {
   outline: 3px solid rgba(37, 99, 235, .3);
   border-color: var(--cr-blue);
 }

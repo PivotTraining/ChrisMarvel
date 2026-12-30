@@ -1,17 +1,23 @@
 'use client'
 
 import { useState } from 'react'
+import { saveLaunchSignUp } from '../_lib/lists'
 
 type Status = 'idle' | 'sending' | 'done' | 'error'
 
 /* A sign-up goes to our own address first. That saves the name to the launch
    list, emails the reader Five to Go and alerts the business inbox.
    If our address can't take it, the form service we used before still does, and
-   the thank-you page then leaves out the line about checking for an email. */
+   the thank-you page then leaves out the line about checking for an email.
+   Every sign-up on the live site is also saved to a list in the Pivot database,
+   because the form service can say yes and still not deliver. */
 const LIVE_HOST = /(^|\.)chrismarvelspeaks\.com$/
 
 async function signUp(form: HTMLFormElement) {
   const data = new FormData(form)
+  // Preview copies of the site never save or email anybody.
+  const live = LIVE_HOST.test(window.location.hostname)
+  const saving = live ? saveLaunchSignUp(data).catch(() => false) : Promise.resolve(false)
   const own = await fetch('/api/go-nervous', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -19,11 +25,15 @@ async function signUp(form: HTMLFormElement) {
   })
     .then(async (r) => (r.ok ? ((await r.json()) as { ok: boolean; emailed: boolean }) : null))
     .catch(() => null)
-  if (own?.ok) return own.emailed
-  // Preview copies of the site never email anybody.
-  if (!LIVE_HOST.test(window.location.hostname)) return true
-  const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
-  if (!res.ok) throw new Error('not ok')
+  if (own?.ok) {
+    await saving
+    return own.emailed
+  }
+  if (!live) return true
+  const notified = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+    .then(async (r) => r.ok && Boolean((await r.json()).success))
+    .catch(() => false)
+  if (!(await saving) && !notified) throw new Error('not saved')
   return false
 }
 

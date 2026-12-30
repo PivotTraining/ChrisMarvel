@@ -1,0 +1,28 @@
+.hero { padding: clamp(32px, 6vw, 72px) 0 clamp(44px, 7vw, 84px); background: #fff; }
+.grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: start; }
+.grid > * { min-width: 0; }
+.free {
+  display: inline-block; background: #2563eb; color: #fff; border-radius: 4px; padding: 8px 12px; margin-bottom: 16px;
+  font: 800 .95rem/1 var(--font-heading); letter-spacing: .08em; text-transform: uppercase;
+}
+.hero h1 {
+  font: 900 clamp(2.2rem, 6vw, 3.8rem)/1.04 'Montserrat', var(--font-heading);
+  letter-spacing: -.025em; color: #0b0d12; margin-bottom: 16px; text-wrap: balance;
+}
+.when { font: 800 clamp(1.1rem, 2.4vw, 1.3rem)/1.4 var(--font-heading); color: #1d4ed8; margin-bottom: 18px; }
+.questions { margin: 18px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: q; }
+.questions li {
+  counter-increment: q; background: #f3f5f8; border: 1px solid #e2e6ec; border-radius: 8px;
+  padding: 14px 16px; font: 700 1.05rem/1.4 var(--font-heading); display: flex; gap: 12px;
+}
+.questions li::before { content: counter(q); color: #2563eb; font-weight: 900; }
+.about { background: #0b0d12; color: rgba(255, 255, 255, .88); padding: clamp(40px, 6vw, 72px) 0; }
+.aboutRow { display: grid; grid-template-columns: 150px 1fr; gap: clamp(20px, 4vw, 40px); align-items: center; max-width: 860px; }
+.aboutRow img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; border-radius: 8px; display: block; }
+.about .aboutTitle { color: #fff; font-size: 1.6rem; margin-bottom: 10px; }
+.about a { color: #6b9cff; text-decoration: underline; text-underline-offset: 3px; }
+.zoomLink { font-weight: 700; overflow-wrap: anywhere; margin-bottom: 16px; }
+.zoomLink a { color: #1d4ed8; text-decoration: underline; text-underline-offset: 3px; }
+.small { font-size: .88rem; color: #4b5563; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .aboutRow { grid-template-columns: 1fr; } .aboutRow img { max-width: 170px; } }

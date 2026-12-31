@@ -13,7 +13,8 @@
 .pod-hero-art{align-self:end;width:100%;max-width:min(700px,calc(100vh - 100px));margin:0 auto;font-size:0;line-height:0}
 .pod-hero-copy{padding:44px 0 52px}
 .pod-soon{font-family:'Pod Sans',sans-serif;font-weight:800;font-size:1.15rem;margin-bottom:14px}
-.pod-line{font-family:'Pod Black','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(3rem,5.3vw,4.7rem);line-height:.94;letter-spacing:-.005em;text-wrap:balance;margin-bottom:18px}
+.pod-line{font-family:'Pod Black','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(3rem,5.3vw,4.4rem);line-height:.94;letter-spacing:-.005em;margin-bottom:18px}
+.pod-line span{display:block}
 .pod-intro{font-size:1.16rem;line-height:1.6;font-weight:500;max-width:30em}
 .pod-sign{margin-top:26px;scroll-margin-top:96px}
 .pod-ask{font-size:1rem;line-height:1.55;margin-bottom:16px;max-width:32em}
@@ -60,7 +61,7 @@
   .pod-hero-art{max-width:520px;order:0}
   .pod-hero-copy{background:var(--ink);color:#fff;margin:0 -28px;padding:34px 28px 48px}
   .pod-soon{color:var(--gold-loud);margin-bottom:10px}
-  .pod-line{font-size:clamp(2.7rem,12.4vw,4.4rem)}
+  .pod-line{font-size:clamp(2.2rem,11.4vw,4.4rem)}
   .pod-field input{border-color:#fff}
   .pod-form .pod-btn{background:var(--gold-loud);color:var(--ink)}
   .pod-form .pod-btn:hover{background:#FFC34D}

@@ -3,6 +3,7 @@
 import './globals.css'
 import { useEffect, useState } from 'react'
 import { ChevronMark } from './captains-room/ChevronMark'
+import PodcastArt from './podcast/PodcastArt'
 import { emailBooking, saveBooking } from './_lib/bookings'
 
 export default function Home() {
@@ -81,6 +82,7 @@ export default function Home() {
             <li role="none"><a href="#keynotes" role="menuitem" onClick={(e) => { e.preventDefault(); scrollTo('keynotes') }}>Keynotes</a></li>
             <li role="none"><a href="#reel" role="menuitem" onClick={(e) => { e.preventDefault(); scrollTo('reel') }}>Reel</a></li>
             <li role="none"><a href="/book" role="menuitem">Book</a></li>
+            <li role="none"><a href="/podcast" role="menuitem">Podcast</a></li>
             <li role="none"><a href="/captains-room" role="menuitem">Captain&rsquo;s Room</a></li>
             <li role="none"><a href="/communities" role="menuitem">Communities</a></li>
             <li role="none"><a href="#contact" className="nav-cta" role="menuitem" onClick={(e) => { e.preventDefault(); scrollTo('contact') }}>Book Chris</a></li>
@@ -200,6 +202,25 @@ export default function Home() {
               <a href="/captains-room" className="btn cr-feature-btn-ghost">See Captain&rsquo;s Room</a>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ===== PODCAST: COMING SOON ===== */}
+      <section className="pod-feature" id="podcast" aria-labelledby="pod-feature-h">
+        <div className="container">
+          <div className="pod-feature-content">
+            <span className="pod-feature-badge">New Podcast &middot; Coming Soon</span>
+            <h2 id="pod-feature-h">Nobody felt ready. They went anyway.</h2>
+            <p>
+              Every guest on The Chris Marvel Davis Podcast answers the same question: what was the moment right before you did the
+              thing you did not feel ready for?
+            </p>
+            <div className="book-buttons">
+              <a href="/podcast" className="btn pod-feature-btn">See the Podcast</a>
+              <a href="/podcast#sign-up" className="btn pod-feature-btn-ghost">Tell Me When It&rsquo;s Out</a>
+            </div>
+          </div>
+          <a href="/podcast" className="pod-feature-art" aria-label="Go to the podcast page"><PodcastArt /></a>
         </div>
       </section>
 
@@ -628,6 +649,7 @@ export default function Home() {
                 <li><a href="#keynotes" onClick={(e) => { e.preventDefault(); scrollTo('keynotes') }}>Keynote Topics</a></li>
                 <li><a href="#book" onClick={(e) => { e.preventDefault(); scrollTo('book') }}>Books</a></li>
                 <li><a href="/go-nervous">Go Nervous</a></li>
+                <li><a href="/podcast">Podcast</a></li>
                 <li><a href="#faq" onClick={(e) => { e.preventDefault(); scrollTo('faq') }}>FAQ</a></li>
               </ul>
             </div>

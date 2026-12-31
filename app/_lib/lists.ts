@@ -31,3 +31,9 @@ export async function saveLaunchSignUp(data: FormData) {
   if (data.get('botcheck')) return false
   return addRow('go_nervous_signups', { name: text(data, 'name', 200), email: text(data, 'email', 254) })
 }
+
+// The podcast, "Tell me when it's out".
+export async function savePodcastSignUp(data: FormData) {
+  if (data.get('botcheck')) return false
+  return addRow('podcast_signups', { name: text(data, 'name', 200), email: text(data, 'email', 254) })
+}

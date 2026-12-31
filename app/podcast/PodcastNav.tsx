@@ -16,7 +16,7 @@ export default function PodcastNav() {
           <li role="none"><a href="/#standard" role="menuitem">The Standard</a></li>
           <li role="none"><a href="/#keynotes" role="menuitem">Keynotes</a></li>
           <li role="none"><a href="/#reel" role="menuitem">Reel</a></li>
-          <li role="none"><a href="/book" role="menuitem">Book</a></li>
+          <li role="none"><a href="/book" role="menuitem">Books</a></li>
           <li role="none"><a href="/podcast" role="menuitem" aria-current="page">Podcast</a></li>
           <li role="none"><a href="/captains-room" role="menuitem">Captain&rsquo;s Room</a></li>
           <li role="none"><a href="/communities" role="menuitem">Communities</a></li>

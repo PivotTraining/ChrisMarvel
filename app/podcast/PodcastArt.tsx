@@ -5,7 +5,7 @@ import { SHOW } from './show'
 export default function PodcastArt({ eager = false }: { eager?: boolean }) {
   const loading = eager ? 'eager' : 'lazy'
   return (
-    <span className="pod-art" role="img" aria-label={`${SHOW}. Chris yells upward, and his name comes out of his mouth in big letters.`}>
+    <span className="pod-art" role="img" aria-label={SHOW}>
       <img src="/images/podcast/the-podcast.svg" alt="" width={1500} height={1500} loading={loading} />
       <img src="/images/podcast/davis.svg" alt="" width={1500} height={1500} loading={loading} className="pod-word pod-w1" />
       <img src="/images/podcast/marvel.svg" alt="" width={1500} height={1500} loading={loading} className="pod-word pod-w2" />

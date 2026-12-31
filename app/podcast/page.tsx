@@ -42,7 +42,7 @@ export default function PodcastPage() {
           <h1 className="pod-hero-art"><PodcastArt eager /></h1>
           <div className="pod-hero-copy">
             <p className="pod-soon">Coming soon</p>
-            <p className="pod-line">{LINE}</p>
+            <p className="pod-line">{LINE.split(/(?<=\.) /).map((part) => <span key={part}>{part} </span>)}</p>
             <p className="pod-intro">
               Chris Marvel Davis talks with people about something they did before they felt ready to do it.
             </p>

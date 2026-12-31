@@ -256,7 +256,7 @@ nav .container { display: flex; align-items: center; justify-content: space-betw
 .pod-feature-content { padding: 72px 0; }
 .pod-feature-badge { display: inline-block; background: #10131F; color: #FFB21A; font-family: var(--font-heading); font-size: .75rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 8px 16px; border-radius: 50px; margin-bottom: 20px; }
 .pod-feature-content h2 { font-family: var(--font-heading); font-size: 2.8rem; font-weight: 900; text-transform: uppercase; line-height: 1.1; margin-bottom: 16px; text-wrap: balance; }
-.pod-feature-content p { font-size: 1.05rem; line-height: 1.8; margin-bottom: 22px; max-width: 620px; }
+.pod-feature-content p { text-wrap: pretty; font-size: 1.05rem; line-height: 1.8; margin-bottom: 22px; max-width: 620px; }
 .pod-feature-btn { background: #10131F; color: #FFB21A; border: 2px solid #10131F; }
 .pod-feature-btn:hover { background: #2A3048; border-color: #2A3048; }
 .pod-feature-btn-ghost { background: transparent; color: #10131F; border: 2px solid #10131F; }

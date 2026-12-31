@@ -15,9 +15,9 @@
 .pod-soon{font-family:'Pod Sans',sans-serif;font-weight:800;font-size:1.15rem;margin-bottom:14px}
 .pod-line{font-family:'Pod Black','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(3rem,5.3vw,4.4rem);line-height:.94;letter-spacing:-.005em;margin-bottom:18px}
 .pod-line span{display:block}
-.pod-intro{font-size:1.16rem;line-height:1.6;font-weight:500;max-width:30em}
+.pod-intro{font-size:1.16rem;line-height:1.6;font-weight:500;max-width:30em;text-wrap:pretty}
 .pod-sign{margin-top:26px;scroll-margin-top:96px}
-.pod-ask{font-size:1rem;line-height:1.55;margin-bottom:16px;max-width:32em}
+.pod-ask{font-size:1rem;line-height:1.55;margin-bottom:16px;max-width:32em;text-wrap:pretty}
 
 .pod-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .pod-field label{display:block;font-family:'Pod Sans',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:6px}
@@ -47,7 +47,7 @@
 .pod-host .pod-wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:64px;align-items:center;max-width:1080px}
 .pod-host img{width:100%;height:auto;border-radius:50%}
 .pod-host h2{font-family:'Pod Black','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:.98;margin-bottom:18px;text-wrap:balance}
-.pod-host p{font-size:1.12rem;line-height:1.7;margin-bottom:26px;max-width:34em}
+.pod-host p{text-wrap:pretty;font-size:1.12rem;line-height:1.7;margin-bottom:26px;max-width:34em}
 .pod-host p a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 .pod-foot{padding:40px 0 44px;font-size:.98rem}
@@ -61,7 +61,7 @@
   .pod-hero-art{max-width:520px;order:0}
   .pod-hero-copy{background:var(--ink);color:#fff;margin:0 -28px;padding:34px 28px 48px}
   .pod-soon{color:var(--gold-loud);margin-bottom:10px}
-  .pod-line{font-size:clamp(2.2rem,11.4vw,4.4rem)}
+  .pod-line{font-size:clamp(2.1rem,10.6vw,4.4rem)}
   .pod-field input{border-color:#fff}
   .pod-form .pod-btn{background:var(--gold-loud);color:var(--ink)}
   .pod-form .pod-btn:hover{background:#FFC34D}

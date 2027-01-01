@@ -3,12 +3,13 @@ import '../globals.css'
 import '../podcast/podcast.css'
 import PodcastArt from '../podcast/PodcastArt'
 import PodcastNav from '../podcast/PodcastNav'
+import PreviewPlayer from '../podcast/PreviewPlayer'
 import SignUpForm from '../podcast/SignUpForm'
-import { LINE, QUESTION, SHOW , type PreviewVideo } from '../podcast/show'
+import { LINE, QUESTION, SHOW, type PreviewVideo } from '../podcast/show'
+const previewVideo = { file: '/test.mp4', poster: '/images/podcast/share.jpg', description: 'Placeholder.' } as PreviewVideo | null
 
 const description =
   'The Chris Marvel Davis Podcast is coming soon. Chris asks every guest about the moment right before they did the thing they did not feel ready for. Sign up to hear when the first episode is out.'
-const previewVideo = { youtube: '9xYaJ-BwUaI' } as PreviewVideo | null
 const url = 'https://chrismarvelspeaks.com/podcast'
 const share = { url: '/images/podcast/share.jpg', width: 1200, height: 630, alt: `${SHOW}. ${LINE}`, type: 'image/jpeg' }
 
@@ -70,9 +71,15 @@ export default function PodcastPage() {
                   allowFullScreen
                 />
               ) : (
-                <video src={previewVideo.file} poster={previewVideo.poster} controls playsInline preload="metadata" />
+                <PreviewPlayer {...previewVideo} title={`${SHOW}, preview`} />
               )}
             </div>
+            {'description' in previewVideo && previewVideo.description && (
+              <details className="pod-described">
+                <summary>What the video shows</summary>
+                <p>{previewVideo.description}</p>
+              </details>
+            )}
           </div>
         </section>
       )}

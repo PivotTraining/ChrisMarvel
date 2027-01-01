@@ -1,0 +1,90 @@
+/* The Chris Marvel Davis Podcast. The "Loud" look: gold #FFB21A and near-black #10131F. */
+@font-face{font-family:'Pod Black';src:url('/fonts/archivo-condensed-black.woff2') format('woff2');font-weight:900;font-display:swap}
+@font-face{font-family:'Pod Sans';src:url('/fonts/archivo-extrabold.woff2') format('woff2');font-weight:700 800;font-display:swap}
+.pod{--gold-loud:#FFB21A;--ink:#10131F;background:var(--gold-loud);color:var(--ink);min-height:100vh}
+.pod-wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+.pod-nav{background:var(--ink)!important}
+.pod-nav .nav-logo span,.pod-nav .nav-links li a:hover,.pod-nav [aria-current]{color:var(--gold-loud)!important}
+.pod-nav .nav-cta,.pod-nav .nav-cta:hover{background:var(--gold-loud)!important;color:var(--ink)!important}
+.pod-nav .nav-links.show{background:var(--ink)}
+
+.pod-hero{padding-top:72px;overflow:hidden}
+.pod-hero .pod-wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:40px;align-items:center;min-height:min(calc(100vh - 72px),760px)}
+.pod-hero-art{align-self:end;width:100%;max-width:min(700px,calc(100vh - 100px));margin:0 auto;font-size:0;line-height:0}
+.pod-hero-copy{padding:44px 0 52px}
+.pod-soon{font-family:'Pod Sans',sans-serif;font-weight:800;font-size:1.15rem;margin-bottom:14px}
+.pod-line{font-family:'Pod Black','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(3rem,5.3vw,4.4rem);line-height:.94;letter-spacing:-.005em;margin-bottom:18px}
+.pod-line span{display:block}
+.pod-intro{font-size:1.16rem;line-height:1.6;font-weight:500;max-width:30em;text-wrap:pretty}
+.pod-sign{margin-top:26px;scroll-margin-top:96px}
+.pod-ask{font-size:1rem;line-height:1.55;margin-bottom:16px;max-width:32em;text-wrap:pretty}
+
+.pod-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pod-field label{display:block;font-family:'Pod Sans',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:6px}
+.pod-field input{width:100%;height:54px;padding:0 14px;font:500 1.05rem 'Inter',sans-serif;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:6px}
+.pod-field input:focus-visible,.pod-btn:focus-visible,.pod a:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 2px var(--ink)}
+.pod-btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border:0;border-radius:6px;background:var(--ink);color:var(--gold-loud);font:800 1.1rem 'Pod Sans',sans-serif;cursor:pointer;transition:background .2s}
+.pod-btn:hover{background:#2A3048}
+.pod-btn:disabled{opacity:.7;cursor:default}
+.pod-form .pod-btn,.pod-error{grid-column:1/-1}
+.pod-trap{position:absolute;left:-9999px}
+.pod-error{font-weight:600;line-height:1.5}
+.pod-done{border-top:4px solid var(--ink);padding-top:18px;font-size:1.1rem;line-height:1.6}
+.pod-done-h{font-family:'Pod Sans',sans-serif;font-weight:800;font-size:1.6rem;line-height:1.2;margin-bottom:6px;overflow-wrap:anywhere}
+.pod-note{margin-top:12px;font-size:.95rem}
+.pod-sign:has(.pod-done) .pod-ask{display:none}
+
+.pod-video,.pod-question,.pod-foot{background:var(--ink);color:#fff}
+.pod-video{padding:88px 0 0}
+.pod-video h2,.pod-question h2{font-family:'Pod Sans',sans-serif;font-weight:800;font-size:1.3rem;line-height:1.3;color:#fff;margin-bottom:22px}
+.pod-frame{position:relative;aspect-ratio:16/9;max-width:1000px;border-radius:8px;overflow:hidden;background:#000}
+.pod-frame iframe,.pod-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pod-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer}
+.pod-play img{width:100%;height:100%;object-fit:cover;display:block}
+.pod-play-mark{position:absolute;left:50%;top:78%;width:84px;height:84px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--gold-loud);box-shadow:0 0 0 4px var(--gold-loud)}
+.pod-play:hover .pod-play-mark{background:var(--gold-loud);color:var(--ink);box-shadow:0 0 0 4px var(--ink)}
+.pod-play:focus-visible{outline:4px solid #fff;outline-offset:-4px}
+.pod-described{max-width:1000px;margin-top:16px;font-size:1rem;line-height:1.65;color:#D9DCE6}
+.pod-described summary{cursor:pointer;padding:8px 0;font-weight:600;width:fit-content}
+.pod-described p{max-width:44em;padding:4px 0 8px}
+.pod-question{padding:96px 0 104px}
+.pod-question blockquote{font-family:'Pod Black','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;color:var(--gold-loud);font-size:clamp(2.7rem,7.1vw,6.3rem);line-height:.95;text-wrap:balance}
+.pod-question .pod-wrap>p{margin-top:34px;font-size:1.16rem;line-height:1.65;color:#D9DCE6;max-width:34em}
+
+.pod-host{background:#fff;padding:92px 0}
+.pod-host .pod-wrap{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:64px;align-items:center;max-width:1080px}
+.pod-host img{width:100%;height:auto;border-radius:50%}
+.pod-host h2{font-family:'Pod Black','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(2.1rem,4.2vw,3.4rem);line-height:.98;margin-bottom:18px;text-wrap:balance}
+.pod-host p{text-wrap:pretty;font-size:1.12rem;line-height:1.7;margin-bottom:26px;max-width:34em}
+.pod-host p a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+.pod-foot{padding:40px 0 44px;font-size:.98rem}
+.pod-foot .pod-wrap>div{display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:18px}
+.pod-foot a{padding:6px 0}
+.pod-foot a:hover{color:var(--gold-loud)}
+.pod-foot p{color:#A9AFC2}
+
+@media(max-width:900px){
+  .pod-hero .pod-wrap{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}
+  .pod-hero-art{max-width:520px;order:0}
+  .pod-hero-copy{background:var(--ink);color:#fff;margin:0 -28px;padding:34px 28px 48px}
+  .pod-soon{color:var(--gold-loud);margin-bottom:10px}
+  .pod-line{font-size:clamp(2.1rem,10.6vw,4.4rem)}
+  .pod-field input{border-color:#fff}
+  .pod-form .pod-btn{background:var(--gold-loud);color:var(--ink)}
+  .pod-form .pod-btn:hover{background:#FFC34D}
+  .pod-done{border-color:var(--gold-loud)}
+  .pod-video{padding:56px 0;background:var(--ink)}
+  .pod-play-mark{width:60px;height:60px}
+  .pod-question{background:var(--gold-loud);color:var(--ink);padding:64px 0 68px}
+  .pod-question h2,.pod-question blockquote,.pod-question .pod-wrap>p{color:var(--ink)}
+  .pod-question .pod-wrap>p{margin-top:24px}
+  .pod-host{padding:60px 0 64px}
+  .pod-host .pod-wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+  .pod-host img{max-width:220px}
+}
+@media(max-width:480px){
+  .pod-wrap{padding:0 22px}
+  .pod-hero-copy{margin:0 -22px;padding:30px 22px 44px}
+  .pod-form{grid-template-columns:minmax(0,1fr)}
+}

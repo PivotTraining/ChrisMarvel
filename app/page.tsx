@@ -326,10 +326,10 @@ export default function Home() {
       {/* ===== PHOTO GALLERY STRIP ===== */}
       <section className="photo-gallery" aria-label="Chris Marvel keynote speaker photo gallery">
         <div className="gallery-strip">
-          <img src="/images/gallery-workshop.jpg" alt="Chris Marvel mid-sentence in a Pivot polo, tablet in hand, presenting beside a projected slide in a wood-panelled conference room" loading="lazy" width={400} height={300} />
-          <img src="/images/gallery-ballroom.jpg" alt="Chris Marvel with a microphone addressing educators seated at banquet tables in a hotel ballroom, a presentation slide on the screen behind him" loading="lazy" width={400} height={300} />
-          <img src="/images/gallery-education.jpg" alt="Chris Marvel speaking to a room of educators at a Head Start professional development day" loading="lazy" width={400} height={300} />
-          <img src="/images/about-presenting.jpg" alt="Chris Marvel speaking with a microphone to a professional development group seated at long training-room desks" loading="lazy" width={400} height={300} />
+          <img src="/images/gallery-workshop.jpg" alt="Chris Marvel mid-sentence in a Pivot polo, tablet in hand, presenting beside a projected slide in a wood-panelled conference room" className="gallery-polo" loading="lazy" width={400} height={300} />
+          <img src="/images/gallery-ballroom.jpg" alt="Chris Marvel with a microphone addressing educators seated at banquet tables in a hotel ballroom, a presentation slide on the screen behind him" className="gallery-ballroom" loading="lazy" width={400} height={300} />
+          <img src="/images/gallery-education.jpg" alt="Chris Marvel with a microphone and one hand raised, standing beside a hotel podium and speaking to a seated audience" className="gallery-podium" loading="lazy" width={400} height={300} />
+          <img src="/images/about-presenting.jpg" alt="Chris Marvel speaking with a microphone to a professional development group seated at long training-room desks" className="gallery-desks" loading="lazy" width={400} height={300} />
         </div>
       </section>
 

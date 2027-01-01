@@ -150,12 +150,14 @@ nav .container { display: flex; align-items: center; justify-content: space-betw
 
 /* ===== GALLERY STRIP ===== */
 .photo-gallery { overflow: hidden; }
-.gallery-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.gallery-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
 .gallery-strip img { width: 100%; height: 300px; object-fit: cover; transition: transform 0.4s ease; }
-.gallery-strip img:first-child { object-position: center top; }
-.gallery-strip img:nth-child(2) { object-position: left 30%; transform: scale(1.3); transform-origin: left center; }
+/* Each crop keeps Chris's face in the frame at every width. */
+.gallery-strip .gallery-polo { object-position: center top; }
+.gallery-strip .gallery-ballroom { object-position: left 40%; }
+.gallery-strip .gallery-podium { object-position: center 30%; }
+.gallery-strip .gallery-desks { object-position: center 42%; }
 .gallery-strip img:hover { transform: scale(1.05); }
-.gallery-strip img:nth-child(2):hover { transform: scale(1.35); }
 
 /* ===== KEYNOTES ===== */
 .keynotes { background: var(--navy-deep); padding: 100px 0; text-align: center; color: var(--white); }
@@ -380,7 +382,7 @@ footer { background: var(--navy-deep); color: var(--white); padding: 60px 0 30px
   .book-cover img { width: 220px; }
   .book-buttons { justify-content: center; }
   .keynote-grid, .testimonial-grid, .faq-grid { grid-template-columns: 1fr; }
-  .gallery-strip { grid-template-columns: repeat(2, 1fr); }
+  .gallery-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px; }
   .credentials-row { justify-content: center; }
   .stage-photo { height: 300px; }
@@ -400,7 +402,7 @@ footer { background: var(--navy-deep); color: var(--white); padding: 60px 0 30px
   .footer-grid { grid-template-columns: 1fr; text-align: center; }
   .social-links { justify-content: center; }
   .form-row { grid-template-columns: 1fr; }
-  .gallery-strip { grid-template-columns: 1fr 1fr; }
+  .gallery-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gallery-strip img { height: 200px; }
   .stage-photo { height: 220px; }
 }

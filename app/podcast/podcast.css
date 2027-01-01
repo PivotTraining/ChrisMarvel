@@ -39,6 +39,14 @@
 .pod-video h2,.pod-question h2{font-family:'Pod Sans',sans-serif;font-weight:800;font-size:1.3rem;line-height:1.3;color:#fff;margin-bottom:22px}
 .pod-frame{position:relative;aspect-ratio:16/9;max-width:1000px;border-radius:8px;overflow:hidden;background:#000}
 .pod-frame iframe,.pod-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pod-play{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer}
+.pod-play img{width:100%;height:100%;object-fit:cover;display:block}
+.pod-play-mark{position:absolute;left:50%;top:78%;width:84px;height:84px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--gold-loud);box-shadow:0 0 0 4px var(--gold-loud)}
+.pod-play:hover .pod-play-mark{background:var(--gold-loud);color:var(--ink);box-shadow:0 0 0 4px var(--ink)}
+.pod-play:focus-visible{outline:4px solid #fff;outline-offset:-4px}
+.pod-described{max-width:1000px;margin-top:16px;font-size:1rem;line-height:1.65;color:#D9DCE6}
+.pod-described summary{cursor:pointer;padding:8px 0;font-weight:600;width:fit-content}
+.pod-described p{max-width:44em;padding:4px 0 8px}
 .pod-question{padding:96px 0 104px}
 .pod-question blockquote{font-family:'Pod Black','Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;color:var(--gold-loud);font-size:clamp(2.7rem,7.1vw,6.3rem);line-height:.95;text-wrap:balance}
 .pod-question .pod-wrap>p{margin-top:34px;font-size:1.16rem;line-height:1.65;color:#D9DCE6;max-width:34em}
@@ -66,7 +74,8 @@
   .pod-form .pod-btn{background:var(--gold-loud);color:var(--ink)}
   .pod-form .pod-btn:hover{background:#FFC34D}
   .pod-done{border-color:var(--gold-loud)}
-  .pod-video{padding-top:56px;background:var(--ink)}
+  .pod-video{padding:56px 0;background:var(--ink)}
+  .pod-play-mark{width:60px;height:60px}
   .pod-question{background:var(--gold-loud);color:var(--ink);padding:64px 0 68px}
   .pod-question h2,.pod-question blockquote,.pod-question .pod-wrap>p{color:var(--ink)}
   .pod-question .pod-wrap>p{margin-top:24px}

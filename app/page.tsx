@@ -81,7 +81,7 @@ export default function Home() {
             <li role="none"><a href="#standard" role="menuitem" onClick={(e) => { e.preventDefault(); scrollTo('standard') }}>The Standard</a></li>
             <li role="none"><a href="#keynotes" role="menuitem" onClick={(e) => { e.preventDefault(); scrollTo('keynotes') }}>Keynotes</a></li>
             <li role="none"><a href="#reel" role="menuitem" onClick={(e) => { e.preventDefault(); scrollTo('reel') }}>Reel</a></li>
-            <li role="none"><a href="/book" role="menuitem">Book</a></li>
+            <li role="none"><a href="/book" role="menuitem">Books</a></li>
             <li role="none"><a href="/podcast" role="menuitem">Podcast</a></li>
             <li role="none"><a href="/captains-room" role="menuitem">Captain&rsquo;s Room</a></li>
             <li role="none"><a href="/communities" role="menuitem">Communities</a></li>

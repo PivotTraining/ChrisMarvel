@@ -3,6 +3,7 @@ import '../globals.css'
 import './podcast.css'
 import PodcastArt from './PodcastArt'
 import PodcastNav from './PodcastNav'
+import PreviewPlayer from './PreviewPlayer'
 import SignUpForm from './SignUpForm'
 import { LINE, QUESTION, SHOW, previewVideo } from './show'
 
@@ -69,9 +70,15 @@ export default function PodcastPage() {
                   allowFullScreen
                 />
               ) : (
-                <video src={previewVideo.file} poster={previewVideo.poster} controls playsInline preload="metadata" />
+                <PreviewPlayer {...previewVideo} title={`${SHOW}, preview`} />
               )}
             </div>
+            {'description' in previewVideo && previewVideo.description && (
+              <details className="pod-described">
+                <summary>What the video shows</summary>
+                <p>{previewVideo.description}</p>
+              </details>
+            )}
           </div>
         </section>
       )}
